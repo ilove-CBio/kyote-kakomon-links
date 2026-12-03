@@ -30,6 +30,13 @@ li{margin:.35em 0}
 .qitem:hover{background:var(--bg)}
 .qitem b{color:var(--accent)}
 footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--line);padding-top:10px}
+iframe.pdf{width:100%;height:540px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea.ans{width:100%;min-height:130px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:1rem;line-height:1.7;font-family:inherit}
+.aibtns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.aibtn{flex:1;min-width:200px;cursor:pointer;border:none;border-radius:10px;padding:14px 12px;font-size:1rem;font-weight:700;background:var(--accent);color:#fff}
+.aibtn.gem{background:#0f766e}
+#aiStatus{font-size:.9rem;color:#065f46;min-height:1.4em}
+#promptBox{width:100%;min-height:120px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -37,6 +44,9 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <a class="back" href="../index.html">← 一覧へ戻る</a>
 <h1>予想練習問題10　小論文（創薬スクリーニング）<span class="tag">データ解釈型</span></h1>
 <p class="note">制限時間120分。字数の目安：問1は200字程度、問2は300字程度、問3は300字程度（本番の字数制限は公式には公表されていないため、これは練習用の目安である）。本問題は本番形式に準拠して作成したオリジナルの予想練習問題であり、実在の過去問題ではない。</p>
+<iframe class="pdf" src="https://drive.google.com/file/d/1Zc5oqe-z-dzS_PLnqFS4GrfDGn61cj6u/preview" title="問題PDF" loading="lazy"></iframe>
+<p style="font-size:.85rem"><a href="https://drive.google.com/file/d/1Zc5oqe-z-dzS_PLnqFS4GrfDGn61cj6u/view" target="_blank" rel="noopener">PDFを別タブで開く（印刷用）</a></p>
+<h2>問題（テキスト版）</h2>
 <p>ある製薬会社は、がん細胞の増殖に関わる酵素Tを阻害する新しい薬の候補を探している。まず、1万種類の化合物について酵素Tへの阻害作用を調べたところ、酵素Tの働きを半分に抑えるのに必要な濃度（IC50）が 1 μM未満の化合物が120種類見つかった。次に、この120種類のうち有望な3種類の化合物A・B・Cについて、さらに詳しく調べた（表1）。なお、IC50の値が小さいほど、阻害作用が強いことを示す。</p>
 <h3>実験1</h3>
 <p>化合物A・B・Cについて、酵素Tに対する IC50 と、酵素Tと似た働きをもつ別の酵素Sに対する IC50を測定した。また、がん細胞の増殖を半分に抑えるのに必要な濃度（細胞増殖阻害IC50）と、水への溶けやすさも調べた（表1）。</p>
@@ -51,6 +61,16 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <h3>実験2の結果から読み取れることを考察せよ。</h3>
 <h3>問3</h3>
 <p>この中から実際の治療薬の候補を1つ選び、実用化に向けて必要な事柄や問題点を述べよ。</p>
+<h2>回答を入力する</h2>
+<h3>問1 の回答</h3>
+<textarea class="ans" data-q="1" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<h3>問2 の回答</h3>
+<textarea class="ans" data-q="2" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<h3>問3 の回答</h3>
+<textarea class="ans" data-q="3" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<div class="aibtns"><button class="aibtn" id="btnChatGPT" type="button">この回答でAI面接をはじめる（ChatGPT）</button><button class="aibtn gem" id="btnGemini" type="button">この回答でAI面接をはじめる（Gemini）</button></div>
+<p id="aiStatus"></p>
+<textarea id="promptBox" style="display:none" readonly></textarea>
 <details><summary>解答・解説編（解き終わってから開く）</summary>
 <h3>模範解答</h3>
 <p>問1：酵素Tに対する IC50 はAが 0.05 μM と最も小さく、次いでBが 0.2 μM、Cが 0.8 μMであり、試験管内での阻害作用はAが最も強い。酵素Sに対する IC50との比（選択性）は、Aが100倍、Bが2倍、Cが50倍であり、Bは酵素Tと酵素Sをほとんど区別できない。一方、がん細胞の増殖阻害ではAが 8.0 μM と最も弱く、Bが 1.5 μM、Cが 2.0 μMであった。つまり試験管内での強さの順位と、細胞での強さの順位は一致しない。水への溶けやすさはCが最も高く、Aが最も低い。</p>
@@ -65,7 +85,43 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <p>題材は、創薬スクリーニング（ヒット化合物の探索、IC50、選択性、細胞アッセイ、溶解性、リード最適化）に関する一般的な知見をもとに再構成したオリジナル問題である。数値は整合性を確認して設定した仮想データである（ヒット率 120/10,000＝1.2%、選択性の高いもの15/120＝12.5%、選択性の比は A 5.0/0.05＝100倍、B 0.4/0.2＝2倍、C 40/0.8＝50倍）。</p>
 </details>
 <div class="nav"><a href="q09.html">← 前の問題</a><a href="q11.html">次の問題 →</a></div>
-<footer>オリジナルの予想練習問題です（実在の過去問題ではありません）。</footer>
+<footer>オリジナルの予想練習問題です（実在の過去問題ではありません）。</footer><script>
+const PROBLEM_TEXT = "ある製薬会社は、がん細胞の増殖に関わる酵素Tを阻害する新しい薬の候補を探している。まず、1万種\n類の化合物について酵素Tへの阻害作用を調べたところ、酵素Tの働きを半分に抑えるのに必要な濃度（\nIC50）が 1 μM\n未満の化合物が120種類見つかった。次に、この120種類のうち有望な3種類の化合物A・B・Cについて\n、さらに詳しく調べた（表1）。なお、IC50の値が小さいほど、阻害作用が強いことを示す。\n実験1\n化合物A・B・Cについて、酵素Tに対する IC50 と、酵素Tと似た働きをもつ別の酵素Sに対する IC50\nを測定した。また、がん細胞の増殖を半分に抑えるのに必要な濃度（細胞増殖阻害\nIC50）と、水への溶けやすさも調べた（表1）。\n表1\n化合物A・B・Cの性質\n酵素Tに対する IC50（μM）：A 0.05 ／ B 0.2 ／ C 0.8\n酵素Sに対する IC50（μM）：A 5.0 ／ B 0.4 ／ C 40\n細胞増殖阻害 IC50（μM）：A 8.0 ／ B 1.5 ／ C 2.0\n水への溶けやすさ：A 低い ／ B 中程度 ／ C 高い\n問1\n実験1の結果から分かる客観的な事柄を述べよ。\n実験2\n120種類の化合物について、酵素Sに対する IC50 が酵素Tに対する IC50\nの10倍以上であるもの（選択性が高いもの）を数えると、15種類であった。また、化合物Aについて、\n細胞の中の酵素Tの働きを調べたところ、試験管内では強く阻害していたにもかかわらず、細胞内では\nほとんど阻害されていなかった。\n問2\n実験2の結果から読み取れることを考察せよ。\n問3\nこの中から実際の治療薬の候補を1つ選び、実用化に向けて必要な事柄や問題点を述べよ。";
+const INSTRUCTION = "あなたは岡山大学薬学部創薬科学科「総合型選抜」の面接官です。受験生（私）と模擬面接を行ってください。\n【進め方】\n・質問は1つずつ出し、私の返答を待ってから次に進むこと\n・最初に、今日解いた小論文の要旨を1分で説明させること\n・次に、私の回答について、考察の根拠・別の解釈の可能性・改善できる実験の順に深掘りすること\n・私の回答に出てきた専門用語は、定義を口述で確認すること\n・質問は全部で6〜8個。模範解答や答えは先に教えないこと\n・全部終わったら、良かった点と改善点を簡潔に伝えること";
+const KEY = 'pharm_ans_q10';
+const areas = document.querySelectorAll('textarea.ans');
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+  areas.forEach((a, i) => { if (saved[i]) a.value = saved[i]; });
+} catch (e) {}
+areas.forEach(a => a.addEventListener('input', () => {
+  try { localStorage.setItem(KEY, JSON.stringify(Array.from(areas).map(x => x.value))); } catch (e) {}
+}));
+function buildPrompt() {
+  let ans = '';
+  areas.forEach(a => { ans += '【問' + a.dataset.q + 'の回答】\n' + (a.value.trim() || '（未入力）') + '\n\n'; });
+  return INSTRUCTION + '\n\n【小論文の問題】\n' + PROBLEM_TEXT + '\n\n【私の回答】\n' + ans + 'それでは面接を始めてください。最初の質問をお願いします。';
+}
+function showBox(prompt) {
+  const box = document.getElementById('promptBox');
+  box.style.display = 'block';
+  box.value = prompt;
+  box.select();
+  document.getElementById('aiStatus').textContent = '自動コピーできませんでした。下のボックスの内容をコピーして、AIに貼り付けてください。';
+}
+function openAI(url) {
+  const prompt = buildPrompt();
+  const status = document.getElementById('aiStatus');
+  window.open(url, '_blank');
+  const done = () => { status.textContent = 'プロンプトをコピーしました。開いたAIの入力欄に貼り付けて送信すると、面接が始まります。'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(prompt).then(done).catch(() => showBox(prompt));
+  } else { showBox(prompt); }
+}
+document.getElementById('btnChatGPT').addEventListener('click', () => openAI('https://chatgpt.com/'));
+document.getElementById('btnGemini').addEventListener('click', () => openAI('https://gemini.google.com/app'));
+</script>
+
 </div>
 </body>
 </html>

@@ -30,6 +30,13 @@ li{margin:.35em 0}
 .qitem:hover{background:var(--bg)}
 .qitem b{color:var(--accent)}
 footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--line);padding-top:10px}
+iframe.pdf{width:100%;height:540px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea.ans{width:100%;min-height:130px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:1rem;line-height:1.7;font-family:inherit}
+.aibtns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.aibtn{flex:1;min-width:200px;cursor:pointer;border:none;border-radius:10px;padding:14px 12px;font-size:1rem;font-weight:700;background:var(--accent);color:#fff}
+.aibtn.gem{background:#0f766e}
+#aiStatus{font-size:.9rem;color:#065f46;min-height:1.4em}
+#promptBox{width:100%;min-height:120px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -37,6 +44,9 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <a class="back" href="../index.html">← 一覧へ戻る</a>
 <h1>予想練習問題03　小論文（英文資料：mRNA医薬）<span class="tag">英文資料型</span></h1>
 <p class="note">制限時間120分。字数の目安：問1は200字程度、問2は300字程度、問3は300字程度（本番の字数制限は公式には公表されていないため、これは練習用の目安である）。本問題は本番形式に準拠して作成したオリジナルの予想練習問題であり、実在の過去問題ではない。</p>
+<iframe class="pdf" src="https://drive.google.com/file/d/1DWIKyMm4valjaA1U-ZvdkZ_uoXVPvjvw/preview" title="問題PDF" loading="lazy"></iframe>
+<p style="font-size:.85rem"><a href="https://drive.google.com/file/d/1DWIKyMm4valjaA1U-ZvdkZ_uoXVPvjvw/view" target="_blank" rel="noopener">PDFを別タブで開く（印刷用）</a></p>
+<h2>問題（テキスト版）</h2>
 <p>次の英文は、ある希少な遺伝性疾患に対するmRNA医薬の研究を紹介したものである。英文と表を読み、後の問いに日本語で答えよ。</p>
 <p>Most cells in the human body produce an enzyme called Kase, which breaks down a harmful substance,substance P, in the liver. Patients with Keller disease have a mutation in the gene for Kase, so they cannot produce the enzyme, and substance P slowly damages their liver. A research group has developed a new therapy using lipid nanoparticles (LNPs) that carry messenger RNA (mRNA) encoding Kase. After the nanoparticles are taken up by liver cells, the cells temporarily produce Kase using the mRNA as a template. The group treated cultured liver cells taken from a patient with three doses of the LNP-mRNA and, 48 hours later, measured enzyme activity and cell survival (Table 1). Enzyme activity is shown as a percentage of that in healthy cells, and cell survival as a percentage of untreated cells.Table 1 Results 48 hours after treatment Dose: None / Low / Medium / High Enzyme activity (%): 4 / 23 / 48 / 72 Cell survival (%): 99 / 98 / 95 / 84 Additional result: In a further experiment, enzyme activity reached its peak one day after a single treatment and fell to about half of the peak value after three days.</p>
 <h3>問1</h3>
@@ -46,6 +56,16 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <p>result）も踏まえ、用量と効果・安全性の関係、および治療効果の持続について考察せよ。</p>
 <h3>問3</h3>
 <p>この治療法を実用化するにあたって、必要な事柄や問題点を述べよ。</p>
+<h2>回答を入力する</h2>
+<h3>問1 の回答</h3>
+<textarea class="ans" data-q="1" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<h3>問2 の回答</h3>
+<textarea class="ans" data-q="2" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<h3>問3 の回答</h3>
+<textarea class="ans" data-q="3" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<div class="aibtns"><button class="aibtn" id="btnChatGPT" type="button">この回答でAI面接をはじめる（ChatGPT）</button><button class="aibtn gem" id="btnGemini" type="button">この回答でAI面接をはじめる（Gemini）</button></div>
+<p id="aiStatus"></p>
+<textarea id="promptBox" style="display:none" readonly></textarea>
 <details><summary>解答・解説編（解き終わってから開く）</summary>
 <h3>模範解答</h3>
 <p>問1：ケラー病患者の肝細胞では酵素Kaseが作れず、酵素活性は健常細胞の4%しかない。これにLNP-m RNAを与えると活性は回復し、用量を増やすほど高くなった（高用量で72%）。一方、細胞生存率は高用量で84%に低下し、用量を増やすと細胞への負担も大きくなることが分かる。</p>
@@ -62,7 +82,43 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <p>題材は、mRNA医薬と脂質ナノ粒子（LNP）による送達、希少疾患治療に関する一般的な知見をもとに再構成したオリジナル問題である。疾患名・酵素名は架空のものである。</p>
 </details>
 <div class="nav"><a href="q02.html">← 前の問題</a><a href="q04.html">次の問題 →</a></div>
-<footer>オリジナルの予想練習問題です（実在の過去問題ではありません）。</footer>
+<footer>オリジナルの予想練習問題です（実在の過去問題ではありません）。</footer><script>
+const PROBLEM_TEXT = "次の英文は、ある希少な遺伝性疾患に対するmRNA医薬の研究を紹介したものである。英文と表を読み\n、後の問いに日本語で答えよ。\nMost cells in the human body produce an enzyme called Kase, which breaks down a harmful substance,\nsubstance P, in the liver. Patients with Keller disease have a mutation in the gene for Kase, so they\ncannot produce the enzyme, and substance P slowly damages their liver. A research group has\ndeveloped a new therapy using lipid nanoparticles (LNPs) that carry messenger RNA (mRNA) encoding\nKase. After the nanoparticles are taken up by liver cells, the cells temporarily produce Kase using the\nmRNA as a template. The group treated cultured liver cells taken from a patient with three doses of the\nLNP-mRNA and, 48 hours later, measured enzyme activity and cell survival (Table 1). Enzyme activity is\nshown as a percentage of that in healthy cells, and cell survival as a percentage of untreated cells.\nTable 1 Results 48 hours after treatment\nDose: None / Low / Medium / High\nEnzyme activity (%): 4 / 23 / 48 / 72\nCell survival (%): 99 / 98 / 95 / 84\nAdditional result: In a further experiment, enzyme activity reached its peak one day after a single\ntreatment and fell to about half of the peak value after three days.\n問1\n資料の内容と実験結果から分かる客観的な事柄を述べよ。\n問2\n追加の結果（Additional\nresult）も踏まえ、用量と効果・安全性の関係、および治療効果の持続について考察せよ。\n問3\nこの治療法を実用化するにあたって、必要な事柄や問題点を述べよ。";
+const INSTRUCTION = "あなたは岡山大学薬学部創薬科学科「総合型選抜」の面接官です。受験生（私）と模擬面接を行ってください。\n【進め方】\n・質問は1つずつ出し、私の返答を待ってから次に進むこと\n・最初に、今日解いた小論文の要旨を1分で説明させること\n・次に、私の回答について、考察の根拠・別の解釈の可能性・改善できる実験の順に深掘りすること\n・私の回答に出てきた専門用語は、定義を口述で確認すること\n・質問は全部で6〜8個。模範解答や答えは先に教えないこと\n・全部終わったら、良かった点と改善点を簡潔に伝えること";
+const KEY = 'pharm_ans_q03';
+const areas = document.querySelectorAll('textarea.ans');
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+  areas.forEach((a, i) => { if (saved[i]) a.value = saved[i]; });
+} catch (e) {}
+areas.forEach(a => a.addEventListener('input', () => {
+  try { localStorage.setItem(KEY, JSON.stringify(Array.from(areas).map(x => x.value))); } catch (e) {}
+}));
+function buildPrompt() {
+  let ans = '';
+  areas.forEach(a => { ans += '【問' + a.dataset.q + 'の回答】\n' + (a.value.trim() || '（未入力）') + '\n\n'; });
+  return INSTRUCTION + '\n\n【小論文の問題】\n' + PROBLEM_TEXT + '\n\n【私の回答】\n' + ans + 'それでは面接を始めてください。最初の質問をお願いします。';
+}
+function showBox(prompt) {
+  const box = document.getElementById('promptBox');
+  box.style.display = 'block';
+  box.value = prompt;
+  box.select();
+  document.getElementById('aiStatus').textContent = '自動コピーできませんでした。下のボックスの内容をコピーして、AIに貼り付けてください。';
+}
+function openAI(url) {
+  const prompt = buildPrompt();
+  const status = document.getElementById('aiStatus');
+  window.open(url, '_blank');
+  const done = () => { status.textContent = 'プロンプトをコピーしました。開いたAIの入力欄に貼り付けて送信すると、面接が始まります。'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(prompt).then(done).catch(() => showBox(prompt));
+  } else { showBox(prompt); }
+}
+document.getElementById('btnChatGPT').addEventListener('click', () => openAI('https://chatgpt.com/'));
+document.getElementById('btnGemini').addEventListener('click', () => openAI('https://gemini.google.com/app'));
+</script>
+
 </div>
 </body>
 </html>

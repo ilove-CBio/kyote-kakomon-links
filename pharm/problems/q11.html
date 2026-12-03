@@ -30,6 +30,13 @@ li{margin:.35em 0}
 .qitem:hover{background:var(--bg)}
 .qitem b{color:var(--accent)}
 footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--line);padding-top:10px}
+iframe.pdf{width:100%;height:540px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea.ans{width:100%;min-height:130px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:1rem;line-height:1.7;font-family:inherit}
+.aibtns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.aibtn{flex:1;min-width:200px;cursor:pointer;border:none;border-radius:10px;padding:14px 12px;font-size:1rem;font-weight:700;background:var(--accent);color:#fff}
+.aibtn.gem{background:#0f766e}
+#aiStatus{font-size:.9rem;color:#065f46;min-height:1.4em}
+#promptBox{width:100%;min-height:120px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -37,6 +44,9 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <a class="back" href="../index.html">← 一覧へ戻る</a>
 <h1>予想練習問題11　小論文（再生医療：iPS細胞由来の心筋シート）<span class="tag">データ解釈型</span></h1>
 <p class="note">制限時間120分。字数の目安：問1は200字程度、問2は300字程度、問3は300字程度（本番の字数制限は公式には公表されていないため、これは練習用の目安である）。本問題は本番形式に準拠して作成したオリジナルの予想練習問題であり、実在の過去問題ではない。</p>
+<iframe class="pdf" src="https://drive.google.com/file/d/1VXey9_IXK_aDmTZYQ6OnH2YH84sss37U/preview" title="問題PDF" loading="lazy"></iframe>
+<p style="font-size:.85rem"><a href="https://drive.google.com/file/d/1VXey9_IXK_aDmTZYQ6OnH2YH84sss37U/view" target="_blank" rel="noopener">PDFを別タブで開く（印刷用）</a></p>
+<h2>問題（テキスト版）</h2>
 <p>心筋梗塞では、心臓の筋肉（心筋）の一部が死んでしまい、心臓が血液を送り出す力（心機能）が低下する。死んだ心筋は元に戻らないため、重症になると心不全になる。そこで、ヒトのiPS細胞から作った心筋細胞をシート状にし、心臓の表面に貼る治療法が研究されている。次の実験1・2は、ラットを用いたその研究の結果である。心機能の指標として、左心室駆出率（EF：心臓が1回の拍動で血液を送り出す割合）を用いた。EFが高いほど心機能がよいことを示す。</p>
 <h3>実験1</h3>
 <p>心筋梗塞を起こさせたラットを3群に分けた（各群10匹）。偽手術群は心筋梗塞を起こさせていない群、梗塞群は心筋梗塞を起こさせただけで治療をしていない群、シート群は心筋梗塞を起こさせた後にiP S細胞由来の心筋シートを心臓に貼った群である。4週間後にEFと、左心室のうち死んだ心筋（瘢痕）の占める割合を調べた（表1）。</p>
@@ -54,6 +64,16 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <h3>実験2の結果から読み取れることを考察せよ。</h3>
 <h3>問3</h3>
 <p>この治療法を実際の医療に応用するにあたって、必要な事柄や問題点を述べよ。</p>
+<h2>回答を入力する</h2>
+<h3>問1 の回答</h3>
+<textarea class="ans" data-q="1" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<h3>問2 の回答</h3>
+<textarea class="ans" data-q="2" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<h3>問3 の回答</h3>
+<textarea class="ans" data-q="3" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<div class="aibtns"><button class="aibtn" id="btnChatGPT" type="button">この回答でAI面接をはじめる（ChatGPT）</button><button class="aibtn gem" id="btnGemini" type="button">この回答でAI面接をはじめる（Gemini）</button></div>
+<p id="aiStatus"></p>
+<textarea id="promptBox" style="display:none" readonly></textarea>
 <details><summary>解答・解説編（解き終わってから開く）</summary>
 <h3>模範解答</h3>
 <p>問1：心筋梗塞によりEFは偽手術群の 71％ から梗塞群の 38％ へと大きく低下し、左心室の 34％が瘢痕になった。心筋シートを貼った群ではEFは 54％ まで回復し、瘢痕の割合も 19％と梗塞群より小さかった。ただしEFは偽手術群の 71％には届いておらず、シートによる改善は部分的である。</p>
@@ -67,7 +87,43 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <p>題材は、iPS細胞由来の心筋シートによる心筋梗塞治療、血管内皮細胞との共培養による生着の改善、未分化細胞の腫瘍化リスク、移植心筋による不整脈のリスクに関する一般的な知見をもとに再構成したオリジナル問題である。数値は整合性を確認して設定した仮想データである（EFは偽手術群 71％ ＞共培養シート群 62％ ＞ シート群 54％ ＞ 梗塞群 38％、瘢痕は梗塞群 34％ ＞ シート群19％、生残率は共培養 27％ ＞ シート 11％）。</p>
 </details>
 <div class="nav"><a href="q10.html">← 前の問題</a><a href="q12.html">次の問題 →</a></div>
-<footer>オリジナルの予想練習問題です（実在の過去問題ではありません）。</footer>
+<footer>オリジナルの予想練習問題です（実在の過去問題ではありません）。</footer><script>
+const PROBLEM_TEXT = "心筋梗塞では、心臓の筋肉（心筋）の一部が死んでしまい、心臓が血液を送り出す力（心機能）が低下\nする。死んだ心筋は元に戻らないため、重症になると心不全になる。そこで、ヒトのiPS細胞から作っ\nた心筋細胞をシート状にし、心臓の表面に貼る治療法が研究されている。次の実験1・2は、ラットを用\nいたその研究の結果である。心機能の指標として、左心室駆出率（EF：心臓が1回の拍動で血液を送り\n出す割合）を用いた。EFが高いほど心機能がよいことを示す。\n実験1\n心筋梗塞を起こさせたラットを3群に分けた（各群10匹）。偽手術群は心筋梗塞を起こさせていない群\n、梗塞群は心筋梗塞を起こさせただけで治療をしていない群、シート群は心筋梗塞を起こさせた後にiP\nS細胞由来の心筋シートを心臓に貼った群である。4週間後にEFと、左心室のうち死んだ心筋（瘢痕）の\n占める割合を調べた（表1）。\n表1\n4週間後の心機能と瘢痕の割合（平均）\nEF：偽手術群 71％ ／ 梗塞群 38％ ／ シート群 54％\n瘢痕の割合：偽手術群 0％ ／ 梗塞群 34％ ／ シート群 19％\n問1\n実験1の結果から分かる客観的な事柄を述べよ。\n実験2\nシート群と同じ心筋シートに、血管を作る細胞（血管内皮細胞）をあらかじめ混ぜておいた共培養シー\nト群を新たに設け、シート群と比較した。4週間後に、貼ったシートの細胞のうち生き残っていた割合\nとEFを調べた。また、心室性の不整脈が観察されたラットの数も調べた（表2）。\n表2\n4週間後の細胞の生残率・EF・不整脈の発生（各群10匹）\n移植した細胞の生残率：シート群 11％ ／ 共培養シート群 27％\nEF：シート群 54％ ／ 共培養シート群 62％\n心室性不整脈が観察されたラット：梗塞群 2匹 ／ シート群 4匹 ／ 共培養シート群 2匹\n問2\n実験2の結果から読み取れることを考察せよ。\n問3\nこの治療法を実際の医療に応用するにあたって、必要な事柄や問題点を述べよ。";
+const INSTRUCTION = "あなたは岡山大学薬学部創薬科学科「総合型選抜」の面接官です。受験生（私）と模擬面接を行ってください。\n【進め方】\n・質問は1つずつ出し、私の返答を待ってから次に進むこと\n・最初に、今日解いた小論文の要旨を1分で説明させること\n・次に、私の回答について、考察の根拠・別の解釈の可能性・改善できる実験の順に深掘りすること\n・私の回答に出てきた専門用語は、定義を口述で確認すること\n・質問は全部で6〜8個。模範解答や答えは先に教えないこと\n・全部終わったら、良かった点と改善点を簡潔に伝えること";
+const KEY = 'pharm_ans_q11';
+const areas = document.querySelectorAll('textarea.ans');
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+  areas.forEach((a, i) => { if (saved[i]) a.value = saved[i]; });
+} catch (e) {}
+areas.forEach(a => a.addEventListener('input', () => {
+  try { localStorage.setItem(KEY, JSON.stringify(Array.from(areas).map(x => x.value))); } catch (e) {}
+}));
+function buildPrompt() {
+  let ans = '';
+  areas.forEach(a => { ans += '【問' + a.dataset.q + 'の回答】\n' + (a.value.trim() || '（未入力）') + '\n\n'; });
+  return INSTRUCTION + '\n\n【小論文の問題】\n' + PROBLEM_TEXT + '\n\n【私の回答】\n' + ans + 'それでは面接を始めてください。最初の質問をお願いします。';
+}
+function showBox(prompt) {
+  const box = document.getElementById('promptBox');
+  box.style.display = 'block';
+  box.value = prompt;
+  box.select();
+  document.getElementById('aiStatus').textContent = '自動コピーできませんでした。下のボックスの内容をコピーして、AIに貼り付けてください。';
+}
+function openAI(url) {
+  const prompt = buildPrompt();
+  const status = document.getElementById('aiStatus');
+  window.open(url, '_blank');
+  const done = () => { status.textContent = 'プロンプトをコピーしました。開いたAIの入力欄に貼り付けて送信すると、面接が始まります。'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(prompt).then(done).catch(() => showBox(prompt));
+  } else { showBox(prompt); }
+}
+document.getElementById('btnChatGPT').addEventListener('click', () => openAI('https://chatgpt.com/'));
+document.getElementById('btnGemini').addEventListener('click', () => openAI('https://gemini.google.com/app'));
+</script>
+
 </div>
 </body>
 </html>

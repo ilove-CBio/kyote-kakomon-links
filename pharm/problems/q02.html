@@ -30,6 +30,13 @@ li{margin:.35em 0}
 .qitem:hover{background:var(--bg)}
 .qitem b{color:var(--accent)}
 footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--line);padding-top:10px}
+iframe.pdf{width:100%;height:540px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea.ans{width:100%;min-height:130px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:1rem;line-height:1.7;font-family:inherit}
+.aibtns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.aibtn{flex:1;min-width:200px;cursor:pointer;border:none;border-radius:10px;padding:14px 12px;font-size:1rem;font-weight:700;background:var(--accent);color:#fff}
+.aibtn.gem{background:#0f766e}
+#aiStatus{font-size:.9rem;color:#065f46;min-height:1.4em}
+#promptBox{width:100%;min-height:120px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -37,6 +44,9 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <a class="back" href="../index.html">← 一覧へ戻る</a>
 <h1>予想練習問題02　小論文（薬剤耐性菌と新規抗菌物質）<span class="tag">データ解釈型</span></h1>
 <p class="note">制限時間120分。字数の目安：問1は200字程度、問2は300字程度、問3は300字程度（本番の字数制限は公式には公表されていないため、これは練習用の目安である）。本問題は本番形式に準拠して作成したオリジナルの予想練習問題であり、実在の過去問題ではない。</p>
+<iframe class="pdf" src="https://drive.google.com/file/d/1qTltX4qu2EBJYb7FZflMDUDHQPN0LviK/preview" title="問題PDF" loading="lazy"></iframe>
+<p style="font-size:.85rem"><a href="https://drive.google.com/file/d/1qTltX4qu2EBJYb7FZflMDUDHQPN0LviK/view" target="_blank" rel="noopener">PDFを別タブで開く（印刷用）</a></p>
+<h2>問題（テキスト版）</h2>
 <p>細菌感染症の治療に使われる抗菌薬が効きにくい薬剤耐性菌の広がりは、世界的な健康課題となっている。ある研究グループは、土壌中の微生物が作る物質の中から、メチシリン耐性黄色ブドウ球菌（MRS A）にも効果が期待できる新規抗菌物質Fを見いだした。次の実験1・2は、その性質を調べたものである。</p>
 <h3>実験1</h3>
 <p>MRSAの臨床分離株A〜Dについて、物質Fと、MRSAの治療に用いられる抗菌薬バンコマイシンの最小発育阻止濃度（MIC：細菌の発育を阻止できる最も低い濃度）を測定した（表1）。なお、菌株Cは、バンコマイシンの効きにくい株として分離されたものである。</p>
@@ -50,6 +60,16 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <h3>問2</h3>
 <h3>実験2の結果から読み取れることを考察せよ。</h3>
 <h3>問3　物質Fを実用化するにあたって、あるいは薬剤耐性菌への対策全体について、必要な事柄や問題点を述べよ。</h3>
+<h2>回答を入力する</h2>
+<h3>問1 の回答</h3>
+<textarea class="ans" data-q="1" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<h3>問2 の回答</h3>
+<textarea class="ans" data-q="2" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<h3>問3 の回答</h3>
+<textarea class="ans" data-q="3" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<div class="aibtns"><button class="aibtn" id="btnChatGPT" type="button">この回答でAI面接をはじめる（ChatGPT）</button><button class="aibtn gem" id="btnGemini" type="button">この回答でAI面接をはじめる（Gemini）</button></div>
+<p id="aiStatus"></p>
+<textarea id="promptBox" style="display:none" readonly></textarea>
 <details><summary>解答・解説編（解き終わってから開く）</summary>
 <h3>模範解答</h3>
 <p>問1：物質Fは4株すべてに対してバンコマイシンより低いMICを示し、より低い濃度で発育を阻止できる。特に、バンコマイシンの効きにくい菌株CでもFのMICは2µg/mLと比較的低い。一方で、FのMICにも株ごとに0.5〜2µg/mLと4倍の差があり、効き方には株によるばらつきがある。</p>
@@ -63,7 +83,43 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <p>題材は、MRSA・バンコマイシン・MIC・バイオフィルム・薬剤耐性（AMR）に関する一般的な知見をもとに再構成したオリジナル問題である。</p>
 </details>
 <div class="nav"><a href="q01.html">← 前の問題</a><a href="q03.html">次の問題 →</a></div>
-<footer>オリジナルの予想練習問題です（実在の過去問題ではありません）。</footer>
+<footer>オリジナルの予想練習問題です（実在の過去問題ではありません）。</footer><script>
+const PROBLEM_TEXT = "細菌感染症の治療に使われる抗菌薬が効きにくい薬剤耐性菌の広がりは、世界的な健康課題となってい\nる。ある研究グループは、土壌中の微生物が作る物質の中から、メチシリン耐性黄色ブドウ球菌（MRS\nA）にも効果が期待できる新規抗菌物質Fを見いだした。次の実験1・2は、その性質を調べたものである\n。\n実験1\nMRSAの臨床分離株A〜Dについて、物質Fと、MRSAの治療に用いられる抗菌薬バンコマイシンの最小発\n育阻止濃度（MIC：細菌の発育を阻止できる最も低い濃度）を測定した（表1）。なお、菌株Cは、バン\nコマイシンの効きにくい株として分離されたものである。\n表1\n最小発育阻止濃度 MIC（µg/mL）\n菌株A：物質F 0.5 ／ バンコマイシン 1\n菌株B：物質F 0.5 ／ バンコマイシン 2\n菌株C：物質F 2 ／ バンコマイシン 8\n菌株D：物質F 1 ／ バンコマイシン 4\n問1\n実験1の結果から分かる客観的な事柄を述べよ。\n実験2\n菌株Aを用いて次の実験を行った。（a）物質FをMICの4倍の濃度で作用させると、生菌数は1時間後に1\n0分の1、3時間後に1000分の1、6時間後には1万分の1以下になった。一方、MICと同じ濃度で作用させ\nると、生菌数は3時間後に100分の1まで減ったが、24時間後には初めの約2分の1まで再び増えた。（b\n）菌がバイオフィルム（細菌が集まって作る膜状の集合体）を形成した状態では、浮遊した菌を99.9%\n以上殺菌できる濃度（MICの4倍）の16倍の濃度で作用させても、生菌数は10分の1程度しか減らなかっ\nた。\n問2\n実験2の結果から読み取れることを考察せよ。\n問3\n物質Fを実用化するにあたって、あるいは薬剤耐性菌への対策全体について、必要な事柄や問題点を述\nべよ。";
+const INSTRUCTION = "あなたは岡山大学薬学部創薬科学科「総合型選抜」の面接官です。受験生（私）と模擬面接を行ってください。\n【進め方】\n・質問は1つずつ出し、私の返答を待ってから次に進むこと\n・最初に、今日解いた小論文の要旨を1分で説明させること\n・次に、私の回答について、考察の根拠・別の解釈の可能性・改善できる実験の順に深掘りすること\n・私の回答に出てきた専門用語は、定義を口述で確認すること\n・質問は全部で6〜8個。模範解答や答えは先に教えないこと\n・全部終わったら、良かった点と改善点を簡潔に伝えること";
+const KEY = 'pharm_ans_q02';
+const areas = document.querySelectorAll('textarea.ans');
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+  areas.forEach((a, i) => { if (saved[i]) a.value = saved[i]; });
+} catch (e) {}
+areas.forEach(a => a.addEventListener('input', () => {
+  try { localStorage.setItem(KEY, JSON.stringify(Array.from(areas).map(x => x.value))); } catch (e) {}
+}));
+function buildPrompt() {
+  let ans = '';
+  areas.forEach(a => { ans += '【問' + a.dataset.q + 'の回答】\n' + (a.value.trim() || '（未入力）') + '\n\n'; });
+  return INSTRUCTION + '\n\n【小論文の問題】\n' + PROBLEM_TEXT + '\n\n【私の回答】\n' + ans + 'それでは面接を始めてください。最初の質問をお願いします。';
+}
+function showBox(prompt) {
+  const box = document.getElementById('promptBox');
+  box.style.display = 'block';
+  box.value = prompt;
+  box.select();
+  document.getElementById('aiStatus').textContent = '自動コピーできませんでした。下のボックスの内容をコピーして、AIに貼り付けてください。';
+}
+function openAI(url) {
+  const prompt = buildPrompt();
+  const status = document.getElementById('aiStatus');
+  window.open(url, '_blank');
+  const done = () => { status.textContent = 'プロンプトをコピーしました。開いたAIの入力欄に貼り付けて送信すると、面接が始まります。'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(prompt).then(done).catch(() => showBox(prompt));
+  } else { showBox(prompt); }
+}
+document.getElementById('btnChatGPT').addEventListener('click', () => openAI('https://chatgpt.com/'));
+document.getElementById('btnGemini').addEventListener('click', () => openAI('https://gemini.google.com/app'));
+</script>
+
 </div>
 </body>
 </html>

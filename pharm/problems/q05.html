@@ -30,6 +30,13 @@ li{margin:.35em 0}
 .qitem:hover{background:var(--bg)}
 .qitem b{color:var(--accent)}
 footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--line);padding-top:10px}
+iframe.pdf{width:100%;height:540px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea.ans{width:100%;min-height:130px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:1rem;line-height:1.7;font-family:inherit}
+.aibtns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.aibtn{flex:1;min-width:200px;cursor:pointer;border:none;border-radius:10px;padding:14px 12px;font-size:1rem;font-weight:700;background:var(--accent);color:#fff}
+.aibtn.gem{background:#0f766e}
+#aiStatus{font-size:.9rem;color:#065f46;min-height:1.4em}
+#promptBox{width:100%;min-height:120px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -37,6 +44,9 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <a class="back" href="../index.html">← 一覧へ戻る</a>
 <h1>予想練習問題05　小論文（抗体医薬と認知症）<span class="tag">データ解釈型</span></h1>
 <p class="note">制限時間120分。字数の目安：問1は200字程度、問2は300字程度、問3は300字程度（本番の字数制限は公式には公表されていないため、これは練習用の目安である）。本問題は本番形式に準拠して作成したオリジナルの予想練習問題であり、実在の過去問題ではない。</p>
+<iframe class="pdf" src="https://drive.google.com/file/d/1d5U6mS_scZaM1zLrG5ZGtpyTok13O08l/preview" title="問題PDF" loading="lazy"></iframe>
+<p style="font-size:.85rem"><a href="https://drive.google.com/file/d/1d5U6mS_scZaM1zLrG5ZGtpyTok13O08l/view" target="_blank" rel="noopener">PDFを別タブで開く（印刷用）</a></p>
+<h2>問題（テキスト版）</h2>
 <p>アルツハイマー病では、脳内にアミロイドβというタンパク質が蓄積することが知られている。ある研究グループは、アミロイドβに結合してその除去を促す抗体医薬Mを開発し、軽度のアルツハイマー病患者を対象に臨床試験を行った。次の実験1・2は、その結果である。</p>
 <h3>実験1</h3>
 <p>患者を3つの群に分け、プラセボ（有効成分を含まない薬）、抗体医薬Mの低用量、Mの高用量のいずれかを月に1回、12か月間投与した。脳内のアミロイド蓄積量と認知機能スコアを、投与前と比較した（表1）。認知機能スコアの変化は、数値が小さい（マイナスが小さい）ほど悪化が緩やかであることを示す。</p>
@@ -51,6 +61,16 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <h3>実験2の結果から読み取れることを考察せよ。</h3>
 <h3>問3</h3>
 <p>抗体医薬Mを実際の治療薬として実用化するにあたって、必要な事柄や問題点を述べよ。</p>
+<h2>回答を入力する</h2>
+<h3>問1 の回答</h3>
+<textarea class="ans" data-q="1" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<h3>問2 の回答</h3>
+<textarea class="ans" data-q="2" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<h3>問3 の回答</h3>
+<textarea class="ans" data-q="3" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<div class="aibtns"><button class="aibtn" id="btnChatGPT" type="button">この回答でAI面接をはじめる（ChatGPT）</button><button class="aibtn gem" id="btnGemini" type="button">この回答でAI面接をはじめる（Gemini）</button></div>
+<p id="aiStatus"></p>
+<textarea id="promptBox" style="display:none" readonly></textarea>
 <details><summary>解答・解説編（解き終わってから開く）</summary>
 <h3>模範解答</h3>
 <p>問1：抗体医薬Mを投与した群では、用量が多いほどアミロイド蓄積量が減少し、高用量群では投与前の55%まで低下した。一方プラセボ群では103とほぼ変わらなかった。認知機能スコアは全群で悪化したが、Mの投与群では悪化の幅が小さく、高用量群で最も小さかった。ただしスコアの改善ではなく、悪化が緩やかになったにとどまる。</p>
@@ -64,7 +84,43 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <p>題材は、抗アミロイドβ抗体医薬の臨床試験（アミロイド除去、ARIA、APOE4との関連）に関する一般的な知見をもとに再構成したオリジナル問題である。数値は整合性を確認して設定した仮想データである。</p>
 </details>
 <div class="nav"><a href="q04.html">← 前の問題</a><a href="q06.html">次の問題 →</a></div>
-<footer>オリジナルの予想練習問題です（実在の過去問題ではありません）。</footer>
+<footer>オリジナルの予想練習問題です（実在の過去問題ではありません）。</footer><script>
+const PROBLEM_TEXT = "アルツハイマー病では、脳内にアミロイドβというタンパク質が蓄積することが知られている。ある研\n究グループは、アミロイドβに結合してその除去を促す抗体医薬Mを開発し、軽度のアルツハイマー病\n患者を対象に臨床試験を行った。次の実験1・2は、その結果である。\n実験1\n患者を3つの群に分け、プラセボ（有効成分を含まない薬）、抗体医薬Mの低用量、Mの高用量のいずれ\nかを月に1回、12か月間投与した。脳内のアミロイド蓄積量と認知機能スコアを、投与前と比較した（\n表1）。認知機能スコアの変化は、数値が小さい（マイナスが小さい）ほど悪化が緩やかであることを\n示す。\n表1\n12か月間の変化（各群の平均）\nアミロイド蓄積量の指数（投与前を100とする）：プラセボ群 103 ／ M低用量群 78 ／ M高用量群 55\n認知機能スコアの変化（点）：プラセボ群 −4.2 ／ M低用量群 −3.4 ／ M高用量群 −2.9\n問1\n実験1の結果から分かる客観的な事柄を述べよ。\n実験2\n投与期間中に、脳のむくみや小さな出血といった副作用（ARIA）が見られた患者の割合は、プラセボ群\nで1%、M低用量群で9%、M高用量群で21%であった。また、遺伝子APOE4をもつ患者では高用量群の\n発生率が34%であったのに対し、もたない患者では12%であった。さらに、Mの高用量を6か月で中止し\nた群では、12か月時点のアミロイド蓄積量の指数は82であった。\n問2\n実験2の結果から読み取れることを考察せよ。\n問3\n抗体医薬Mを実際の治療薬として実用化するにあたって、必要な事柄や問題点を述べよ。";
+const INSTRUCTION = "あなたは岡山大学薬学部創薬科学科「総合型選抜」の面接官です。受験生（私）と模擬面接を行ってください。\n【進め方】\n・質問は1つずつ出し、私の返答を待ってから次に進むこと\n・最初に、今日解いた小論文の要旨を1分で説明させること\n・次に、私の回答について、考察の根拠・別の解釈の可能性・改善できる実験の順に深掘りすること\n・私の回答に出てきた専門用語は、定義を口述で確認すること\n・質問は全部で6〜8個。模範解答や答えは先に教えないこと\n・全部終わったら、良かった点と改善点を簡潔に伝えること";
+const KEY = 'pharm_ans_q05';
+const areas = document.querySelectorAll('textarea.ans');
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+  areas.forEach((a, i) => { if (saved[i]) a.value = saved[i]; });
+} catch (e) {}
+areas.forEach(a => a.addEventListener('input', () => {
+  try { localStorage.setItem(KEY, JSON.stringify(Array.from(areas).map(x => x.value))); } catch (e) {}
+}));
+function buildPrompt() {
+  let ans = '';
+  areas.forEach(a => { ans += '【問' + a.dataset.q + 'の回答】\n' + (a.value.trim() || '（未入力）') + '\n\n'; });
+  return INSTRUCTION + '\n\n【小論文の問題】\n' + PROBLEM_TEXT + '\n\n【私の回答】\n' + ans + 'それでは面接を始めてください。最初の質問をお願いします。';
+}
+function showBox(prompt) {
+  const box = document.getElementById('promptBox');
+  box.style.display = 'block';
+  box.value = prompt;
+  box.select();
+  document.getElementById('aiStatus').textContent = '自動コピーできませんでした。下のボックスの内容をコピーして、AIに貼り付けてください。';
+}
+function openAI(url) {
+  const prompt = buildPrompt();
+  const status = document.getElementById('aiStatus');
+  window.open(url, '_blank');
+  const done = () => { status.textContent = 'プロンプトをコピーしました。開いたAIの入力欄に貼り付けて送信すると、面接が始まります。'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(prompt).then(done).catch(() => showBox(prompt));
+  } else { showBox(prompt); }
+}
+document.getElementById('btnChatGPT').addEventListener('click', () => openAI('https://chatgpt.com/'));
+document.getElementById('btnGemini').addEventListener('click', () => openAI('https://gemini.google.com/app'));
+</script>
+
 </div>
 </body>
 </html>

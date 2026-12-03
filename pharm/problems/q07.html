@@ -30,6 +30,13 @@ li{margin:.35em 0}
 .qitem:hover{background:var(--bg)}
 .qitem b{color:var(--accent)}
 footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--line);padding-top:10px}
+iframe.pdf{width:100%;height:540px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea.ans{width:100%;min-height:130px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:1rem;line-height:1.7;font-family:inherit}
+.aibtns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.aibtn{flex:1;min-width:200px;cursor:pointer;border:none;border-radius:10px;padding:14px 12px;font-size:1rem;font-weight:700;background:var(--accent);color:#fff}
+.aibtn.gem{background:#0f766e}
+#aiStatus{font-size:.9rem;color:#065f46;min-height:1.4em}
+#promptBox{width:100%;min-height:120px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -37,6 +44,9 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <a class="back" href="../index.html">← 一覧へ戻る</a>
 <h1>予想練習問題07　小論文（ワクチンの効果と持続）<span class="tag">データ解釈型</span></h1>
 <p class="note">制限時間120分。字数の目安：問1は200字程度、問2は300字程度、問3は300字程度（本番の字数制限は公式には公表されていないため、これは練習用の目安である）。本問題は本番形式に準拠して作成したオリジナルの予想練習問題であり、実在の過去問題ではない。</p>
+<iframe class="pdf" src="https://drive.google.com/file/d/1gYpkUOT1iAqXlcFmtlKtPDFjYl6LM10P/preview" title="問題PDF" loading="lazy"></iframe>
+<p style="font-size:.85rem"><a href="https://drive.google.com/file/d/1gYpkUOT1iAqXlcFmtlKtPDFjYl6LM10P/view" target="_blank" rel="noopener">PDFを別タブで開く（印刷用）</a></p>
+<h2>問題（テキスト版）</h2>
 <p>感染症Xは、新しく出現したウイルスによって起こる呼吸器感染症である。ウイルスへの感染を防ぐことを目的にワクチンWが開発され、大規模な臨床研究が行われた。次の実験1・2は、その結果である。</p>
 <h3>実験1</h3>
 <p>健康な成人にワクチンWを4週間隔で2回接種し、血液中の抗体価（ウイルスに結合する抗体の量の指標、接種前の平均を1とした倍率）と副反応を調べた（表1）。また、接種群と非接種群で、その後6か月間の感染症Xの発症率を比較した。</p>
@@ -51,6 +61,16 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <h3>実験2の結果から読み取れることを考察せよ。</h3>
 <h3>問3</h3>
 <p>ワクチンWを社会で広く使っていくにあたって、必要な事柄や問題点を述べよ。</p>
+<h2>回答を入力する</h2>
+<h3>問1 の回答</h3>
+<textarea class="ans" data-q="1" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<h3>問2 の回答</h3>
+<textarea class="ans" data-q="2" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<h3>問3 の回答</h3>
+<textarea class="ans" data-q="3" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<div class="aibtns"><button class="aibtn" id="btnChatGPT" type="button">この回答でAI面接をはじめる（ChatGPT）</button><button class="aibtn gem" id="btnGemini" type="button">この回答でAI面接をはじめる（Gemini）</button></div>
+<p id="aiStatus"></p>
+<textarea id="promptBox" style="display:none" readonly></textarea>
 <details><summary>解答・解説編（解き終わってから開く）</summary>
 <h3>模範解答</h3>
 <p>問1：ワクチンWの接種により抗体価は大きく上昇し、1回目で18倍、2回目で96倍になったが、6か月後には41倍まで低下した。副反応としての発熱は2回目のほうが多く（24%）、接種を重ねるほど反応が強く出ている。発症率は非接種群2.4%に対して接種群0.3%であり、この観察期間・集団では発症を大きく減らす効果が見られた。</p>
@@ -65,7 +85,43 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <p>題材は、ワクチンの抗体価・副反応・変異株・追加接種に関する一般的な知見をもとに再構成したオリジナル問題である。数値は整合性を確認して設定した仮想データである。</p>
 </details>
 <div class="nav"><a href="q06.html">← 前の問題</a><a href="q08.html">次の問題 →</a></div>
-<footer>オリジナルの予想練習問題です（実在の過去問題ではありません）。</footer>
+<footer>オリジナルの予想練習問題です（実在の過去問題ではありません）。</footer><script>
+const PROBLEM_TEXT = "感染症Xは、新しく出現したウイルスによって起こる呼吸器感染症である。ウイルスへの感染を防ぐこ\nとを目的にワクチンWが開発され、大規模な臨床研究が行われた。次の実験1・2は、その結果である。\n実験1\n健康な成人にワクチンWを4週間隔で2回接種し、血液中の抗体価（ウイルスに結合する抗体の量の指標\n、接種前の平均を1とした倍率）と副反応を調べた（表1）。また、接種群と非接種群で、その後6か月\n間の感染症Xの発症率を比較した。\n表1\n抗体価と副反応\n抗体価（倍率）：接種前 1 ／ 1回目接種4週後 18 ／ 2回目接種4週後 96 ／ 2回目接種6か月後 41\n発熱（38℃以上）が出た人の割合：1回目接種後 6% ／ 2回目接種後 24%\n6か月間の発症率：非接種群 2.4% ／ 接種群 0.3%\n問1\n実験1の結果から分かる客観的な事柄を述べよ。\n実験2\n年齢群別に2回目接種4週後の抗体価を比べると、18〜39歳で128倍、40〜64歳で92倍、65歳以上で57\n倍であった。また、65歳以上では2回目接種6か月後の抗体価が21倍まで低下していた（18〜39歳では5\n8倍）。一方、ウイルスの変異株Yについて実験室で調べると、ワクチン接種者の血液がウイルスを中和\nする働きは、従来のウイルスに対する場合の約5分の1に低下していた。\n問2\n実験2の結果から読み取れることを考察せよ。\n問3\nワクチンWを社会で広く使っていくにあたって、必要な事柄や問題点を述べよ。";
+const INSTRUCTION = "あなたは岡山大学薬学部創薬科学科「総合型選抜」の面接官です。受験生（私）と模擬面接を行ってください。\n【進め方】\n・質問は1つずつ出し、私の返答を待ってから次に進むこと\n・最初に、今日解いた小論文の要旨を1分で説明させること\n・次に、私の回答について、考察の根拠・別の解釈の可能性・改善できる実験の順に深掘りすること\n・私の回答に出てきた専門用語は、定義を口述で確認すること\n・質問は全部で6〜8個。模範解答や答えは先に教えないこと\n・全部終わったら、良かった点と改善点を簡潔に伝えること";
+const KEY = 'pharm_ans_q07';
+const areas = document.querySelectorAll('textarea.ans');
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+  areas.forEach((a, i) => { if (saved[i]) a.value = saved[i]; });
+} catch (e) {}
+areas.forEach(a => a.addEventListener('input', () => {
+  try { localStorage.setItem(KEY, JSON.stringify(Array.from(areas).map(x => x.value))); } catch (e) {}
+}));
+function buildPrompt() {
+  let ans = '';
+  areas.forEach(a => { ans += '【問' + a.dataset.q + 'の回答】\n' + (a.value.trim() || '（未入力）') + '\n\n'; });
+  return INSTRUCTION + '\n\n【小論文の問題】\n' + PROBLEM_TEXT + '\n\n【私の回答】\n' + ans + 'それでは面接を始めてください。最初の質問をお願いします。';
+}
+function showBox(prompt) {
+  const box = document.getElementById('promptBox');
+  box.style.display = 'block';
+  box.value = prompt;
+  box.select();
+  document.getElementById('aiStatus').textContent = '自動コピーできませんでした。下のボックスの内容をコピーして、AIに貼り付けてください。';
+}
+function openAI(url) {
+  const prompt = buildPrompt();
+  const status = document.getElementById('aiStatus');
+  window.open(url, '_blank');
+  const done = () => { status.textContent = 'プロンプトをコピーしました。開いたAIの入力欄に貼り付けて送信すると、面接が始まります。'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(prompt).then(done).catch(() => showBox(prompt));
+  } else { showBox(prompt); }
+}
+document.getElementById('btnChatGPT').addEventListener('click', () => openAI('https://chatgpt.com/'));
+document.getElementById('btnGemini').addEventListener('click', () => openAI('https://gemini.google.com/app'));
+</script>
+
 </div>
 </body>
 </html>

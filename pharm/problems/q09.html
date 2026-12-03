@@ -30,6 +30,13 @@ li{margin:.35em 0}
 .qitem:hover{background:var(--bg)}
 .qitem b{color:var(--accent)}
 footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--line);padding-top:10px}
+iframe.pdf{width:100%;height:540px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea.ans{width:100%;min-height:130px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:1rem;line-height:1.7;font-family:inherit}
+.aibtns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.aibtn{flex:1;min-width:200px;cursor:pointer;border:none;border-radius:10px;padding:14px 12px;font-size:1rem;font-weight:700;background:var(--accent);color:#fff}
+.aibtn.gem{background:#0f766e}
+#aiStatus{font-size:.9rem;color:#065f46;min-height:1.4em}
+#promptBox{width:100%;min-height:120px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -37,11 +44,22 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <a class="back" href="../index.html">← 一覧へ戻る</a>
 <h1>予想練習問題09　小論文（臨床ケース：降圧薬と低カリウム血症）<span class="tag">臨床ケース型</span></h1>
 <p class="note">制限時間120分。字数の目安：問1は400字程度、問2は600〜800字程度。本問題は、2025年度入試の出題形式（臨床ケース＋仮説立案＋検証設計型・2問構成）に準拠して作成したオリジナルの予想練習問題であり、実在の過去問題ではない。</p>
+<iframe class="pdf" src="https://drive.google.com/file/d/1UoWoEe8mgDjH0LRrEQOGQVsTYVxNNk1b/preview" title="問題PDF" loading="lazy"></iframe>
+<p style="font-size:.85rem"><a href="https://drive.google.com/file/d/1UoWoEe8mgDjH0LRrEQOGQVsTYVxNNk1b/view" target="_blank" rel="noopener">PDFを別タブで開く（印刷用）</a></p>
+<h2>問題（テキスト版）</h2>
 <p>次の文を読み、後の問いに答えよ。</p>
 <p>60歳代の男性Eさんは、高血圧のため2週間前から新しい降圧薬E（尿の量を増やすことで血圧を下げるタイプの薬）を飲み始めた。ところが3日前から、体がだるく、手足に力が入りにくいと感じるようになった。病院で血液検査をしたところ、血中のカリウム濃度が 2.8 mEq/Lと低くなっていた（正常範囲は 3.5〜5.0 mEq/L）。Eさんは降圧薬Eのほかに、便秘の薬をときどき飲んでいる。食事は普段と大きく変わっておらず、下痢や嘔吐はない。</p>
 <h3>問1</h3>
 <p>Eさんの血中カリウム濃度が低下した原因として考えられる可能性を、4つ挙げよ。（400字程度）</p>
 <h3>問2　問1で挙げた可能性のうち3つを選び、それぞれについて、原因であるかどうかを調べる方法を具体的に述べよ。ただし、手術を要する方法は除く。（600〜800字程度）</h3>
+<h2>回答を入力する</h2>
+<h3>問1 の回答</h3>
+<textarea class="ans" data-q="1" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<h3>問2 の回答</h3>
+<textarea class="ans" data-q="2" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<div class="aibtns"><button class="aibtn" id="btnChatGPT" type="button">この回答でAI面接をはじめる（ChatGPT）</button><button class="aibtn gem" id="btnGemini" type="button">この回答でAI面接をはじめる（Gemini）</button></div>
+<p id="aiStatus"></p>
+<textarea id="promptBox" style="display:none" readonly></textarea>
 <details><summary>解答・解説編（解き終わってから開く）</summary>
 <h3>模範解答</h3>
 <p>問1：（1）降圧薬Eの作用により、尿とともにカリウムが体の外へ多く排泄された可能性。降圧薬Eは尿量を増やすタイプの薬であり、カリウムの排泄を増やすことが知られている。（2）副腎から分泌されるアルドステロンというホルモンが過剰に出る病気（原発性アルドステロン症など）があり、尿中のカリウム排泄が増えている可能性。（3）食事からのカリウム摂取が不足している、あるいは便秘の薬の使いすぎなどで腸からのカリウム喪失が増えている可能性。（4）血液中のカリウムが細胞の中へ移動したために、見かけ上、血中濃度が下がっている可能性（インスリンの作用や血液がアルカリ性に傾く状態などが関係する）。</p>
@@ -54,7 +72,43 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <p>題材は、利尿薬による低カリウム血症、原発性アルドステロン症、カリウムの摂取・排泄・体内分布に関する一般的な知見をもとに再構成したオリジナル問題である。問題形式は2025年度入試の公式出題意図に準拠した。</p>
 </details>
 <div class="nav"><a href="q08.html">← 前の問題</a><a href="q10.html">次の問題 →</a></div>
-<footer>オリジナルの予想練習問題です（実在の過去問題ではありません）。</footer>
+<footer>オリジナルの予想練習問題です（実在の過去問題ではありません）。</footer><script>
+const PROBLEM_TEXT = "次の文を読み、後の問いに答えよ。\n60歳代の男性Eさんは、高血圧のため2週間前から新しい降圧薬E（尿の量を増やすことで血圧を下げる\nタイプの薬）を飲み始めた。ところが3日前から、体がだるく、手足に力が入りにくいと感じるように\nなった。病院で血液検査をしたところ、血中のカリウム濃度が 2.8 mEq/L\nと低くなっていた（正常範囲は 3.5〜5.0\nmEq/L）。Eさんは降圧薬Eのほかに、便秘の薬をときどき飲んでいる。食事は普段と大きく変わってお\nらず、下痢や嘔吐はない。\n問1\nEさんの血中カリウム濃度が低下した原因として考えられる可能性を、4つ挙げよ。（400字程度）\n問2\n問1で挙げた可能性のうち3つを選び、それぞれについて、原因であるかどうかを調べる方法を具体的に\n述べよ。ただし、手術を要する方法は除く。（600〜800字程度）";
+const INSTRUCTION = "あなたは岡山大学薬学部創薬科学科「総合型選抜」の面接官です。受験生（私）と模擬面接を行ってください。\n【進め方】\n・質問は1つずつ出し、私の返答を待ってから次に進むこと\n・最初に、今日解いた小論文の要旨を1分で説明させること\n・次に、私の回答について、考察の根拠・別の解釈の可能性・改善できる実験の順に深掘りすること\n・私の回答に出てきた専門用語は、定義を口述で確認すること\n・質問は全部で6〜8個。模範解答や答えは先に教えないこと\n・全部終わったら、良かった点と改善点を簡潔に伝えること";
+const KEY = 'pharm_ans_q09';
+const areas = document.querySelectorAll('textarea.ans');
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+  areas.forEach((a, i) => { if (saved[i]) a.value = saved[i]; });
+} catch (e) {}
+areas.forEach(a => a.addEventListener('input', () => {
+  try { localStorage.setItem(KEY, JSON.stringify(Array.from(areas).map(x => x.value))); } catch (e) {}
+}));
+function buildPrompt() {
+  let ans = '';
+  areas.forEach(a => { ans += '【問' + a.dataset.q + 'の回答】\n' + (a.value.trim() || '（未入力）') + '\n\n'; });
+  return INSTRUCTION + '\n\n【小論文の問題】\n' + PROBLEM_TEXT + '\n\n【私の回答】\n' + ans + 'それでは面接を始めてください。最初の質問をお願いします。';
+}
+function showBox(prompt) {
+  const box = document.getElementById('promptBox');
+  box.style.display = 'block';
+  box.value = prompt;
+  box.select();
+  document.getElementById('aiStatus').textContent = '自動コピーできませんでした。下のボックスの内容をコピーして、AIに貼り付けてください。';
+}
+function openAI(url) {
+  const prompt = buildPrompt();
+  const status = document.getElementById('aiStatus');
+  window.open(url, '_blank');
+  const done = () => { status.textContent = 'プロンプトをコピーしました。開いたAIの入力欄に貼り付けて送信すると、面接が始まります。'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(prompt).then(done).catch(() => showBox(prompt));
+  } else { showBox(prompt); }
+}
+document.getElementById('btnChatGPT').addEventListener('click', () => openAI('https://chatgpt.com/'));
+document.getElementById('btnGemini').addEventListener('click', () => openAI('https://gemini.google.com/app'));
+</script>
+
 </div>
 </body>
 </html>

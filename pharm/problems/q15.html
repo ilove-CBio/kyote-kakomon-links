@@ -30,6 +30,13 @@ li{margin:.35em 0}
 .qitem:hover{background:var(--bg)}
 .qitem b{color:var(--accent)}
 footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--line);padding-top:10px}
+iframe.pdf{width:100%;height:540px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea.ans{width:100%;min-height:130px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:1rem;line-height:1.7;font-family:inherit}
+.aibtns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.aibtn{flex:1;min-width:200px;cursor:pointer;border:none;border-radius:10px;padding:14px 12px;font-size:1rem;font-weight:700;background:var(--accent);color:#fff}
+.aibtn.gem{background:#0f766e}
+#aiStatus{font-size:.9rem;color:#065f46;min-height:1.4em}
+#promptBox{width:100%;min-height:120px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -37,6 +44,9 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <a class="back" href="../index.html">← 一覧へ戻る</a>
 <h1>予想練習問題15　小論文（治療域と用量設定）<span class="tag">データ解釈型・薬理</span></h1>
 <p class="note">制限時間120分。字数の目安：問1は200字程度、問2は300字程度、問3は300字程度（本番の字数制限は公式には公表されていないため、これは練習用の目安である）。本問題は本番形式に準拠して作成したオリジナルの予想練習問題であり、実在の過去問題ではない。題材は薬理学（薬のはたらき方）の基本的な考え方をもとに、高校の生物・化学の用語と内容で解けるよう構成した。</p>
+<iframe class="pdf" src="https://drive.google.com/file/d/1XfESbjDooRJzpcflQFqTl4WxvA6nU3GJ/preview" title="問題PDF" loading="lazy"></iframe>
+<p style="font-size:.85rem"><a href="https://drive.google.com/file/d/1XfESbjDooRJzpcflQFqTl4WxvA6nU3GJ/view" target="_blank" rel="noopener">PDFを別タブで開く（印刷用）</a></p>
+<h2>問題（テキスト版）</h2>
 <p>新しい鎮痛薬の候補Qについて、手術後の痛みをもつ患者を対象に、用量ごとに効果と副作用を調べた。効果は「痛みが半分以下になった人の割合」、副作用は「強い眠気が出た人の割合」で評価した（表1）。</p>
 <h3>実験1</h3>
 <div class="data">表1</div>
@@ -49,6 +59,16 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <h3>問2</h3>
 <h3>実験2の結果から読み取れることを考察せよ。</h3>
 <h3>問3　鎮痛薬Qを実際の治療に用いるにあたって、用量の設定や使い方について、必要な事柄や問題点を述べよ。</h3>
+<h2>回答を入力する</h2>
+<h3>問1 の回答</h3>
+<textarea class="ans" data-q="1" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<h3>問2 の回答</h3>
+<textarea class="ans" data-q="2" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<h3>問3 の回答</h3>
+<textarea class="ans" data-q="3" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<div class="aibtns"><button class="aibtn" id="btnChatGPT" type="button">この回答でAI面接をはじめる（ChatGPT）</button><button class="aibtn gem" id="btnGemini" type="button">この回答でAI面接をはじめる（Gemini）</button></div>
+<p id="aiStatus"></p>
+<textarea id="promptBox" style="display:none" readonly></textarea>
 <details><summary>解答・解説編（解き終わってから開く）</summary>
 <h3>模範解答</h3>
 <p>問1：用量を増やすほど、痛みが半分以下になった人の割合は15%から82%へと上昇したが、同時に強い眠気が出た人の割合も2%から45%へと上昇した。効果と副作用はともに用量に依存しており、用量を上げれば効果は高まるが、その分だけ副作用も増える関係にある。40 mgでは効果の伸び（65%→82%）に比べて眠気の増加（18%→45%）が大きく、用量を増やすほど割に合わなくなっている。</p>
@@ -66,7 +86,43 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <p>題材は、薬の用量と効果・副作用の関係（治療に適した用量の幅）、肝臓での代謝と高齢者での用量調整に関する薬理学の基本的な知見をもとに再構成したオリジナル問題である。数値は整合性を確認した仮想データである（効果・副作用とも用量に対して単調に増加。高齢者10 mgの値56%・16%は、若い患者の20 mgの値65%・18%に近い水準に設定）。</p>
 </details>
 <div class="nav"><a href="q14.html">← 前の問題</a><a href="q16.html">次の問題 →</a></div>
-<footer>オリジナルの予想練習問題です（実在の過去問題ではありません）。</footer>
+<footer>オリジナルの予想練習問題です（実在の過去問題ではありません）。</footer><script>
+const PROBLEM_TEXT = "新しい鎮痛薬の候補Qについて、手術後の痛みをもつ患者を対象に、用量ごとに効果と副作用を調べた\n。効果は「痛みが半分以下になった人の割合」、副作用は「強い眠気が出た人の割合」で評価した（表\n1）。\n実験1\n表1\n用量ごとの効果と副作用（若い患者・20〜50歳代）\n用量（mg）：5 ／ 10 ／ 20 ／ 40\n痛みが半分以下になった人の割合（%）：15 ／ 38 ／ 65 ／ 82\n強い眠気が出た人の割合（%）：2 ／ 6 ／ 18 ／ 45\n問1\n実験1の結果から分かる客観的な事柄を述べよ。\n実験2\n65歳以上の患者では、薬を分解する肝臓の働きが若い患者より低下しており、同じ用量でも薬の血中濃\n度が高くなりやすい。65歳以上の患者に10\nmgを投与したところ、痛みが半分以下になった人は56%、強い眠気が出た人は16%であった。これは\n、若い患者に20\nmgを投与した場合（65%・18%）に近い結果である。また、若い患者の中でも、体重の小さい人では\n強い眠気の割合が高い傾向が見られた。\n問2\n実験2の結果から読み取れることを考察せよ。\n問3\n鎮痛薬Qを実際の治療に用いるにあたって、用量の設定や使い方について、必要な事柄や問題点を述べ\nよ。";
+const INSTRUCTION = "あなたは岡山大学薬学部創薬科学科「総合型選抜」の面接官です。受験生（私）と模擬面接を行ってください。\n【進め方】\n・質問は1つずつ出し、私の返答を待ってから次に進むこと\n・最初に、今日解いた小論文の要旨を1分で説明させること\n・次に、私の回答について、考察の根拠・別の解釈の可能性・改善できる実験の順に深掘りすること\n・私の回答に出てきた専門用語は、定義を口述で確認すること\n・質問は全部で6〜8個。模範解答や答えは先に教えないこと\n・全部終わったら、良かった点と改善点を簡潔に伝えること";
+const KEY = 'pharm_ans_q15';
+const areas = document.querySelectorAll('textarea.ans');
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+  areas.forEach((a, i) => { if (saved[i]) a.value = saved[i]; });
+} catch (e) {}
+areas.forEach(a => a.addEventListener('input', () => {
+  try { localStorage.setItem(KEY, JSON.stringify(Array.from(areas).map(x => x.value))); } catch (e) {}
+}));
+function buildPrompt() {
+  let ans = '';
+  areas.forEach(a => { ans += '【問' + a.dataset.q + 'の回答】\n' + (a.value.trim() || '（未入力）') + '\n\n'; });
+  return INSTRUCTION + '\n\n【小論文の問題】\n' + PROBLEM_TEXT + '\n\n【私の回答】\n' + ans + 'それでは面接を始めてください。最初の質問をお願いします。';
+}
+function showBox(prompt) {
+  const box = document.getElementById('promptBox');
+  box.style.display = 'block';
+  box.value = prompt;
+  box.select();
+  document.getElementById('aiStatus').textContent = '自動コピーできませんでした。下のボックスの内容をコピーして、AIに貼り付けてください。';
+}
+function openAI(url) {
+  const prompt = buildPrompt();
+  const status = document.getElementById('aiStatus');
+  window.open(url, '_blank');
+  const done = () => { status.textContent = 'プロンプトをコピーしました。開いたAIの入力欄に貼り付けて送信すると、面接が始まります。'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(prompt).then(done).catch(() => showBox(prompt));
+  } else { showBox(prompt); }
+}
+document.getElementById('btnChatGPT').addEventListener('click', () => openAI('https://chatgpt.com/'));
+document.getElementById('btnGemini').addEventListener('click', () => openAI('https://gemini.google.com/app'));
+</script>
+
 </div>
 </body>
 </html>

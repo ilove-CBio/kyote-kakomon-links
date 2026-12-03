@@ -30,6 +30,13 @@ li{margin:.35em 0}
 .qitem:hover{background:var(--bg)}
 .qitem b{color:var(--accent)}
 footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--line);padding-top:10px}
+iframe.pdf{width:100%;height:540px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea.ans{width:100%;min-height:130px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:1rem;line-height:1.7;font-family:inherit}
+.aibtns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.aibtn{flex:1;min-width:200px;cursor:pointer;border:none;border-radius:10px;padding:14px 12px;font-size:1rem;font-weight:700;background:var(--accent);color:#fff}
+.aibtn.gem{background:#0f766e}
+#aiStatus{font-size:.9rem;color:#065f46;min-height:1.4em}
+#promptBox{width:100%;min-height:120px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -37,11 +44,22 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <a class="back" href="../index.html">← 一覧へ戻る</a>
 <h1>予想練習問題04　小論文（臨床ケース：薬と食品の相互作用）<span class="tag">臨床ケース型</span></h1>
 <p class="note">制限時間120分。字数の目安：問1は400字程度、問2は600〜800字程度。本問題は、2025年度入試の出題形式（臨床ケースを提示し、仮説とその検証方法を問う2問構成）に準拠して作成したオリジナルの予想練習問題であり、実在の過去問題ではない。</p>
+<iframe class="pdf" src="https://drive.google.com/file/d/1t5vgf30BSEI0hl8oWBdoVWuf-RLfPp_p/preview" title="問題PDF" loading="lazy"></iframe>
+<p style="font-size:.85rem"><a href="https://drive.google.com/file/d/1t5vgf30BSEI0hl8oWBdoVWuf-RLfPp_p/view" target="_blank" rel="noopener">PDFを別タブで開く（印刷用）</a></p>
+<h2>問題（テキスト版）</h2>
 <p>次の文を読み、後の問いに答えよ。</p>
 <p>60歳代の男性Bさんは、高血圧の治療のため、数年前から血圧を下げる薬A（カルシウム拮抗薬）を毎朝1錠服用しており、血圧は安定していた。ところが最近の2週間ほど、立ち上がったときにめまいを感じることが増え、家庭で測る血圧も以前より明らかに低い値が続いているという。Bさんはこの間、健康のために毎朝グレープフルーツを1個食べる習慣を新しく始めたほかは、生活に大きな変化はないと話している。なお、薬Aは主に肝臓や小腸に存在する薬物代謝酵素によって分解され、体内から消失していくことが知られている。</p>
 <h3>問1</h3>
 <p>Bさんの血圧が下がりすぎている原因として考えられる可能性を、4つ挙げよ。（400字程度）</p>
 <h3>問2　問1で挙げた可能性のうち3つを選び、それぞれについて、原因であるかどうかを調べる方法を具体的に述べよ。ただし、手術を要する方法は除く。（600〜800字程度）</h3>
+<h2>回答を入力する</h2>
+<h3>問1 の回答</h3>
+<textarea class="ans" data-q="1" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<h3>問2 の回答</h3>
+<textarea class="ans" data-q="2" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<div class="aibtns"><button class="aibtn" id="btnChatGPT" type="button">この回答でAI面接をはじめる（ChatGPT）</button><button class="aibtn gem" id="btnGemini" type="button">この回答でAI面接をはじめる（Gemini）</button></div>
+<p id="aiStatus"></p>
+<textarea id="promptBox" style="display:none" readonly></textarea>
 <details><summary>解答・解説編（解き終わってから開く）</summary>
 <h3>模範解答</h3>
 <p>問1：（1）グレープフルーツに含まれる成分が、薬Aを分解する薬物代謝酵素の働きを妨げ、薬Aの血中濃度が通常より高くなって作用が強まった可能性。（2）服薬の仕方の変化。飲み忘れた分を一度にまとめて飲んだ、受診先が増えて似た作用の薬が追加されたなど、実際に体内に入る薬の量が増えた可能性。（3）体調や生活の変化。発汗や下痢による脱水、食欲低下による減塩の徹底などで、同じ用量でも血圧が下がりやすい状態になった可能性。（4）新たに始めた市販薬・サプリメント・他の処方薬が、薬Aの作用を強めたり、それ自体が血圧を下げたりしている可能性。（なお、血圧計の不調や測定条件の変化といった、実際には下がっていない可能性も候補にはなりうる。）問2：（1）について：まず、グレープフルーツを食べ始めた時期と症状が出始めた時期が一致するかを、記録や聞き取りで確認する。そのうえで、医師の管理のもとでグレープフルーツの摂取を中止し、家庭血圧と症状の推移を観察する。中止後に血圧が元の水準に戻り症状が消えれば、グレープフルーツが原因である可能性が高いと判断できる。可能であれば薬Aの血中濃度を測定し、通常の範囲を超えていないかも確かめる。（2）について：残っている薬の数（残薬）を確認する。処方された日数に対して残薬が少なすぎれば、過量に服用している可能性が示される。また、お薬手帳や他の医療機関の受診歴を調べ、似た作用の薬が重複して処方されていないかを確認し、本人にも飲み方の変化を聞き取る。（3）について：体重の変化や血液検査（腎機能・電解質など）から脱水や体調の変化がないかを調べる。あわせて、家庭血圧の記録と食事・生活の記録を突き合わせ、血圧が大きく下がった日と体調・食事内容との対応関係を検討する。</p>
@@ -53,7 +71,43 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <p>題材は、グレープフルーツとカルシウム拮抗薬の相互作用（薬物代謝酵素CYP3A4の阻害）など、薬と食品・サプリメントの相互作用に関する一般的な知見をもとに再構成したオリジナル問題である。問題形式は2025年度入試の公式出題意図（スカイ予備校掲載の問題・概要で確認）に準拠した。</p>
 </details>
 <div class="nav"><a href="q03.html">← 前の問題</a><a href="q05.html">次の問題 →</a></div>
-<footer>オリジナルの予想練習問題です（実在の過去問題ではありません）。</footer>
+<footer>オリジナルの予想練習問題です（実在の過去問題ではありません）。</footer><script>
+const PROBLEM_TEXT = "次の文を読み、後の問いに答えよ。\n60歳代の男性Bさんは、高血圧の治療のため、数年前から血圧を下げる薬A（カルシウム拮抗薬）を毎朝\n1錠服用しており、血圧は安定していた。ところが最近の2週間ほど、立ち上がったときにめまいを感じ\nることが増え、家庭で測る血圧も以前より明らかに低い値が続いているという。Bさんはこの間、健康\nのために毎朝グレープフルーツを1個食べる習慣を新しく始めたほかは、生活に大きな変化はないと話\nしている。なお、薬Aは主に肝臓や小腸に存在する薬物代謝酵素によって分解され、体内から消失して\nいくことが知られている。\n問1\nBさんの血圧が下がりすぎている原因として考えられる可能性を、4つ挙げよ。（400字程度）\n問2\n問1で挙げた可能性のうち3つを選び、それぞれについて、原因であるかどうかを調べる方法を具体的に\n述べよ。ただし、手術を要する方法は除く。（600〜800字程度）";
+const INSTRUCTION = "あなたは岡山大学薬学部創薬科学科「総合型選抜」の面接官です。受験生（私）と模擬面接を行ってください。\n【進め方】\n・質問は1つずつ出し、私の返答を待ってから次に進むこと\n・最初に、今日解いた小論文の要旨を1分で説明させること\n・次に、私の回答について、考察の根拠・別の解釈の可能性・改善できる実験の順に深掘りすること\n・私の回答に出てきた専門用語は、定義を口述で確認すること\n・質問は全部で6〜8個。模範解答や答えは先に教えないこと\n・全部終わったら、良かった点と改善点を簡潔に伝えること";
+const KEY = 'pharm_ans_q04';
+const areas = document.querySelectorAll('textarea.ans');
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+  areas.forEach((a, i) => { if (saved[i]) a.value = saved[i]; });
+} catch (e) {}
+areas.forEach(a => a.addEventListener('input', () => {
+  try { localStorage.setItem(KEY, JSON.stringify(Array.from(areas).map(x => x.value))); } catch (e) {}
+}));
+function buildPrompt() {
+  let ans = '';
+  areas.forEach(a => { ans += '【問' + a.dataset.q + 'の回答】\n' + (a.value.trim() || '（未入力）') + '\n\n'; });
+  return INSTRUCTION + '\n\n【小論文の問題】\n' + PROBLEM_TEXT + '\n\n【私の回答】\n' + ans + 'それでは面接を始めてください。最初の質問をお願いします。';
+}
+function showBox(prompt) {
+  const box = document.getElementById('promptBox');
+  box.style.display = 'block';
+  box.value = prompt;
+  box.select();
+  document.getElementById('aiStatus').textContent = '自動コピーできませんでした。下のボックスの内容をコピーして、AIに貼り付けてください。';
+}
+function openAI(url) {
+  const prompt = buildPrompt();
+  const status = document.getElementById('aiStatus');
+  window.open(url, '_blank');
+  const done = () => { status.textContent = 'プロンプトをコピーしました。開いたAIの入力欄に貼り付けて送信すると、面接が始まります。'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(prompt).then(done).catch(() => showBox(prompt));
+  } else { showBox(prompt); }
+}
+document.getElementById('btnChatGPT').addEventListener('click', () => openAI('https://chatgpt.com/'));
+document.getElementById('btnGemini').addEventListener('click', () => openAI('https://gemini.google.com/app'));
+</script>
+
 </div>
 </body>
 </html>

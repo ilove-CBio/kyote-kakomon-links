@@ -30,6 +30,13 @@ li{margin:.35em 0}
 .qitem:hover{background:var(--bg)}
 .qitem b{color:var(--accent)}
 footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--line);padding-top:10px}
+iframe.pdf{width:100%;height:540px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea.ans{width:100%;min-height:130px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:1rem;line-height:1.7;font-family:inherit}
+.aibtns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.aibtn{flex:1;min-width:200px;cursor:pointer;border:none;border-radius:10px;padding:14px 12px;font-size:1rem;font-weight:700;background:var(--accent);color:#fff}
+.aibtn.gem{background:#0f766e}
+#aiStatus{font-size:.9rem;color:#065f46;min-height:1.4em}
+#promptBox{width:100%;min-height:120px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -37,6 +44,9 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <a class="back" href="../index.html">← 一覧へ戻る</a>
 <h1>予想練習問題13　小論文（英文資料：AIによる創薬スクリーニング）<span class="tag">英文資料型</span></h1>
 <p class="note">制限時間120分。字数の目安：問1は200字程度、問2は300字程度、問3は300字程度（本番の字数制限は公式には公表されていないため、これは練習用の目安である）。本問題は本番形式（英文の資料を用いることがある）に準拠して作成したオリジナルの予想練習問題であり、実在の過去問題ではない。英文資料は高校の英語＋理科の知識で読めるよう再構成したものである。</p>
+<iframe class="pdf" src="https://drive.google.com/file/d/1oHPWTlSDAh7rjr6bFGpfDl99yU9vdGqX/preview" title="問題PDF" loading="lazy"></iframe>
+<p style="font-size:.85rem"><a href="https://drive.google.com/file/d/1oHPWTlSDAh7rjr6bFGpfDl99yU9vdGqX/view" target="_blank" rel="noopener">PDFを別タブで開く（印刷用）</a></p>
+<h2>問題（テキスト版）</h2>
 <p>次の英文資料を読み、後の問いに答えよ。専門用語には注を付けた。</p>
 <p>Scientists are now using computers to find new medicines faster. In this study, researchers used a computer program to test 50,000 chemical compounds against a protein called enzyme K, which helps cancer cells grow. The program predicted how strongly each compound could bind to (attach to)enzyme K. Only 200 compounds showed strong binding. Next, the researchers tested these 200 compounds in the laboratory using cancer cells. They measured how much each compound could slow the growth of the cells. Only 18 compounds slowed cell growth by more than 50% at a concentration of 10 micromoles per litre. The other 182 compounds had little effect, even though the computer had predicted strong binding. The researchers also found that the computer's predictions were better for small compounds than for large ones. This result shows that computer screening can narrow a large list of candidates to a small group, but laboratory tests are still necessary to check real effects.（注：compound＝化合物、bind＝結合する、concentration＝濃度、micromole＝マイクロモル）</p>
 <h3>問1</h3>
@@ -50,6 +60,16 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <h3>追加の実験結果から読み取れることを考察せよ。</h3>
 <h3>問3</h3>
 <p>この研究成果を実際の治療薬の開発に応用するにあたって、必要な事柄や問題点を述べよ。</p>
+<h2>回答を入力する</h2>
+<h3>問1 の回答</h3>
+<textarea class="ans" data-q="1" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<h3>問2 の回答</h3>
+<textarea class="ans" data-q="2" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<h3>問3 の回答</h3>
+<textarea class="ans" data-q="3" placeholder="ここに自分の回答を書く（入力内容は自動で保存されます）"></textarea>
+<div class="aibtns"><button class="aibtn" id="btnChatGPT" type="button">この回答でAI面接をはじめる（ChatGPT）</button><button class="aibtn gem" id="btnGemini" type="button">この回答でAI面接をはじめる（Gemini）</button></div>
+<p id="aiStatus"></p>
+<textarea id="promptBox" style="display:none" readonly></textarea>
 <details><summary>解答・解説編（解き終わってから開く）</summary>
 <h3>英文資料の全訳</h3>
 <p>科学者たちは今、より速く新しい薬を見つけるためにコンピュータを使っている。この研究では、研究者たちはコンピュータプログラムを用いて、がん細胞の増殖を助ける酵素Kというタンパク質に対して5万種類の化合物を調べた。プログラムは、それぞれの化合物が酵素Kにどれだけ強く結合するかを予測した。強い結合を示したのは200種類だけだった。次に、研究者たちはこの200種類を、がん細胞を用いて実験室で調べた。それぞれの化合物が細胞の増殖をどれだけ遅らせるかを測定した。10マイクロモル毎リットルの濃度で細胞の増殖を50％以上遅らせたのは、18種類だけだった。残りの182種類は、コンピュータが強い結合を予測していたにもかかわらず、ほとんど効果がなかった。研究者たちはまた、コンピュータの予測は、大きな化合物よりも小さな化合物に対してより正確であることも見いだした。この結果は、コンピュータによるスクリーニングが多数の候補を少数のグループに絞り込むことができる一方で、実際の効果を確認するには実験室での試験が依然として必要であることを示している。</p>
@@ -68,7 +88,43 @@ footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--
 <p>題材は、インシリコスクリーニング（仮想スクリーニング）、ドッキング予測、細胞アッセイ、選択毒性、溶解性といった創薬の一般的な知見をもとに再構成したオリジナル問題である。数値は整合性を確認して設定した仮想データである（ヒット率 200/50,000＝0.4%、細胞での有効率18/200＝9%、182種類は予測に反して無効）。英文資料は157語で、高校の英語＋理科の知識で読める語彙に調整した。</p>
 </details>
 <div class="nav"><a href="q12.html">← 前の問題</a><a href="q14.html">次の問題 →</a></div>
-<footer>オリジナルの予想練習問題です（実在の過去問題ではありません）。</footer>
+<footer>オリジナルの予想練習問題です（実在の過去問題ではありません）。</footer><script>
+const PROBLEM_TEXT = "次の英文資料を読み、後の問いに答えよ。専門用語には注を付けた。\nScientists are now using computers to find new medicines faster. In this study, researchers used a\ncomputer program to test 50,000 chemical compounds against a protein called enzyme K, which helps\ncancer cells grow. The program predicted how strongly each compound could bind to (attach to)\nenzyme K. Only 200 compounds showed strong binding. Next, the researchers tested these 200\ncompounds in the laboratory using cancer cells. They measured how much each compound could slow\nthe growth of the cells. Only 18 compounds slowed cell growth by more than 50% at a concentration of\n10 micromoles per litre. The other 182 compounds had little effect, even though the computer had\npredicted strong binding. The researchers also found that the computer's predictions were better for\nsmall compounds than for large ones. This result shows that computer screening can narrow a large list\nof candidates to a small group, but laboratory tests are still necessary to check real effects.\n（注：compound＝化合物、bind＝結合する、concentration＝濃度、micromole＝マイクロモル）\n問1\n英文資料の内容と結果から分かることを日本語で述べよ。\n追加の実験\n18種類の化合物のうち有望な2種類の化合物X・Yについて、さらに詳しく調べた（表1）。なお、IC50の\n値が小さいほど、阻害作用が強いことを示す。\n表1\n化合物X・Yの性質\n酵素Kに対する IC50（μM）：X 0.3 ／ Y 1.2\nがん細胞の増殖阻害 IC50（μM）：X 4.0 ／ Y 2.5\n正常細胞に対する毒性：Xは 5 μM で正常細胞の増殖を半分に抑えた ／ Yは 20 μM\nまで正常細胞の増殖にほとんど影響しなかった\n水への溶けやすさ：X 低い ／ Y 高い\n問2\n追加の実験結果から読み取れることを考察せよ。\n問3\nこの研究成果を実際の治療薬の開発に応用するにあたって、必要な事柄や問題点を述べよ。";
+const INSTRUCTION = "あなたは岡山大学薬学部創薬科学科「総合型選抜」の面接官です。受験生（私）と模擬面接を行ってください。\n【進め方】\n・質問は1つずつ出し、私の返答を待ってから次に進むこと\n・最初に、今日解いた小論文の要旨を1分で説明させること\n・次に、私の回答について、考察の根拠・別の解釈の可能性・改善できる実験の順に深掘りすること\n・私の回答に出てきた専門用語は、定義を口述で確認すること\n・質問は全部で6〜8個。模範解答や答えは先に教えないこと\n・全部終わったら、良かった点と改善点を簡潔に伝えること";
+const KEY = 'pharm_ans_q13';
+const areas = document.querySelectorAll('textarea.ans');
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+  areas.forEach((a, i) => { if (saved[i]) a.value = saved[i]; });
+} catch (e) {}
+areas.forEach(a => a.addEventListener('input', () => {
+  try { localStorage.setItem(KEY, JSON.stringify(Array.from(areas).map(x => x.value))); } catch (e) {}
+}));
+function buildPrompt() {
+  let ans = '';
+  areas.forEach(a => { ans += '【問' + a.dataset.q + 'の回答】\n' + (a.value.trim() || '（未入力）') + '\n\n'; });
+  return INSTRUCTION + '\n\n【小論文の問題】\n' + PROBLEM_TEXT + '\n\n【私の回答】\n' + ans + 'それでは面接を始めてください。最初の質問をお願いします。';
+}
+function showBox(prompt) {
+  const box = document.getElementById('promptBox');
+  box.style.display = 'block';
+  box.value = prompt;
+  box.select();
+  document.getElementById('aiStatus').textContent = '自動コピーできませんでした。下のボックスの内容をコピーして、AIに貼り付けてください。';
+}
+function openAI(url) {
+  const prompt = buildPrompt();
+  const status = document.getElementById('aiStatus');
+  window.open(url, '_blank');
+  const done = () => { status.textContent = 'プロンプトをコピーしました。開いたAIの入力欄に貼り付けて送信すると、面接が始まります。'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(prompt).then(done).catch(() => showBox(prompt));
+  } else { showBox(prompt); }
+}
+document.getElementById('btnChatGPT').addEventListener('click', () => openAI('https://chatgpt.com/'));
+document.getElementById('btnGemini').addEventListener('click', () => openAI('https://gemini.google.com/app'));
+</script>
+
 </div>
 </body>
 </html>
