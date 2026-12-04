@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>近畿大学 英語 似た単語ドリル（大問IV・V）</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+         background: #12151c; color: #e8eaf0; line-height: 1.7; }
+  header { padding: 18px 16px 6px; max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 21px; margin: 0 0 8px; }
+  .note { font-size: 12.5px; color: #9aa3b5; line-height: 1.7; }
+  .banner { max-width: 900px; margin: 12px auto; padding: 12px 16px; border: 1px solid #b58900;
+            background: #2b2408; color: #f0d48a; border-radius: 8px; font-size: 13.5px; line-height: 1.7; }
+  main { padding: 4px 16px 48px; max-width: 900px; margin: 0 auto; }
+  .summary { background: #1b1f2a; border: 1px solid #2a2f3d; border-radius: 10px;
+             padding: 12px 14px; margin-bottom: 14px; font-size: 14px; }
+  .summary b { color: #7db4ff; }
+  .controls { position: sticky; top: 0; background: #12151c; z-index: 10; padding: 10px 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .tab { border: 1px solid #3a4157; background: #1b1f2a; color: #e8eaf0; border-radius: 999px;
+         padding: 7px 14px; font-size: 13.5px; cursor: pointer; }
+  .tab.active { background: #2f6fd0; border-color: #2f6fd0; color: #fff; font-weight: bold; }
+  .scorebar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+  .scorebar b { color: #7db4ff; }
+  select.srcsel { background: #1b1f2a; color: #e8eaf0; border: 1px solid #3a4157; border-radius: 8px;
+                  padding: 7px 10px; font-size: 13.5px; }
+  button.reset { border: 1px solid #3a4157; background: #24304a; color: #9ec2ff; border-radius: 8px;
+                 padding: 7px 14px; font-size: 13.5px; cursor: pointer; }
+  .card { background: #1b1f2a; border: 1px solid #2a2f3d; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+  .card-head { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .type-tag { background: #24304a; color: #9ec2ff; border-radius: 6px; padding: 2px 9px; font-size: 12px; }
+  .src-tag { background: #232833; color: #c6ccd9; border-radius: 6px; padding: 2px 9px; font-size: 12px; }
+  .stem { font-size: 15.5px; margin: 4px 0; }
+  .def-label { color: #9aa3b5; font-size: 12.5px; }
+  .example { font-size: 14.5px; margin: 4px 0; color: #c6ccd9; }
+  .qnote { font-size: 12.5px; color: #9aa3b5; margin: 4px 0 8px; }
+  .choices { display: flex; flex-direction: column; gap: 6px; }
+  .choice { text-align: left; border: 1px solid #3a4157; background: #0d0f14; color: #e8eaf0;
+            border-radius: 8px; padding: 9px 12px; font-size: 14.5px; cursor: pointer; line-height: 1.55; }
+  .choice:hover { background: #1b1f2a; }
+  .choice.correct { border-color: #2e9e63; background: #14301f; }
+  .choice.wrong { border-color: #c0453e; background: #381b19; }
+  .choice:disabled { cursor: default; opacity: 1; }
+  .explain { margin-top: 10px; background: #0d0f14; border: 1px solid #262b38; border-radius: 8px;
+             padding: 10px 12px; font-size: 13.5px; }
+  .explain b { color: #7db4ff; }
+  .hidden { display: none; }
+  .result { font-size: 13px; margin-left: 8px; font-weight: bold; }
+  .result.ok { color: #8fe3b6; }
+  .result.ng { color: #ff9d97; }
+  footer { max-width: 900px; margin: 0 auto; padding: 0 16px 30px; }
+  a { color: #7db4ff; }
+  @media (max-width: 560px) { h1 { font-size: 19px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>近畿大学 英語 似た単語ドリル</h1>
+  <p class="note">近畿大学の英語過去問（2024〜2026年度・公募推薦＋一般前期、全12回）から、大問IV（意味の最も近い文を選ぶ言い換え問題）48問と大問V（定義に合う語を選ぶ問題）60問の全108問を収録。選択肢を選ぶとその場で答え合わせができ、正解と単語の意味対応が表示されます。</p>
+  <p class="note">生物の傾向分析・分野別演習は <a href="./">近畿大学 生物 傾向分析・分野別演習</a> にあります。</p>
+</header>
+<div class="banner"><strong>⚠ 注意</strong>：このページはAIが過去問ファイルを収集・整理して作成したものです。転記ミスが含まれている可能性があります。2024年度分の正解は公式解答で照合済み、2025・2026年度分は公式解答がないため辞書的意味で検証したものです。</div>
+<main>
+  <div class="summary">近大英語は全12回とも <b>大問IV＝言い換え4問＋大問V＝定義一致の語彙5問</b> の固定構成です。この2形式がそのまま「似た単語」系の問題になっています。</div>
+  <div class="controls">
+    <div class="tabs" id="typeTabs">
+      <button class="tab active" data-filter="all">すべて（108）</button>
+      <button class="tab" data-filter="A">大問IV型・言い換え（48）</button>
+      <button class="tab" data-filter="B">大問V型・定義一致（60）</button>
+    </div>
+    <div class="scorebar">
+      <label>出典：<select class="srcsel" id="srcSel"><option value="all">すべて</option><option value="k24a">2024年度 公募推薦（12月2日）</option><option value="k24b">2024年度 公募推薦（12月3日）</option><option value="i24a">2024年度 一般前期（1月27日）</option><option value="i24b">2024年度 一般前期（1月28日）</option><option value="k25a">2025年度 公募推薦（11月30日）</option><option value="k25b">2025年度 公募推薦（12月1日）</option><option value="i25a">2025年度 一般前期（1月25日）</option><option value="i25b">2025年度 一般前期（1月26日）</option><option value="k26a">2026年度 公募推薦（12月6日）</option><option value="k26b">2026年度 公募推薦（12月7日）</option><option value="i26a">2026年度 一般前期（1月24日）</option><option value="i26b">2026年度 一般前期（1月25日）</option></select></label>
+      <span>回答 <b id="answered">0</b> / 108問　正解 <b id="correct">0</b>問</span>
+      <button class="reset" id="resetBtn">リセット</button>
+    </div>
+  </div>
+  <div id="cards"><article class="card" data-type="A" data-src="k24a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2024年度 公募推薦（12月2日）</span></div>
+  <p class="stem">Everyone was opposed to my idea, and I was at my wits&#x27; end.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問21）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．Everyone was opposed to my idea, and I was embarrassed.</button><button class="choice" data-i="1">イ．Everyone was opposed to my idea, and I was frustrated.</button><button class="choice" data-i="2">ウ．Everyone was opposed to my idea, and I was surprised.</button><button class="choice" data-i="3">エ．Everyone was opposed to my idea, and I was suspicious.</button></div>
+  <div class="explain hidden">対象表現：<b>at one&#x27;s wits&#x27; end</b>（途方に暮れる）<br>正解は イ ― 決め手：frustrated（行き詰まって苛立つ）</div>
+</article>
+<article class="card" data-type="A" data-src="k24a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2024年度 公募推薦（12月2日）</span></div>
+  <p class="stem">Ex Corp. is currently planning to take over Chirp Inc.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問22）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．Ex Corp. is currently intending to assume control of Chirp Inc.</button><button class="choice" data-i="1">イ．Ex Corp. is currently intending to distribute resources to Chirp Inc.</button><button class="choice" data-i="2">ウ．Ex Corp. is presently making arrangements to compete with Chirp Inc.</button><button class="choice" data-i="3">エ．Ex Corp. is presently making arrangements to partner with Chirp Inc.</button></div>
+  <div class="explain hidden">対象表現：<b>take over</b>（（会社などを）買収する・支配する）<br>正解は ア ― 決め手：assume control of（支配権を握る）</div>
+</article>
+<article class="card" data-type="A" data-src="k24a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2024年度 公募推薦（12月2日）</span></div>
+  <p class="stem">We can leave out the plan to visit the castle if the schedule is too tight.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問23）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．If the itinerary is too full, we can skip our plan to visit the castle.</button><button class="choice" data-i="1">イ．If the schedule is too tight, we can postpone our plan to visit the castle.</button><button class="choice" data-i="2">ウ．We can go now to visit the castle if the schedule is too tight.</button><button class="choice" data-i="3">エ．We can shorten the plan to visit the castle if the itinerary is too full.</button></div>
+  <div class="explain hidden">対象表現：<b>leave out</b>（省く・省略する）<br>正解は ア ― 決め手：skip（省く）</div>
+</article>
+<article class="card" data-type="A" data-src="k24a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2024年度 公募推薦（12月2日）</span></div>
+  <p class="stem">The museum visitors were told to help themselves to the informational pamphlets.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問24）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．The museum visitors were told to order the informational pamphlets.</button><button class="choice" data-i="1">イ．The museum visitors were told to purchase the informational pamphlets.</button><button class="choice" data-i="2">ウ．The museum visitors were told to read the informational pamphlets.</button><button class="choice" data-i="3">エ．The museum visitors were told to take the informational pamphlets.</button></div>
+  <div class="explain hidden">対象表現：<b>help oneself to</b>（自由に取ってよい）<br>正解は エ ― 決め手：take（取る）</div>
+</article>
+<article class="card" data-type="A" data-src="k24b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2024年度 公募推薦（12月3日）</span></div>
+  <p class="stem">Eric decided to ride the city bus to school for the time being.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問21）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．Eric decided to always ride the city bus to school.</button><button class="choice" data-i="1">イ．Eric decided to ride the city bus to school just once.</button><button class="choice" data-i="2">ウ．Eric decided to ride the city bus to school temporarily.</button><button class="choice" data-i="3">エ．Eric decided to sometimes ride the city bus to school.</button></div>
+  <div class="explain hidden">対象表現：<b>for the time being</b>（当分の間は）<br>正解は ウ ― 決め手：temporarily（一時的に）</div>
+</article>
+<article class="card" data-type="A" data-src="k24b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2024年度 公募推薦（12月3日）</span></div>
+  <p class="stem">This family-owned restaurant is second to none in the area.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問22）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．There are several family-owned restaurants like this around here.</button><button class="choice" data-i="1">イ．There is no better restaurant around here than this family-owned one.</button><button class="choice" data-i="2">ウ．This family-owned restaurant is almost the best one around here.</button><button class="choice" data-i="3">エ．This is the oldest family-owned restaurant in the area.</button></div>
+  <div class="explain hidden">対象表現：<b>second to none</b>（誰にも劣らない・最高の）<br>正解は イ ― 決め手：no better ... than（〜より良いものはない）</div>
+</article>
+<article class="card" data-type="A" data-src="k24b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2024年度 公募推薦（12月3日）</span></div>
+  <p class="stem">The video game industry has come a long way since the 1970s.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問23）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．Since the 1970s, the video game industry has become more efficient.</button><button class="choice" data-i="1">イ．Since the 1970s, the video game industry has grown more competitive.</button><button class="choice" data-i="2">ウ．The video game industry has developed slowly since the 1970s.</button><button class="choice" data-i="3">エ．The video game industry has made significant progress since the 1970s.</button></div>
+  <div class="explain hidden">対象表現：<b>come a long way</b>（大きく進歩する）<br>正解は エ ― 決め手：made significant progress（著しい進歩を遂げた）</div>
+</article>
+<article class="card" data-type="A" data-src="k24b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2024年度 公募推薦（12月3日）</span></div>
+  <p class="stem">They decided to call off the picnic because the weather forecast was bad.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問24）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．Due to the bad weather forecast, they decided not to tell people about the picnic.</button><button class="choice" data-i="1">イ．Due to the bad weather forecast, they decided to have the picnic in a different place.</button><button class="choice" data-i="2">ウ．The weather was going to be unpleasant, so they decided to cancel the picnic.</button><button class="choice" data-i="3">エ．The weather was going to be unpleasant, so they decided to reschedule the picnic.</button></div>
+  <div class="explain hidden">対象表現：<b>call off</b>（中止する）<br>正解は ウ ― 決め手：cancel（中止する）</div>
+</article>
+<article class="card" data-type="A" data-src="i24a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2024年度 一般前期（1月27日）</span></div>
+  <p class="stem">During the business negotiations, John kept his emotions in check.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問21）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．During the business negotiations, John controlled his emotions.</button><button class="choice" data-i="1">イ．During the business negotiations, John revealed his emotions.</button><button class="choice" data-i="2">ウ．John explained his emotions during the business negotiations.</button><button class="choice" data-i="3">エ．John shared his emotions during the business negotiations.</button></div>
+  <div class="explain hidden">対象表現：<b>keep ... in check</b>（抑える・抑制する）<br>正解は ア ― 決め手：controlled（抑えた）</div>
+</article>
+<article class="card" data-type="A" data-src="i24a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2024年度 一般前期（1月27日）</span></div>
+  <p class="stem">I usually take down the important parts of my chemistry lectures.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問22）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．I usually enjoy the key parts of my chemistry lectures.</button><button class="choice" data-i="1">イ．I usually forget the critical parts of my chemistry lectures.</button><button class="choice" data-i="2">ウ．I usually memorize the critical parts of my chemistry lectures.</button><button class="choice" data-i="3">エ．I usually write the key parts of my chemistry lectures.</button></div>
+  <div class="explain hidden">対象表現：<b>take down</b>（書き留める）<br>正解は エ ― 決め手：write（書く）</div>
+</article>
+<article class="card" data-type="A" data-src="i24a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2024年度 一般前期（1月27日）</span></div>
+  <p class="stem">While Jenny was working at a university last year, she came down with an illness.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問23）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．Jenny caught an illness while she was working at a university last year.</button><button class="choice" data-i="1">イ．Jenny endured an illness while she was working at a university last year.</button><button class="choice" data-i="2">ウ．While Jenny was working at a university last year, she cured an illness.</button><button class="choice" data-i="3">エ．While Jenny was working at a university last year, she researched an illness.</button></div>
+  <div class="explain hidden">対象表現：<b>come down with</b>（（病気に）かかる）<br>正解は ア ― 決め手：caught（病気にかかった）</div>
+</article>
+<article class="card" data-type="A" data-src="i24a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2024年度 一般前期（1月27日）</span></div>
+  <p class="stem">Recently, John has taken to reading picture books to his daughter.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問24）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．Recently, John has avoided reading picture books to his daughter.</button><button class="choice" data-i="1">イ．Recently, John has planned to read picture books to his daughter.</button><button class="choice" data-i="2">ウ．Recently, John has started to enjoy reading picture books to his daughter.</button><button class="choice" data-i="3">エ．Recently, John has stopped reading picture books to his daughter.</button></div>
+  <div class="explain hidden">対象表現：<b>take to</b>（〜するようになる・好きになる）<br>正解は ウ ― 決め手：started to enjoy（楽しむようになった）</div>
+</article>
+<article class="card" data-type="A" data-src="i24b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2024年度 一般前期（1月28日）</span></div>
+  <p class="stem">According to newspaper reports, the president arrived on the dot.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問21）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．According to newspaper reports, the president arrived at the exact time.</button><button class="choice" data-i="1">イ．According to newspaper reports, the president arrived early.</button><button class="choice" data-i="2">ウ．The president arrived at the right place according to newspaper reports.</button><button class="choice" data-i="3">エ．The president arrived late according to newspaper reports.</button></div>
+  <div class="explain hidden">対象表現：<b>on the dot</b>（時間ぴったりに）<br>正解は ア ― 決め手：at the exact time（正確な時刻に）</div>
+</article>
+<article class="card" data-type="A" data-src="i24b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2024年度 一般前期（1月28日）</span></div>
+  <p class="stem">I think I will get down to cleaning my room tomorrow.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問22）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．I think I will avoid cleaning my room tomorrow.</button><button class="choice" data-i="1">イ．I think I will finish cleaning my room tomorrow.</button><button class="choice" data-i="2">ウ．Tomorrow, I think I will have to motivate myself to clean my room.</button><button class="choice" data-i="3">エ．Tomorrow, I think I will start to clean my room.</button></div>
+  <div class="explain hidden">対象表現：<b>get down to</b>（取りかかる・始める）<br>正解は エ ― 決め手：start（始める）</div>
+</article>
+<article class="card" data-type="A" data-src="i24b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2024年度 一般前期（1月28日）</span></div>
+  <p class="stem">John said he was subjected to an intensive training program.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問23）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．John said he had to undergo an intensive training period.</button><button class="choice" data-i="1">イ．John said he was made to lead an intensive training period.</button><button class="choice" data-i="2">ウ．John told us he had to plan an intensive training period.</button><button class="choice" data-i="3">エ．John told us he was made to review an intensive training period.</button></div>
+  <div class="explain hidden">対象表現：<b>be subjected to</b>（（好ましくないことを）受ける・さらされる）<br>正解は ア ― 決め手：had to undergo（受けなければならなかった）</div>
+</article>
+<article class="card" data-type="A" data-src="i24b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2024年度 一般前期（1月28日）</span></div>
+  <p class="stem">It looks like someone tried to break into the apartment.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問24）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．It appears like somebody attempted to destroy the apartment.</button><button class="choice" data-i="1">イ．It appears like someone tried to secretly visit the apartment.</button><button class="choice" data-i="2">ウ．It looks like somebody attempted to purchase the apartment.</button><button class="choice" data-i="3">エ．It looks like someone tried to forcibly enter the apartment.</button></div>
+  <div class="explain hidden">対象表現：<b>break into</b>（押し入る・侵入する）<br>正解は エ ― 決め手：forcibly enter（無理やり入る）</div>
+</article>
+<article class="card" data-type="A" data-src="k25a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2025年度 公募推薦（11月30日）</span></div>
+  <p class="stem">Are you really willing to stand up for the things you believe in?</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問21）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．Are you not afraid to contradict your beliefs?</button><button class="choice" data-i="1">イ．Are you really happy to betray what you believe in?</button><button class="choice" data-i="2">ウ．Will you truly defend what you believe in?</button><button class="choice" data-i="3">エ．Will you truly ignore your beliefs?</button></div>
+  <div class="explain hidden">対象表現：<b>stand up for</b>（擁護する・守る）<br>正解は ウ ― 決め手：defend（守る）</div>
+</article>
+<article class="card" data-type="A" data-src="k25a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2025年度 公募推薦（11月30日）</span></div>
+  <p class="stem">Aya has an eye for detail, which is displayed in the drawings she does.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問22）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．Aya&#x27;s attention to detail is displayed in her drawings.</button><button class="choice" data-i="1">イ．Aya&#x27;s avoidance of complexity is displayed in her drawings.</button><button class="choice" data-i="2">ウ．The drawings Aya does display her lack of attention to detail.</button><button class="choice" data-i="3">エ．The drawings Aya does display limited complexity.</button></div>
+  <div class="explain hidden">対象表現：<b>have an eye for</b>（〜を見る目がある）<br>正解は ア ― 決め手：attention to（〜への注意）</div>
+</article>
+<article class="card" data-type="A" data-src="k25a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2025年度 公募推薦（11月30日）</span></div>
+  <p class="stem">Luke burned the midnight oil studying for his English test.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問23）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．Luke cooked an evening snack while studying for his English test.</button><button class="choice" data-i="1">イ．Luke kept studying until late for his English test.</button><button class="choice" data-i="2">ウ．Luke lit his room with a lamp when studying for his English test.</button><button class="choice" data-i="3">エ．Luke wasted the whole evening instead of studying for his English test.</button></div>
+  <div class="explain hidden">対象表現：<b>burn the midnight oil</b>（夜遅くまで勉強（仕事）する）<br>正解は イ ― 決め手：kept studying until late（遅くまで勉強し続けた）</div>
+</article>
+<article class="card" data-type="A" data-src="k25a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2025年度 公募推薦（11月30日）</span></div>
+  <p class="stem">The owner&#x27;s son is the one who calls the shots in this company.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問24）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．The person in this company who handles security is the owner&#x27;s son.</button><button class="choice" data-i="1">イ．The person in this company who makes decisions is the owner&#x27;s son.</button><button class="choice" data-i="2">ウ．The person in this company who names products is the owner&#x27;s son.</button><button class="choice" data-i="3">エ．The person in this company who photographs events is the owner&#x27;s son.</button></div>
+  <div class="explain hidden">対象表現：<b>call the shots</b>（決定権を握る）<br>正解は イ ― 決め手：makes decisions（決定を下す）</div>
+</article>
+<article class="card" data-type="A" data-src="k25b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2025年度 公募推薦（12月1日）</span></div>
+  <p class="stem">The politician does not care about the opinion of the public at large.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問21）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．The politician is unconcerned about the opinion of select minorities.</button><button class="choice" data-i="1">イ．The politician is unconcerned about the opinion of the general citizens.</button><button class="choice" data-i="2">ウ．The politician shows no interest in the opinion of the elderly people.</button><button class="choice" data-i="3">エ．The politician shows no interest in the opinion of the prominent celebrities.</button></div>
+  <div class="explain hidden">対象表現：<b>at large</b>（一般の・全体の）<br>正解は イ ― 決め手：general（一般の）</div>
+</article>
+<article class="card" data-type="A" data-src="k25b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2025年度 公募推薦（12月1日）</span></div>
+  <p class="stem">As often as not, Sara oversleeps and is late for school.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問22）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．It&#x27;s common for Sara to oversleep and be late for school.</button><button class="choice" data-i="1">イ．It&#x27;s not likely that Sara oversleeps and arrives at school late.</button><button class="choice" data-i="2">ウ．It&#x27;s rare for Sara to oversleep and be late for school.</button><button class="choice" data-i="3">エ．It&#x27;s unclear whether Sara oversleeps and arrives at school late.</button></div>
+  <div class="explain hidden">対象表現：<b>as often as not</b>（しばしば・たいてい）<br>正解は ア ― 決め手：common（よくあること）</div>
+</article>
+<article class="card" data-type="A" data-src="k25b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2025年度 公募推薦（12月1日）</span></div>
+  <p class="stem">The teacher kept a straight face at the student&#x27;s ridiculous excuse.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問23）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．The student&#x27;s silly excuse almost made the teacher angry.</button><button class="choice" data-i="1">イ．The student&#x27;s silly excuse almost made the teacher faint.</button><button class="choice" data-i="2">ウ．The teacher managed not to laugh at the student&#x27;s ridiculous excuse.</button><button class="choice" data-i="3">エ．The teacher was not ready to accept the student&#x27;s ridiculous excuse.</button></div>
+  <div class="explain hidden">対象表現：<b>keep a straight face</b>（笑わずにまじめな顔を保つ）<br>正解は ウ ― 決め手：managed not to laugh（笑わずにこらえた）</div>
+</article>
+<article class="card" data-type="A" data-src="k25b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2025年度 公募推薦（12月1日）</span></div>
+  <p class="stem">During our negotiations, Morgan was unwilling to meet me halfway.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問24）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．During our negotiations, Morgan was reluctant to compromise with me.</button><button class="choice" data-i="1">イ．During our negotiations, Morgan was reluctant to speak with me.</button><button class="choice" data-i="2">ウ．Morgan was not willing to make eye contact during our negotiations.</button><button class="choice" data-i="3">エ．Morgan was not willing to share her ideas with me during our negotiations.</button></div>
+  <div class="explain hidden">対象表現：<b>meet ... halfway</b>（妥協する・歩み寄る）<br>正解は ア ― 決め手：compromise（妥協する）</div>
+</article>
+<article class="card" data-type="A" data-src="i25a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2025年度 一般前期（1月25日）</span></div>
+  <p class="stem">She is fed up with her employee&#x27;s communication style.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問21）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．She is ashamed of her employee&#x27;s approach to communication.</button><button class="choice" data-i="1">イ．She is envious of her employee&#x27;s way of speaking.</button><button class="choice" data-i="2">ウ．She is frustrated by her employee&#x27;s approach to communication.</button><button class="choice" data-i="3">エ．She is impressed by her employee&#x27;s way of speaking.</button></div>
+  <div class="explain hidden">対象表現：<b>be fed up with</b>（うんざりしている）<br>正解は ウ ― 決め手：frustrated（苛立っている）</div>
+</article>
+<article class="card" data-type="A" data-src="i25a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2025年度 一般前期（1月25日）</span></div>
+  <p class="stem">The builder decided to cut corners on the construction.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問22）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．The builder decided to delay the construction.</button><button class="choice" data-i="1">イ．The builder decided to follow all the rules on the construction.</button><button class="choice" data-i="2">ウ．The builder decided to neglect certain details on the construction.</button><button class="choice" data-i="3">エ．The builder decided to stop working on the construction.</button></div>
+  <div class="explain hidden">対象表現：<b>cut corners</b>（手を抜く・手間を省く）<br>正解は ウ ― 決め手：neglect certain details（細部をおろそかにする）</div>
+</article>
+<article class="card" data-type="A" data-src="i25a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2025年度 一般前期（1月25日）</span></div>
+  <p class="stem">We had a conversation about the product launch, off the record.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問23）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．We had a brief conversation about the product launch.</button><button class="choice" data-i="1">イ．We had a confidential exchange about the product launch.</button><button class="choice" data-i="2">ウ．We had a frank conversation about the product launch.</button><button class="choice" data-i="3">エ．We had a heated exchange about the product launch.</button></div>
+  <div class="explain hidden">対象表現：<b>off the record</b>（非公式の・オフレコの）<br>正解は イ ― 決め手：confidential（内密の）</div>
+</article>
+<article class="card" data-type="A" data-src="i25a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2025年度 一般前期（1月25日）</span></div>
+  <p class="stem">I put off my doctor&#x27;s appointment.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問24）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．I arrived late to my doctor&#x27;s appointment.</button><button class="choice" data-i="1">イ．I canceled my doctor&#x27;s appointment.</button><button class="choice" data-i="2">ウ．I missed my doctor&#x27;s appointment.</button><button class="choice" data-i="3">エ．I postponed my doctor&#x27;s appointment.</button></div>
+  <div class="explain hidden">対象表現：<b>put off</b>（延期する）<br>正解は エ ― 決め手：postponed（延期した）</div>
+</article>
+<article class="card" data-type="A" data-src="i25b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2025年度 一般前期（1月26日）</span></div>
+  <p class="stem">The company&#x27;s CEO took the financial issues in hand.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問21）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．The CEO assumed responsibility for fixing the financial issues.</button><button class="choice" data-i="1">イ．The CEO delegated the job of fixing the financial issues.</button><button class="choice" data-i="2">ウ．The CEO entrusted someone else to fix the financial issues.</button><button class="choice" data-i="3">エ．The CEO received assistance to fix the financial issues.</button></div>
+  <div class="explain hidden">対象表現：<b>take ... in hand</b>（引き受ける・対処する）<br>正解は ア ― 決め手：assumed responsibility（責任を引き受けた）</div>
+</article>
+<article class="card" data-type="A" data-src="i25b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2025年度 一般前期（1月26日）</span></div>
+  <p class="stem">It took a few hours to make heads or tails of the accounts.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問22）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．It took a few hours to determine which of the accounts came first.</button><button class="choice" data-i="1">イ．It took a few hours to exchange opinions about the accounts.</button><button class="choice" data-i="2">ウ．It took a few hours to share the merits of the accounts.</button><button class="choice" data-i="3">エ．It took a few hours to understand the accounts.</button></div>
+  <div class="explain hidden">対象表現：<b>make heads or tails of</b>（理解する・分かる）<br>正解は エ ― 決め手：understand（理解する）</div>
+</article>
+<article class="card" data-type="A" data-src="i25b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2025年度 一般前期（1月26日）</span></div>
+  <p class="stem">I encourage you to keep this discussion to the point.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問23）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．I suggest that you avoid changing the topic during this discussion.</button><button class="choice" data-i="1">イ．I suggest you include a variety of topics as part of the discussion.</button><button class="choice" data-i="2">ウ．I urge you to consider allowing lengthy breaks during this discussion.</button><button class="choice" data-i="3">エ．I urge you to stray from the main idea of this discussion.</button></div>
+  <div class="explain hidden">対象表現：<b>to the point</b>（要点を押さえて）<br>正解は ア ― 決め手：avoid changing the topic（話題を変えない）</div>
+</article>
+<article class="card" data-type="A" data-src="i25b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2025年度 一般前期（1月26日）</span></div>
+  <p class="stem">After self-reflection, she vowed to turn over a new leaf.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問24）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．Following contemplation, she promised to persist as she always had.</button><button class="choice" data-i="1">イ．Following introspection, she pledged to remain unchanged.</button><button class="choice" data-i="2">ウ．Following self-examination, she promised to improve her behavior.</button><button class="choice" data-i="3">エ．Following self-reflection, she pledged to maintain her attitude.</button></div>
+  <div class="explain hidden">対象表現：<b>turn over a new leaf</b>（心を入れ替える）<br>正解は ウ ― 決め手：improve her behavior（行いを改める）</div>
+</article>
+<article class="card" data-type="A" data-src="k26a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2026年度 公募推薦（12月6日）</span></div>
+  <p class="stem">After hearing the news, Olivia was at a loss.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問21）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．Olivia got extremely angry after receiving the news.</button><button class="choice" data-i="1">イ．Olivia had no idea what to do after receiving the news.</button><button class="choice" data-i="2">ウ．The news that Olivia received made her feel disappointed.</button><button class="choice" data-i="3">エ．The news that Olivia received made her feel frightened.</button></div>
+  <div class="explain hidden">対象表現：<b>at a loss</b>（途方に暮れて）<br>正解は イ ― 決め手：had no idea what to do（どうすればよいか分からなかった）</div>
+</article>
+<article class="card" data-type="A" data-src="k26a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2026年度 公募推薦（12月6日）</span></div>
+  <p class="stem">When Lucy spoke to her father last week, she asked for the moon.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問22）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．Last week, Lucy asked for something impossible to get when talking to her dad.</button><button class="choice" data-i="1">イ．Last week, when Lucy spoke to her father, she asked for his permission.</button><button class="choice" data-i="2">ウ．When Lucy spoke to her father last week, she requested an apology from him.</button><button class="choice" data-i="3">エ．When Lucy talked to her dad last week, she made a modest request to him.</button></div>
+  <div class="explain hidden">対象表現：<b>ask for the moon</b>（無理なことを望む）<br>正解は ア ― 決め手：something impossible to get（手に入らないもの）</div>
+</article>
+<article class="card" data-type="A" data-src="k26a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2026年度 公募推薦（12月6日）</span></div>
+  <p class="stem">Justin cannot really speak French, let alone Chinese.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問23）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．Justin cannot speak much French and is even less able to speak Chinese.</button><button class="choice" data-i="1">イ．Justin cannot speak much French, but he speaks a little more Chinese.</button><button class="choice" data-i="2">ウ．Justin finds speaking French and Chinese to be equally difficult.</button><button class="choice" data-i="3">エ．Justin finds speaking French difficult, but he is good at Chinese.</button></div>
+  <div class="explain hidden">対象表現：<b>let alone</b>（〜はなおさら（できない））<br>正解は ア ― 決め手：even less able（さらにできない）</div>
+</article>
+<article class="card" data-type="A" data-src="k26a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2026年度 公募推薦（12月6日）</span></div>
+  <p class="stem">Bob is not as well off as his coworkers once thought.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問24）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．Bob is less healthy than his coworkers once considered him to be.</button><button class="choice" data-i="1">イ．Bob is not as polite as his colleagues used to consider him to be.</button><button class="choice" data-i="2">ウ．Bob&#x27;s colleagues once thought he was more talented than they now do.</button><button class="choice" data-i="3">エ．Bob&#x27;s coworkers consider him to be less rich than they once did.</button></div>
+  <div class="explain hidden">対象表現：<b>well off</b>（裕福な）<br>正解は エ ― 決め手：rich（金持ちな）</div>
+</article>
+<article class="card" data-type="A" data-src="k26b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2026年度 公募推薦（12月7日）</span></div>
+  <p class="stem">Please drop me a line when you arrive at the restaurant this evening.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問21）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．Get a table for me when you arrive at the restaurant tonight, please.</button><button class="choice" data-i="1">イ．Wait for me when you get to the restaurant this evening, please.</button><button class="choice" data-i="2">ウ．When you arrive at the restaurant tonight, please give me directions.</button><button class="choice" data-i="3">エ．When you get to the restaurant this evening, please send a message to me.</button></div>
+  <div class="explain hidden">対象表現：<b>drop ... a line</b>（連絡する・一報する）<br>正解は エ ― 決め手：send a message（連絡する）</div>
+</article>
+<article class="card" data-type="A" data-src="k26b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2026年度 公募推薦（12月7日）</span></div>
+  <p class="stem">The scientists were dying for the results of the experiment.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問22）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．The scientists were deeply disappointed by the findings of the experiment.</button><button class="choice" data-i="1">イ．The scientists were extremely eager for the outcomes of the experiment.</button><button class="choice" data-i="2">ウ．The scientists were seriously worried about the outcomes of the experiment.</button><button class="choice" data-i="3">エ．The scientists were strongly approving of the findings of the experiment.</button></div>
+  <div class="explain hidden">対象表現：<b>be dying for</b>（〜が欲しくてたまらない）<br>正解は イ ― 決め手：extremely eager（強く待ち望んでいた）</div>
+</article>
+<article class="card" data-type="A" data-src="k26b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2026年度 公募推薦（12月7日）</span></div>
+  <p class="stem">Seth tried hard to put up with Jimmy&#x27;s behavior during the summer camp.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問23）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．Regarding Jimmy&#x27;s behavior, Seth tried hard to enjoy it during the summer camp.</button><button class="choice" data-i="1">イ．Regarding Jimmy&#x27;s behavior, Seth tried hard to imitate it during the summer camp.</button><button class="choice" data-i="2">ウ．While at the summer camp, Seth tried hard to analyze Jimmy&#x27;s behavior.</button><button class="choice" data-i="3">エ．While at the summer camp, Seth tried hard to endure Jimmy&#x27;s behavior.</button></div>
+  <div class="explain hidden">対象表現：<b>put up with</b>（我慢する・耐える）<br>正解は エ ― 決め手：endure（耐える）</div>
+</article>
+<article class="card" data-type="A" data-src="k26b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2026年度 公募推薦（12月7日）</span></div>
+  <p class="stem">Sue left her home at noon and arrived at the stadium in no time.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問24）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．At midday, Sue left her home and got to the stadium before the opening hours.</button><button class="choice" data-i="1">イ．At noon, Sue left her home and arrived at the stadium without any problems.</button><button class="choice" data-i="2">ウ．Sue departed her house at midday and got to the stadium quite late.</button><button class="choice" data-i="3">エ．Sue departed her house at noon and arrived at the stadium very quickly.</button></div>
+  <div class="explain hidden">対象表現：<b>in no time</b>（すぐに・あっという間に）<br>正解は エ ― 決め手：very quickly（とても速く）</div>
+</article>
+<article class="card" data-type="A" data-src="i26a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2026年度 一般前期（1月24日）</span></div>
+  <p class="stem">I ran into my grandmother at the station.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問21）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．I anxiously tried to find my grandmother at the station.</button><button class="choice" data-i="1">イ．I arranged to meet my grandmother at the station.</button><button class="choice" data-i="2">ウ．I hurried to meet my grandmother at the station.</button><button class="choice" data-i="3">エ．I unexpectedly met my grandmother at the station.</button></div>
+  <div class="explain hidden">対象表現：<b>run into</b>（偶然出会う）<br>正解は エ ― 決め手：unexpectedly met（思いがけず会った）</div>
+</article>
+<article class="card" data-type="A" data-src="i26a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2026年度 一般前期（1月24日）</span></div>
+  <p class="stem">Ken&#x27;s mother advised him to live within his means.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問22）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．Ken&#x27;s mother advised him to live with assistance from his parents.</button><button class="choice" data-i="1">イ．Ken&#x27;s mother advised him to live without spending more money than he earns.</button><button class="choice" data-i="2">ウ．Ken&#x27;s mother suggested that he live by running his own business.</button><button class="choice" data-i="3">エ．Ken&#x27;s mother suggested that he live in a small community.</button></div>
+  <div class="explain hidden">対象表現：<b>live within one&#x27;s means</b>（収入の範囲内で暮らす）<br>正解は イ ― 決め手：without spending more than he earns（収入以上に使わない）</div>
+</article>
+<article class="card" data-type="A" data-src="i26a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2026年度 一般前期（1月24日）</span></div>
+  <p class="stem">The coach was hard on Mia during practice.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問23）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．During practice, the coach gave a lot of advice to Mia.</button><button class="choice" data-i="1">イ．During practice, the coach offered extra training for Mia.</button><button class="choice" data-i="2">ウ．The coach strongly encouraged Mia during practice.</button><button class="choice" data-i="3">エ．The coach unfairly criticized Mia during practice.</button></div>
+  <div class="explain hidden">対象表現：<b>be hard on</b>（厳しく当たる）<br>正解は エ ― 決め手：unfairly criticized（厳しく批判した）</div>
+</article>
+<article class="card" data-type="A" data-src="i26a">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2026年度 一般前期（1月24日）</span></div>
+  <p class="stem">Susan said the decision had nothing to do with her performance.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問24）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．Susan claimed the decision was completely based on her performance.</button><button class="choice" data-i="1">イ．Susan claimed the decision was entirely independent from her performance.</button><button class="choice" data-i="2">ウ．Susan stated that the decision was reflected in her performance.</button><button class="choice" data-i="3">エ．Susan stated that the decision was relying on her performance.</button></div>
+  <div class="explain hidden">対象表現：<b>have nothing to do with</b>（無関係である）<br>正解は イ ― 決め手：entirely independent from（完全に独立している）</div>
+</article>
+<article class="card" data-type="A" data-src="i26b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2026年度 一般前期（1月25日）</span></div>
+  <p class="stem">After painting the room for a while, Maria decided to call it a day.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問21）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．After painting the room for a while, Maria decided to ask for help.</button><button class="choice" data-i="1">イ．After painting the room for a while, Maria decided to finish working.</button><button class="choice" data-i="2">ウ．Maria decided to go to the next stage after painting the room for a while.</button><button class="choice" data-i="3">エ．Maria decided to take a short break after painting the room for a while.</button></div>
+  <div class="explain hidden">対象表現：<b>call it a day</b>（（その日の仕事を）切り上げる）<br>正解は イ ― 決め手：finish working（仕事を終える）</div>
+</article>
+<article class="card" data-type="A" data-src="i26b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2026年度 一般前期（1月25日）</span></div>
+  <p class="stem">Jake decided to hold his tongue during the discussion.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問22）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．During the discussion, Jake decided to ask many questions.</button><button class="choice" data-i="1">イ．During the discussion, Jake decided to share his opinion.</button><button class="choice" data-i="2">ウ．Jake decided to be the main speaker during the discussion.</button><button class="choice" data-i="3">エ．Jake decided to remain quiet during the discussion.</button></div>
+  <div class="explain hidden">対象表現：<b>hold one&#x27;s tongue</b>（黙っている・発言を控える）<br>正解は エ ― 決め手：remain quiet（黙っていた）</div>
+</article>
+<article class="card" data-type="A" data-src="i26b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2026年度 一般前期（1月25日）</span></div>
+  <p class="stem">Learning a new language as an adult is by no means impossible.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問23）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．Learning a new language as an adult is definitely achievable.</button><button class="choice" data-i="1">イ．Learning a new language as an adult is generally ineffective.</button><button class="choice" data-i="2">ウ．Learning a new language as an adult is much easier.</button><button class="choice" data-i="3">エ．Learning a new language as an adult is never attainable.</button></div>
+  <div class="explain hidden">対象表現：<b>by no means</b>（決して〜ない）<br>正解は ア ― 決め手：definitely achievable（不可能ではない＝確かに達成可能）</div>
+</article>
+<article class="card" data-type="A" data-src="i26b">
+  <div class="card-head"><span class="type-tag">大問IV型（言い換え）</span><span class="src-tag">2026年度 一般前期（1月25日）</span></div>
+  <p class="stem">During the break, the actors went over their lines.</p>
+  <p class="qnote">上の文の意味に最も近い文を選べ。（原問：大問IV 問24）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．During the break, the actors changed their lines.</button><button class="choice" data-i="1">イ．During the break, the actors forgot their lines.</button><button class="choice" data-i="2">ウ．The actors practiced their lines during the break.</button><button class="choice" data-i="3">エ．The actors rewrote their lines during the break.</button></div>
+  <div class="explain hidden">対象表現：<b>go over</b>（繰り返し練習する・念入りに確認する）<br>正解は ウ ― 決め手：practiced（練習した）</div>
+</article>
+<article class="card" data-type="B" data-src="k24a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2024年度 公募推薦（12月2日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>once a year as in an event, occurrence, or measurement</p>
+  <p class="example">The charity concert raises thousands of dollars ( ) to help the local community.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問25）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．annually</button><button class="choice" data-i="1">イ．consistently</button><button class="choice" data-i="2">ウ．effectively</button><button class="choice" data-i="3">エ．voluntarily</button></div>
+  <div class="explain hidden">正解は ア ― <b>annually</b>（年に一度・年間の）</div>
+</article>
+<article class="card" data-type="B" data-src="k24a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2024年度 公募推薦（12月2日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>unusual, strange, or distinctive in nature or character from others</p>
+  <p class="example">The ( ) patterns on butterfly wings have evolved to serve various functions.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問26）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．complicated</button><button class="choice" data-i="1">イ．conventional</button><button class="choice" data-i="2">ウ．peculiar</button><button class="choice" data-i="3">エ．superior</button></div>
+  <div class="explain hidden">正解は ウ ― <b>peculiar</b>（特有の・風変わりな）</div>
+</article>
+<article class="card" data-type="B" data-src="k24a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2024年度 公募推薦（12月2日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>to disclose something damaging or inconvenient</p>
+  <p class="example">After many years, she finally decided to ( ) her lies to her parents.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問27）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．account</button><button class="choice" data-i="1">イ．confess</button><button class="choice" data-i="2">ウ．deny</button><button class="choice" data-i="3">エ．withhold</button></div>
+  <div class="explain hidden">正解は イ ― <b>confess</b>（白状する・告白する）</div>
+</article>
+<article class="card" data-type="B" data-src="k24a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2024年度 公募推薦（12月2日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>a means of carrying or transporting something or someone</p>
+  <p class="example">The space agency is developing a new ( ) for its upcoming mission to Mars.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問28）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．fuel</button><button class="choice" data-i="1">イ．generator</button><button class="choice" data-i="2">ウ．strategy</button><button class="choice" data-i="3">エ．vehicle</button></div>
+  <div class="explain hidden">正解は エ ― <b>vehicle</b>（乗り物・輸送手段）</div>
+</article>
+<article class="card" data-type="B" data-src="k24a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2024年度 公募推薦（12月2日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>a reason or cause for doing something</p>
+  <p class="example">Developing the character&#x27;s ( ) is very difficult in writing a crime story.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問29）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．aspiration</button><button class="choice" data-i="1">イ．conflict</button><button class="choice" data-i="2">ウ．judgment</button><button class="choice" data-i="3">エ．motive</button></div>
+  <div class="explain hidden">正解は エ ― <b>motive</b>（動機）</div>
+</article>
+<article class="card" data-type="B" data-src="k24b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2024年度 公募推薦（12月3日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>in an exact, or actual sense</p>
+  <p class="example">I ( ) had to walk up to the seventh floor because the elevator was not operating.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問25）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．directly</button><button class="choice" data-i="1">イ．essentially</button><button class="choice" data-i="2">ウ．literally</button><button class="choice" data-i="3">エ．occasionally</button></div>
+  <div class="explain hidden">正解は ウ ― <b>literally</b>（文字どおりに）</div>
+</article>
+<article class="card" data-type="B" data-src="k24b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2024年度 公募推薦（12月3日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>not obvious or strong</p>
+  <p class="example">The flavor of lemon was so ( ) that I hardly noticed it.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問26）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．abstract</button><button class="choice" data-i="1">イ．complex</button><button class="choice" data-i="2">ウ．gradual</button><button class="choice" data-i="3">エ．subtle</button></div>
+  <div class="explain hidden">正解は エ ― <b>subtle</b>（かすかな・微妙な）</div>
+</article>
+<article class="card" data-type="B" data-src="k24b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2024年度 公募推薦（12月3日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>to accept something that is not exactly what you wanted</p>
+  <p class="example">Eventually, the employer will have to ( ) with the labor union on wages.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問27）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．compose</button><button class="choice" data-i="1">イ．compromise</button><button class="choice" data-i="2">ウ．convert</button><button class="choice" data-i="3">エ．convince</button></div>
+  <div class="explain hidden">正解は イ ― <b>compromise</b>（妥協する）</div>
+</article>
+<article class="card" data-type="B" data-src="k24b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2024年度 公募推薦（12月3日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>money given back to someone</p>
+  <p class="example">Tourists wishing to claim their tax ( ) must obtain forms from the store.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問28）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．income</button><button class="choice" data-i="1">イ．pension</button><button class="choice" data-i="2">ウ．refund</button><button class="choice" data-i="3">エ．tuition</button></div>
+  <div class="explain hidden">正解は ウ ― <b>refund</b>（返金・払い戻し）</div>
+</article>
+<article class="card" data-type="B" data-src="k24b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2024年度 公募推薦（12月3日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>a deep feeling of being thankful</p>
+  <p class="example">Jim wanted to express his ( ) to all those who helped when he was in the hospital.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問29）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．depression</button><button class="choice" data-i="1">イ．gratitude</button><button class="choice" data-i="2">ウ．loyalty</button><button class="choice" data-i="3">エ．sincerity</button></div>
+  <div class="explain hidden">正解は イ ― <b>gratitude</b>（感謝（の気持ち））</div>
+</article>
+<article class="card" data-type="B" data-src="i24a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2024年度 一般前期（1月27日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>without any doubt</p>
+  <p class="example">I have always wanted to see that band live, so I will ( ) go to their concert if they come to Japan.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問25）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．definitely</button><button class="choice" data-i="1">イ．especially</button><button class="choice" data-i="2">ウ．likely</button><button class="choice" data-i="3">エ．sincerely</button></div>
+  <div class="explain hidden">正解は ア ― <b>definitely</b>（確かに・間違いなく）</div>
+</article>
+<article class="card" data-type="B" data-src="i24a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2024年度 一般前期（1月27日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>the time you spend working at your job after you have finished your regular shift</p>
+  <p class="example">Jim averages just under five hours of ( ) a week at his new position.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問26）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．consultation</button><button class="choice" data-i="1">イ．overtime</button><button class="choice" data-i="2">ウ．reflection</button><button class="choice" data-i="3">エ．workload</button></div>
+  <div class="explain hidden">正解は イ ― <b>overtime</b>（時間外労働・残業）</div>
+</article>
+<article class="card" data-type="B" data-src="i24a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2024年度 一般前期（1月27日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>based on reason rather than emotions</p>
+  <p class="example">John always tries to be ( ) in his decision making.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問27）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．formal</button><button class="choice" data-i="1">イ．literal</button><button class="choice" data-i="2">ウ．moral</button><button class="choice" data-i="3">エ．rational</button></div>
+  <div class="explain hidden">正解は エ ― <b>rational</b>（理性的な・合理的な）</div>
+</article>
+<article class="card" data-type="B" data-src="i24a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2024年度 一般前期（1月27日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>simple or ordinary, without any decoration</p>
+  <p class="example">She wore a ( ) blue dress to her best friend&#x27;s birthday party.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問28）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．detailed</button><button class="choice" data-i="1">イ．fancy</button><button class="choice" data-i="2">ウ．plain</button><button class="choice" data-i="3">エ．stylish</button></div>
+  <div class="explain hidden">正解は ウ ― <b>plain</b>（地味な・飾りのない）</div>
+</article>
+<article class="card" data-type="B" data-src="i24a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2024年度 一般前期（1月27日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>to confine or limit something</p>
+  <p class="example">The doctor told me to ( ) my salt intake to improve my health.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問29）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．eliminate</button><button class="choice" data-i="1">イ．justify</button><button class="choice" data-i="2">ウ．restrict</button><button class="choice" data-i="3">エ．withdraw</button></div>
+  <div class="explain hidden">正解は ウ ― <b>restrict</b>（制限する）</div>
+</article>
+<article class="card" data-type="B" data-src="i24b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2024年度 一般前期（1月28日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>a group of people chosen or elected to make decisions or give advice</p>
+  <p class="example">The local ( ) met to discuss the new playground equipment.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問25）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．audience</button><button class="choice" data-i="1">イ．council</button><button class="choice" data-i="2">ウ．gathering</button><button class="choice" data-i="3">エ．spectator</button></div>
+  <div class="explain hidden">正解は イ ― <b>council</b>（議会・協議会）</div>
+</article>
+<article class="card" data-type="B" data-src="i24b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2024年度 一般前期（1月28日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>a method or process for fixing a problem</p>
+  <p class="example">I think that is the best ( ) to stop global warming.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問26）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．creation</button><button class="choice" data-i="1">イ．evaluation</button><button class="choice" data-i="2">ウ．examination</button><button class="choice" data-i="3">エ．solution</button></div>
+  <div class="explain hidden">正解は エ ― <b>solution</b>（解決策・解決法）</div>
+</article>
+<article class="card" data-type="B" data-src="i24b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2024年度 一般前期（1月28日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>to offend someone by saying or doing something that is rude or offensive</p>
+  <p class="example">He did not mean to ( ) his friend, but his words really hurt his friend&#x27;s feelings.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問27）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．advise</button><button class="choice" data-i="1">イ．discourage</button><button class="choice" data-i="2">ウ．insult</button><button class="choice" data-i="3">エ．resist</button></div>
+  <div class="explain hidden">正解は ウ ― <b>insult</b>（侮辱する）</div>
+</article>
+<article class="card" data-type="B" data-src="i24b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2024年度 一般前期（1月28日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>willing to attempt things that are difficult, dangerous, or painful without fear</p>
+  <p class="example">He felt ( ) when he gave a presentation in front of the class.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問28）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．brave</button><button class="choice" data-i="1">イ．exhausted</button><button class="choice" data-i="2">ウ．satisfied</button><button class="choice" data-i="3">エ．vulnerable</button></div>
+  <div class="explain hidden">正解は ア ― <b>brave</b>（勇敢な）</div>
+</article>
+<article class="card" data-type="B" data-src="i24b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2024年度 一般前期（1月28日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>easily and without hesitation</p>
+  <p class="example">She ( ) agreed to help me with my homework.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問29）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．essentially</button><button class="choice" data-i="1">イ．hopefully</button><button class="choice" data-i="2">ウ．obviously</button><button class="choice" data-i="3">エ．readily</button></div>
+  <div class="explain hidden">正解は エ ― <b>readily</b>（快く・すぐに）</div>
+</article>
+<article class="card" data-type="B" data-src="k25a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2025年度 公募推薦（11月30日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>a figure of a person or an animal in stone, metal, etc.</p>
+  <p class="example">You can find a life-sized ( ) of James Joyce, a famous Irish novelist, in Dublin.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問25）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．biography</button><button class="choice" data-i="1">イ．portrait</button><button class="choice" data-i="2">ウ．profile</button><button class="choice" data-i="3">エ．statue</button></div>
+  <div class="explain hidden">正解は エ ― <b>statue</b>（像・彫像）</div>
+</article>
+<article class="card" data-type="B" data-src="k25a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2025年度 公募推薦（11月30日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>very large in terms of size</p>
+  <p class="example">The castle is characterized by its ( ) stone walls, constructed from locally-sourced materials.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問26）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．indescribable</button><button class="choice" data-i="1">イ．massive</button><button class="choice" data-i="2">ウ．moderate</button><button class="choice" data-i="3">エ．selective</button></div>
+  <div class="explain hidden">正解は イ ― <b>massive</b>（巨大な）</div>
+</article>
+<article class="card" data-type="B" data-src="k25a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2025年度 公募推薦（11月30日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>to promise something will happen</p>
+  <p class="example">We cannot ( ) the plan will work well, but we want to try our best.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問27）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．guarantee</button><button class="choice" data-i="1">イ．imagine</button><button class="choice" data-i="2">ウ．pray</button><button class="choice" data-i="3">エ．pretend</button></div>
+  <div class="explain hidden">正解は ア ― <b>guarantee</b>（保証する）</div>
+</article>
+<article class="card" data-type="B" data-src="k25a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2025年度 公募推薦（11月30日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>continuing or developing gradually or without stopping, and not likely to change</p>
+  <p class="example">The fast fashion company is enjoying slow but ( ) growth over the past several years.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問28）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．immediate</button><button class="choice" data-i="1">イ．steady</button><button class="choice" data-i="2">ウ．steep</button><button class="choice" data-i="3">エ．temporary</button></div>
+  <div class="explain hidden">正解は イ ― <b>steady</b>（着実な・安定した）</div>
+</article>
+<article class="card" data-type="B" data-src="k25a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2025年度 公募推薦（11月30日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>a sudden, loud, and violent release of energy outward</p>
+  <p class="example">Many people in that area heard a loud ( ) last night.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問29）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．enlargement</button><button class="choice" data-i="1">イ．evolution</button><button class="choice" data-i="2">ウ．expansion</button><button class="choice" data-i="3">エ．explosion</button></div>
+  <div class="explain hidden">正解は エ ― <b>explosion</b>（爆発）</div>
+</article>
+<article class="card" data-type="B" data-src="k25b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2025年度 公募推薦（12月1日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>enough or satisfactory for a particular purpose</p>
+  <p class="example">The government failed to provide ( ) resources for the program.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問25）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．adequate</button><button class="choice" data-i="1">イ．equivalent</button><button class="choice" data-i="2">ウ．finite</button><button class="choice" data-i="3">エ．renewable</button></div>
+  <div class="explain hidden">正解は ア ― <b>adequate</b>（十分な・適切な）</div>
+</article>
+<article class="card" data-type="B" data-src="k25b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2025年度 公募推薦（12月1日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>not important to or connected with the matter being discussed</p>
+  <p class="example">The issue is totally ( ) to the argument being considered here.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問26）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．irrelevant</button><button class="choice" data-i="1">イ．suspicious</button><button class="choice" data-i="2">ウ．unintentional</button><button class="choice" data-i="3">エ．vulnerable</button></div>
+  <div class="explain hidden">正解は ア ― <b>irrelevant</b>（無関係な）</div>
+</article>
+<article class="card" data-type="B" data-src="k25b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2025年度 公募推薦（12月1日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>an extreme lack of food in a region, causing suffering and death</p>
+  <p class="example">The developing country has been suffering from a severe ( ).</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問27）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．drought</button><button class="choice" data-i="1">イ．famine</button><button class="choice" data-i="2">ウ．plague</button><button class="choice" data-i="3">エ．recession</button></div>
+  <div class="explain hidden">正解は イ ― <b>famine</b>（飢饉）</div>
+</article>
+<article class="card" data-type="B" data-src="k25b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2025年度 公募推薦（12月1日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>the resistance that keeps one object from sliding over another object</p>
+  <p class="example">Oil reduces ( ) between mechanical parts in a car.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問28）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．friction</button><button class="choice" data-i="1">イ．gravity</button><button class="choice" data-i="2">ウ．pressure</button><button class="choice" data-i="3">エ．velocity</button></div>
+  <div class="explain hidden">正解は ア ― <b>friction</b>（摩擦）</div>
+</article>
+<article class="card" data-type="B" data-src="k25b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2025年度 公募推薦（12月1日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>to exchange goods or services without using money</p>
+  <p class="example">The European sailors attempted to ( ) their tools for food.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問29）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．barter</button><button class="choice" data-i="1">イ．navigate</button><button class="choice" data-i="2">ウ．pursue</button><button class="choice" data-i="3">エ．substitute</button></div>
+  <div class="explain hidden">正解は ア ― <b>barter</b>（物々交換する）</div>
+</article>
+<article class="card" data-type="B" data-src="i25a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2025年度 一般前期（1月25日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>to match or be similar to something else</p>
+  <p class="example">Please ensure that the numbers on the invoice ( ) with the ones on the purchase order.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問25）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．confer</button><button class="choice" data-i="1">イ．correspond</button><button class="choice" data-i="2">ウ．develop</button><button class="choice" data-i="3">エ．diverge</button></div>
+  <div class="explain hidden">正解は イ ― <b>correspond</b>（一致する・対応する）</div>
+</article>
+<article class="card" data-type="B" data-src="i25a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2025年度 一般前期（1月25日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>related to numbers or involving numbers</p>
+  <p class="example">The report contained a detailed analysis of ( ) data.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問26）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．critical</button><button class="choice" data-i="1">イ．graphical</button><button class="choice" data-i="2">ウ．numerical</button><button class="choice" data-i="3">エ．observational</button></div>
+  <div class="explain hidden">正解は ウ ― <b>numerical</b>（数の・数値の）</div>
+</article>
+<article class="card" data-type="B" data-src="i25a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2025年度 一般前期（1月25日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>absolutely necessary or essential</p>
+  <p class="example">The internet has become ( ) in our everyday lives.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問27）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．auxiliary</button><button class="choice" data-i="1">イ．excessive</button><button class="choice" data-i="2">ウ．indispensable</button><button class="choice" data-i="3">エ．replaceable</button></div>
+  <div class="explain hidden">正解は ウ ― <b>indispensable</b>（不可欠な）</div>
+</article>
+<article class="card" data-type="B" data-src="i25a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2025年度 一般前期（1月25日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>an effort or attempt to achieve something</p>
+  <p class="example">His ( ) to climb Mount Everest met with numerous obstacles.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問28）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．desire</button><button class="choice" data-i="1">イ．dream</button><button class="choice" data-i="2">ウ．eagerness</button><button class="choice" data-i="3">エ．endeavor</button></div>
+  <div class="explain hidden">正解は エ ― <b>endeavor</b>（努力・試み）</div>
+</article>
+<article class="card" data-type="B" data-src="i25a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2025年度 一般前期（1月25日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>real, genuine, or true</p>
+  <p class="example">She appreciated the ( ) flavors of the traditional cuisine.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問29）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．authentic</button><button class="choice" data-i="1">イ．delicious</button><button class="choice" data-i="2">ウ．processed</button><button class="choice" data-i="3">エ．subtle</button></div>
+  <div class="explain hidden">正解は ア ― <b>authentic</b>（本物の・正真正銘の）</div>
+</article>
+<article class="card" data-type="B" data-src="i25b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2025年度 一般前期（1月26日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>requiring a lot of effort and hard work</p>
+  <p class="example">The construction of the cathedral was a ( ) process that took centuries to complete.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問25）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．belated</button><button class="choice" data-i="1">イ．detailed</button><button class="choice" data-i="2">ウ．laborious</button><button class="choice" data-i="3">エ．smooth</button></div>
+  <div class="explain hidden">正解は ウ ― <b>laborious</b>（骨の折れる・労力を要する）</div>
+</article>
+<article class="card" data-type="B" data-src="i25b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2025年度 一般前期（1月26日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>awkward or lacking coordination in movement</p>
+  <p class="example">He tripped over his own feet, proving once again how ( ) he was.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問26）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．clumsy</button><button class="choice" data-i="1">イ．elegant</button><button class="choice" data-i="2">ウ．flexible</button><button class="choice" data-i="3">エ．proficient</button></div>
+  <div class="explain hidden">正解は ア ― <b>clumsy</b>（不器用な）</div>
+</article>
+<article class="card" data-type="B" data-src="i25b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2025年度 一般前期（1月26日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>a flaw or imperfection in something</p>
+  <p class="example">The manufacturer issued a recall due to ( ) in the product.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問27）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．attributes</button><button class="choice" data-i="1">イ．defects</button><button class="choice" data-i="2">ウ．fading</button><button class="choice" data-i="3">エ．purity</button></div>
+  <div class="explain hidden">正解は イ ― <b>defects</b>（欠陥・欠点）</div>
+</article>
+<article class="card" data-type="B" data-src="i25b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2025年度 一般前期（1月26日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>saying yes or agreeing with something</p>
+  <p class="example">The team received an ( ) answer to their proposal.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問28）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．affirmative</button><button class="choice" data-i="1">イ．aggressive</button><button class="choice" data-i="2">ウ．assertive</button><button class="choice" data-i="3">エ．attractive</button></div>
+  <div class="explain hidden">正解は ア ― <b>affirmative</b>（肯定的な）</div>
+</article>
+<article class="card" data-type="B" data-src="i25b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2025年度 一般前期（1月26日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>to give a detailed evaluation or analysis of something, often in the form of feedback</p>
+  <p class="example">She asked her colleague to ( ) her presentation before the meeting.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問29）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．critique</button><button class="choice" data-i="1">イ．debate</button><button class="choice" data-i="2">ウ．practice</button><button class="choice" data-i="3">エ．watch</button></div>
+  <div class="explain hidden">正解は ア ― <b>critique</b>（批評する・論評する）</div>
+</article>
+<article class="card" data-type="B" data-src="k26a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2026年度 公募推薦（12月6日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>a law or set of laws passed by a government</p>
+  <p class="example">( ) related to data privacy is evolving rapidly in the digital age.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問25）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．Legislation</button><button class="choice" data-i="1">イ．Speculation</button><button class="choice" data-i="2">ウ．Transformation</button><button class="choice" data-i="3">エ．Vaccination</button></div>
+  <div class="explain hidden">正解は ア ― <b>Legislation</b>（法律・立法）</div>
+</article>
+<article class="card" data-type="B" data-src="k26a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2026年度 公募推薦（12月6日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>to support, uphold, or preserve something</p>
+  <p class="example">Universities try hard to ( ) academic excellence.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問26）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．benefit</button><button class="choice" data-i="1">イ．diminish</button><button class="choice" data-i="2">ウ．judge</button><button class="choice" data-i="3">エ．sustain</button></div>
+  <div class="explain hidden">正解は エ ― <b>sustain</b>（維持する・支える）</div>
+</article>
+<article class="card" data-type="B" data-src="k26a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2026年度 公募推薦（12月6日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>to put one thing inside another</p>
+  <p class="example">Todd needs to ( ) quotations, ensuring they support the main argument in his essay.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問27）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．ignore</button><button class="choice" data-i="1">イ．illustrate</button><button class="choice" data-i="2">ウ．imitate</button><button class="choice" data-i="3">エ．insert</button></div>
+  <div class="explain hidden">正解は エ ― <b>insert</b>（挿入する・差し込む）</div>
+</article>
+<article class="card" data-type="B" data-src="k26a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2026年度 公募推薦（12月6日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>large, impressive, or magnificent in appearance, style, or effect</p>
+  <p class="example">The cathedral&#x27;s ( ) design reflects spiritual and architectural mastery.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問28）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．functional</button><button class="choice" data-i="1">イ．grand</button><button class="choice" data-i="2">ウ．imaginative</button><button class="choice" data-i="3">エ．innovative</button></div>
+  <div class="explain hidden">正解は イ ― <b>grand</b>（壮大な・雄大な）</div>
+</article>
+<article class="card" data-type="B" data-src="k26a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2026年度 公募推薦（12月6日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>to choose someone for a specific purpose or role</p>
+  <p class="example">The directors plan to ( ) Ms. Smith to oversee their international collaboration initiatives.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問29）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．articulate</button><button class="choice" data-i="1">イ．declare</button><button class="choice" data-i="2">ウ．fabricate</button><button class="choice" data-i="3">エ．nominate</button></div>
+  <div class="explain hidden">正解は エ ― <b>nominate</b>（指名する・推薦する）</div>
+</article>
+<article class="card" data-type="B" data-src="k26b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2026年度 公募推薦（12月7日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>a particular way of doing something</p>
+  <p class="example">One effective ( ) to prevent jet lag is to drink plenty of water during the flight.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問25）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．capacity</button><button class="choice" data-i="1">イ．excuse</button><button class="choice" data-i="2">ウ．method</button><button class="choice" data-i="3">エ．motive</button></div>
+  <div class="explain hidden">正解は ウ ― <b>method</b>（方法・やり方）</div>
+</article>
+<article class="card" data-type="B" data-src="k26b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2026年度 公募推薦（12月7日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>a tendency to show a particular preference for someone or something</p>
+  <p class="example">We should try to remove all forms of ( ) in the selection process.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問26）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．barrier</button><button class="choice" data-i="1">イ．bias</button><button class="choice" data-i="2">ウ．border</button><button class="choice" data-i="3">エ．burden</button></div>
+  <div class="explain hidden">正解は イ ― <b>bias</b>（偏り・偏見）</div>
+</article>
+<article class="card" data-type="B" data-src="k26b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2026年度 公募推薦（12月7日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>to fail to care for someone or something properly</p>
+  <p class="example">Medical experts give advice to people so that they do not ( ) their health.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問27）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．appreciate</button><button class="choice" data-i="1">イ．deny</button><button class="choice" data-i="2">ウ．neglect</button><button class="choice" data-i="3">エ．value</button></div>
+  <div class="explain hidden">正解は ウ ― <b>neglect</b>（怠る・世話を怠る）</div>
+</article>
+<article class="card" data-type="B" data-src="k26b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2026年度 公募推薦（12月7日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>always done in the same manner</p>
+  <p class="example">The style of your essay must be ( ) so as not to confuse the reader.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問28）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．concise</button><button class="choice" data-i="1">イ．conclusive</button><button class="choice" data-i="2">ウ．consistent</button><button class="choice" data-i="3">エ．contemporary</button></div>
+  <div class="explain hidden">正解は ウ ― <b>consistent</b>（一貫した）</div>
+</article>
+<article class="card" data-type="B" data-src="k26b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2026年度 公募推薦（12月7日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>to gather many things together over a period of time</p>
+  <p class="example">The investors will surely ( ) wealth thanks to the company&#x27;s performance.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問29）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．accumulate</button><button class="choice" data-i="1">イ．conduct</button><button class="choice" data-i="2">ウ．launch</button><button class="choice" data-i="3">エ．suspend</button></div>
+  <div class="explain hidden">正解は ア ― <b>accumulate</b>（蓄積する・積み上げる）</div>
+</article>
+<article class="card" data-type="B" data-src="i26a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2026年度 一般前期（1月24日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>in a regular, consistent, or continuous manner</p>
+  <p class="example">The temperature rose ( ) throughout the morning.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問25）</p>
+  <div class="choices" data-ans="1"><button class="choice" data-i="0">ア．abruptly</button><button class="choice" data-i="1">イ．steadily</button><button class="choice" data-i="2">ウ．temporarily</button><button class="choice" data-i="3">エ．widely</button></div>
+  <div class="explain hidden">正解は イ ― <b>steadily</b>（着実に・絶え間なく）</div>
+</article>
+<article class="card" data-type="B" data-src="i26a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2026年度 一般前期（1月24日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>the feeling of being very worried about something</p>
+  <p class="example">Most people experience ( ) before making a big presentation.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問26）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．anxiety</button><button class="choice" data-i="1">イ．curiosity</button><button class="choice" data-i="2">ウ．disgust</button><button class="choice" data-i="3">エ．impatience</button></div>
+  <div class="explain hidden">正解は ア ― <b>anxiety</b>（不安・心配）</div>
+</article>
+<article class="card" data-type="B" data-src="i26a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2026年度 一般前期（1月24日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>the state of being known by a lot of people because of your achievements</p>
+  <p class="example">With his ( ), the athlete was offered a contract with a global sports brand.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問27）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．attention</button><button class="choice" data-i="1">イ．establishment</button><button class="choice" data-i="2">ウ．fame</button><button class="choice" data-i="3">エ．memory</button></div>
+  <div class="explain hidden">正解は ウ ― <b>fame</b>（名声）</div>
+</article>
+<article class="card" data-type="B" data-src="i26a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2026年度 一般前期（1月24日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>to accept that you are responsible for something, and start to do it</p>
+  <p class="example">She decided to ( ) the role of team leader.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問28）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．approve</button><button class="choice" data-i="1">イ．assign</button><button class="choice" data-i="2">ウ．undergo</button><button class="choice" data-i="3">エ．undertake</button></div>
+  <div class="explain hidden">正解は エ ― <b>undertake</b>（引き受ける）</div>
+</article>
+<article class="card" data-type="B" data-src="i26a">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2026年度 一般前期（1月24日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>to produce music, poetry, or formal writing</p>
+  <p class="example">It took several months for the author to ( ) her new novel.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問29）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．compose</button><button class="choice" data-i="1">イ．distribute</button><button class="choice" data-i="2">ウ．operate</button><button class="choice" data-i="3">エ．perform</button></div>
+  <div class="explain hidden">正解は ア ― <b>compose</b>（作曲する・執筆する）</div>
+</article>
+<article class="card" data-type="B" data-src="i26b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2026年度 一般前期（1月25日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>a medical doctor, especially one who has general skill and is not a surgeon</p>
+  <p class="example">The ( ) listened carefully to the patient&#x27;s concerns.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問25）</p>
+  <div class="choices" data-ans="3"><button class="choice" data-i="0">ア．accountant</button><button class="choice" data-i="1">イ．mechanic</button><button class="choice" data-i="2">ウ．opponent</button><button class="choice" data-i="3">エ．physician</button></div>
+  <div class="explain hidden">正解は エ ― <b>physician</b>（医師）</div>
+</article>
+<article class="card" data-type="B" data-src="i26b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2026年度 一般前期（1月25日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>fairly large, especially large enough to have an effect or be important</p>
+  <p class="example">There is ( ) food waste in Japan due to over-purchasing.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問26）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．considerable</button><button class="choice" data-i="1">イ．edible</button><button class="choice" data-i="2">ウ．manageable</button><button class="choice" data-i="3">エ．potential</button></div>
+  <div class="explain hidden">正解は ア ― <b>considerable</b>（相当な・かなりの）</div>
+</article>
+<article class="card" data-type="B" data-src="i26b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2026年度 一般前期（1月25日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>the state of being exact or correct</p>
+  <p class="example">In many jobs, it is important to balance ( ) and speed.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問27）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．accuracy</button><button class="choice" data-i="1">イ．privacy</button><button class="choice" data-i="2">ウ．reality</button><button class="choice" data-i="3">エ．validity</button></div>
+  <div class="explain hidden">正解は ア ― <b>accuracy</b>（正確さ）</div>
+</article>
+<article class="card" data-type="B" data-src="i26b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2026年度 一般前期（1月25日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>to cause something to happen sooner or more quickly</p>
+  <p class="example">The Bank of Japan lowered interest rates to ( ) economic growth.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問28）</p>
+  <div class="choices" data-ans="0"><button class="choice" data-i="0">ア．accelerate</button><button class="choice" data-i="1">イ．fasten</button><button class="choice" data-i="2">ウ．improve</button><button class="choice" data-i="3">エ．widen</button></div>
+  <div class="explain hidden">正解は ア ― <b>accelerate</b>（加速させる・促進する）</div>
+</article>
+<article class="card" data-type="B" data-src="i26b">
+  <div class="card-head"><span class="type-tag">大問V型（定義一致）</span><span class="src-tag">2026年度 一般前期（1月25日）</span></div>
+  <p class="stem"><span class="def-label">定義：</span>to complete or achieve something that is necessary</p>
+  <p class="example">Students have to ( ) all the requirements to graduate from university.</p>
+  <p class="qnote">定義に合致し、空所に入る語を選べ。（原問：大問V 問29）</p>
+  <div class="choices" data-ans="2"><button class="choice" data-i="0">ア．cease</button><button class="choice" data-i="1">イ．ensure</button><button class="choice" data-i="2">ウ．fulfill</button><button class="choice" data-i="3">エ．register</button></div>
+  <div class="explain hidden">正解は ウ ― <b>fulfill</b>（満たす・果たす・完了する）</div>
+</article></div>
+</main>
+<footer>
+  <p class="note">問題の出典はすべて近畿大学の実物過去問（英語）です。各カードに出典（年度・区分・日程）と原問番号を明記しています。関連ページ：<a href="./">近畿大学 生物 傾向分析・分野別演習</a>｜<a href="../kindai/">近畿大学 過去問リンク集</a>｜<a href="../">共通テスト過去問リンク集</a></p>
+</footer>
+<script>
+var answered = 0, correct = 0;
+function updateScore() {
+  document.getElementById('answered').textContent = answered;
+  document.getElementById('correct').textContent = correct;
+}
+document.querySelectorAll('.card').forEach(function (card) {
+  var box = card.querySelector('.choices');
+  var ans = parseInt(box.getAttribute('data-ans'), 10);
+  var explain = card.querySelector('.explain');
+  box.querySelectorAll('.choice').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (box.getAttribute('data-done')) return;
+      box.setAttribute('data-done', '1');
+      var picked = parseInt(btn.getAttribute('data-i'), 10);
+      box.querySelectorAll('.choice').forEach(function (b) {
+        b.disabled = true;
+        if (parseInt(b.getAttribute('data-i'), 10) === ans) b.classList.add('correct');
+      });
+      var ok = picked === ans;
+      if (!ok) btn.classList.add('wrong');
+      answered++;
+      if (ok) correct++;
+      updateScore();
+      var r = document.createElement('span');
+      r.className = 'result ' + (ok ? 'ok' : 'ng');
+      r.textContent = ok ? '正解' : '不正解';
+      explain.parentNode.insertBefore(r, explain);
+      explain.classList.remove('hidden');
+    });
+  });
+});
+document.getElementById('resetBtn').addEventListener('click', function () {
+  answered = 0; correct = 0; updateScore();
+  document.querySelectorAll('.choices').forEach(function (box) {
+    box.removeAttribute('data-done');
+    box.querySelectorAll('.choice').forEach(function (b) {
+      b.disabled = false; b.classList.remove('correct'); b.classList.remove('wrong');
+    });
+  });
+  document.querySelectorAll('.explain').forEach(function (e) { e.classList.add('hidden'); });
+  document.querySelectorAll('.result').forEach(function (e) { e.remove(); });
+});
+function applyFilter() {
+  var t = document.querySelector('#typeTabs .tab.active').getAttribute('data-filter');
+  var s = document.getElementById('srcSel').value;
+  document.querySelectorAll('#cards .card').forEach(function (card) {
+    var show = (t === 'all' || card.getAttribute('data-type') === t) &&
+               (s === 'all' || card.getAttribute('data-src') === s);
+    card.style.display = show ? '' : 'none';
+  });
+}
+document.querySelectorAll('#typeTabs .tab').forEach(function (tab) {
+  tab.addEventListener('click', function () {
+    document.querySelectorAll('#typeTabs .tab').forEach(function (x) { x.classList.remove('active'); });
+    tab.classList.add('active');
+    applyFilter();
+  });
+});
+document.getElementById('srcSel').addEventListener('change', applyFilter);
+</script>
+</body>
+</html>
