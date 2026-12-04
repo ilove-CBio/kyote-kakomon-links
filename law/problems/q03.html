@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>練習問題 3　ペーパーインタビュー（集団・対立）</title>
+<style>
+:root{--ink:#1f2937;--accent:#1d4ed8;--line:#e5e7eb;--bg:#f8fafc}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);line-height:1.85;background:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:20px 18px 56px}
+a{color:var(--accent)}
+h1{font-size:1.35rem;line-height:1.5;border-bottom:3px solid var(--accent);padding-bottom:8px}
+h2{font-size:1.12rem;margin-top:1.8em;border-left:5px solid var(--accent);padding-left:9px}
+h3{font-size:1.02rem;margin-top:1.5em}
+p{margin:.7em 0}
+.note{font-size:.82rem;color:#4b5563;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:34px;font-size:.92rem}
+.back{display:inline-block;margin-bottom:10px;font-size:.92rem}
+table{border-collapse:collapse;width:100%;margin:.8em 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--bg);white-space:nowrap}
+ul,ol{padding-left:1.3em}
+li{margin:.35em 0}
+.tag{display:inline-block;font-size:.72rem;background:#dbeafe;color:#1e40af;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:middle}
+.qitem{display:block;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;text-decoration:none;color:var(--ink)}
+.qitem:hover{background:var(--bg)}
+.qitem b{color:var(--accent)}
+footer{margin-top:44px;font-size:.8rem;color:#6b7280;border-top:1px solid var(--line);padding-top:10px}
+textarea.ans{width:100%;min-height:110px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:1rem;line-height:1.7;font-family:inherit}
+.aibtns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.aibtn{flex:1;min-width:200px;cursor:pointer;border:none;border-radius:10px;padding:14px 12px;font-size:1rem;font-weight:700;background:var(--accent);color:#fff}
+.aibtn.gem{background:#0f766e}
+#aiStatus{font-size:.9rem;color:#065f46;min-height:1.4em}
+#promptBox{width:100%;min-height:120px;margin-top:8px}
+.qlabel{font-weight:700;margin-top:1.1em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">&larr; 一覧へ戻る</a>
+<h1>練習問題 3　ペーパーインタビュー（集団・対立）<span class="tag">オリジナル練習問題</span></h1>
+<p class="note">制限時間 50 分。解答用紙はA3判1枚（片面のみ）、下書き用紙A4判1枚のつもりで、全小問に答えること。これは公式トライアル問題の型に倣って作成したオリジナルの練習問題であり、実在の過去問題ではない。</p>
+<h2>問題</h2>
+<p>あなたが集団（クラス、部活動、行事など）の中で活動した経験について思い出してください。</p>
+<p class="qlabel">小問1</p><p>それはどのような活動で、あなたはどのような役割を担っていましたか。</p>
+<textarea class="ans" data-q="1" placeholder="小問1の回答をここに入力（自動保存されます）"></textarea>
+<p class="qlabel">小問2</p><p>活動の中で、意見の対立や困難な状況が生じたことはありましたか。それはどのようなことでしたか。</p>
+<textarea class="ans" data-q="2" placeholder="小問2の回答をここに入力（自動保存されます）"></textarea>
+<p class="qlabel">小問3</p><p>その時、あなたはどのように考え、どのように行動しましたか。周囲の人とどのように関わりましたか。</p>
+<textarea class="ans" data-q="3" placeholder="小問3の回答をここに入力（自動保存されます）"></textarea>
+<p class="qlabel">小問4</p><p>結果はどうなりましたか。その結果について、あなたはどう評価していますか。</p>
+<textarea class="ans" data-q="4" placeholder="小問4の回答をここに入力（自動保存されます）"></textarea>
+<p class="qlabel">小問5</p><p>その経験から、集団で物事を進める上で大切だと思うことを学びましたか。それは何ですか。</p>
+<textarea class="ans" data-q="5" placeholder="小問5の回答をここに入力（自動保存されます）"></textarea>
+<p class="qlabel">小問6</p><p>その学びは、今後のあなたの行動にどのように影響すると思いますか。</p>
+<textarea class="ans" data-q="6" placeholder="小問6の回答をここに入力（自動保存されます）"></textarea>
+
+<h2>AI添削</h2>
+<p>全小問の回答を入力したら、下のボタンで添削用プロンプトをコピーし、開いたAIに貼り付けて送信する。</p>
+<div class="aibtns">
+<button class="aibtn" id="btnChatGPT">この回答でAI添削をはじめる（ChatGPT）</button>
+<button class="aibtn gem" id="btnGemini">この回答でAI添削をはじめる（Gemini）</button>
+</div>
+<p id="aiStatus"></p>
+<textarea id="promptBox" style="display:none" readonly></textarea>
+<div class="nav"><a href="q02.html">&larr; 練習問題 2</a><a href="q04.html">練習問題 4 &rarr;</a></div>
+<footer>岡山大学 法学部 法学科 総合型選抜 対策ページ</footer>
+</div>
+<script>
+const PROBLEM_TEXT = 'あなたが集団（クラス、部活動、行事など）の中で活動した経験について思い出してください。\n小問1：それはどのような活動で、あなたはどのような役割を担っていましたか。\n小問2：活動の中で、意見の対立や困難な状況が生じたことはありましたか。それはどのようなことでしたか。\n小問3：その時、あなたはどのように考え、どのように行動しましたか。周囲の人とどのように関わりましたか。\n小問4：結果はどうなりましたか。その結果について、あなたはどう評価していますか。\n小問5：その経験から、集団で物事を進める上で大切だと思うことを学びましたか。それは何ですか。\n小問6：その学びは、今後のあなたの行動にどのように影響すると思いますか。\n';
+const INSTRUCTION = 'あなたは岡山大学法学部法学科「総合型選抜」のペーパーインタビュー（筆記試験）の添削者です。私の回答を、以下の観点で講評してください。\n【観点】\n・全ての小問に答えているか（答えていない小問は名指しで指摘すること）\n・具体性：時期・場面・自分の行動・数字が書けているか。「頑張った」「大変だった」などの抽象的な表現で終わっている箇所を指摘すること\n・経験の前と後での自分の変化や、学んだことが書けているか\n・1つの経験で全小問が一貫しているか、話の矛盾がないか\n・小問ごとの分量配分のバランス\n【進め方】\n・模範解答や書き直した文章は出さないこと。改善点の指摘だけを行い、書き直しは私自身にさせること\n・最後に、最も優先して直すべき点を3つ挙げること';
+const KEY = 'law_ans_q03';
+
+const areas = document.querySelectorAll('textarea.ans');
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+  areas.forEach((a, i) => { if (saved[i]) a.value = saved[i]; });
+} catch (e) {}
+areas.forEach(a => a.addEventListener('input', () => {
+  try { localStorage.setItem(KEY, JSON.stringify(Array.from(areas).map(x => x.value))); } catch (e) {}
+}));
+function buildPrompt() {
+  let ans = '';
+  areas.forEach(a => { ans += '【小問' + a.dataset.q + 'の回答】\n' + (a.value.trim() || '（未入力）') + '\n\n'; });
+  return INSTRUCTION + '\n\n【問題】\n' + PROBLEM_TEXT + '\n【私の回答】\n' + ans + 'それでは講評をお願いします。';
+}
+function showBox(prompt) {
+  const box = document.getElementById('promptBox');
+  box.style.display = 'block';
+  box.value = prompt;
+  box.select();
+  document.getElementById('aiStatus').textContent = '自動コピーできませんでした。下のボックスの内容をコピーして、AIに貼り付けてください。';
+}
+function openAI(url) {
+  const prompt = buildPrompt();
+  const status = document.getElementById('aiStatus');
+  window.open(url, '_blank');
+  const done = () => { status.textContent = 'プロンプトをコピーしました。開いたAIの入力欄に貼り付けて送信すると、添削が始まります。'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(prompt).then(done).catch(() => showBox(prompt));
+  } else { showBox(prompt); }
+}
+document.getElementById('btnChatGPT').addEventListener('click', () => openAI('https://chatgpt.com/'));
+document.getElementById('btnGemini').addEventListener('click', () => openAI('https://gemini.google.com/app'));
+
+</script>
+</body>
+</html>
