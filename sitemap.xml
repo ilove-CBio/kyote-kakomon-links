@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ilove-cbio.github.io/kyote-kakomon-links/</loc></url>
+  <url><loc>https://ilove-cbio.github.io/kyote-kakomon-links/bio-fields/</loc></url>
+  <url><loc>https://ilove-cbio.github.io/kyote-kakomon-links/chem-fields/</loc></url>
   <url><loc>https://ilove-cbio.github.io/kyote-kakomon-links/chiba/</loc></url>
   <url><loc>https://ilove-cbio.github.io/kyote-kakomon-links/ehime/</loc></url>
   <url><loc>https://ilove-cbio.github.io/kyote-kakomon-links/hiroshima/</loc></url>
@@ -22,6 +24,7 @@
   <url><loc>https://ilove-cbio.github.io/kyote-kakomon-links/materials/fields/math-ia.html</loc></url>
   <url><loc>https://ilove-cbio.github.io/kyote-kakomon-links/materials/fields/math-iibc.html</loc></url>
   <url><loc>https://ilove-cbio.github.io/kyote-kakomon-links/materials/sitemap.html</loc></url>
+  <url><loc>https://ilove-cbio.github.io/kyote-kakomon-links/math-fields/</loc></url>
   <url><loc>https://ilove-cbio.github.io/kyote-kakomon-links/niigata/</loc></url>
   <url><loc>https://ilove-cbio.github.io/kyote-kakomon-links/okayama/</loc></url>
   <url><loc>https://ilove-cbio.github.io/kyote-kakomon-links/ryomon/</loc></url>
