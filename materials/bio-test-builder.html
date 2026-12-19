@@ -86,6 +86,8 @@ table.comp td.n,table.comp th.n{text-align:right;font-variant-numeric:tabular-nu
 .qsec .links{margin:10px 0;font-size:14px}
 .qsec .links a{color:#1e5c3f}
 .qsec iframe{width:100%;height:640px;border:1px solid #ccc;background:#fff}
+.prevbar{max-width:860px;margin:0 auto 10px;font-size:13.5px;color:#333;display:flex;align-items:center;gap:14px}
+.prevbar label{cursor:pointer}
 .outbox{max-width:860px;margin:0 auto;background:#fff;border:1px solid #dddeda;padding:22px 26px}
 .outbox h2{font-size:17px;margin:0 0 10px}
 footer{margin-top:34px;color:#777;font-size:12.5px;line-height:1.7}
@@ -152,7 +154,7 @@ footer{margin-top:34px;color:#777;font-size:12.5px;line-height:1.7}
 </div>
 </div>
 
-<div id="view-preview" style="display:none"><div class="booklet" id="booklet"></div></div>
+<div id="view-preview" style="display:none"><div class="prevbar noprint"><label><input type="checkbox" id="prevToggle" checked> 本文プレビューを表示</label><span class="note">選択した大問の本文を最初から表示します（スクロールに合わせて順次読み込み）。</span></div><div class="booklet" id="booklet"></div></div>
 
 <div id="view-output" style="display:none">
 <div class="outbox">
@@ -184,6 +186,7 @@ var items=DATA.map(function(d,i){return{i:i,f:d[0],exam:d[1],topic:d[2],qn:d[3],
  hon:d[1].indexOf("本試験")!==-1,
  hay:(d[1]+" "+FIELDS[d[0]]+" "+d[2]+" "+d[5]).toLowerCase()}});
 var picked=[]; try{picked=JSON.parse(localStorage.getItem("bioBuilderCurrent")||"[]").filter(function(i){return items[i]})}catch(e){picked=[]}
+var prevOn=true;
 var activeField=-1,activeEra="all";
 var ff=$("fieldFilters");
 var counts=FIELDS.map(function(_,fi){return items.filter(function(x){return x.f===fi}).length});
@@ -307,8 +310,8 @@ function bookletHTML(mode,standalone){
   return '<section class="qsec"><h3>第'+(k+1)+'問（配点 '+fmt(x.pts)+'）</h3>'+
   '<div class="src">出典：'+esc(x.exam)+'　'+esc(x.pages)+'｜'+esc(FIELDS[x.f])+'｜'+esc(x.topic)+(x.warn?'　<span class="warn">'+esc(x.warn)+'</span>':"")+'</div>'+
   '<div class="links"><a href="'+qUrl(x)+'" target="_blank" rel="noopener">問題PDFを開く</a>'+
-  (standalone?'':'　<button type="button" class="act" data-prev="'+x.qid+'">本文プレビュー</button>')+'</div>'+
-  (standalone?'<iframe src="https://drive.google.com/file/d/'+x.qid+'/preview" loading="lazy"></iframe>':'<div class="prevslot"></div>')+
+  '</div>'+
+  (standalone||prevOn?'<iframe '+(standalone?'src':'data-src')+'="https://drive.google.com/file/d/'+x.qid+'/preview" loading="lazy" title="第'+(k+1)+'問 本文プレビュー"></iframe>':'')+
   '</section>'}).join("");
  if(mode!=="q")h+='<h3 style="font-size:18px;border-bottom:2px solid #1a1a1a;padding-bottom:5px;margin-top:36px">解答編</h3>'+
  '<p class="note">解答は各出典の試験全体の解答表です。該当大問の部分を参照してください。</p>'+
@@ -318,14 +321,25 @@ function bookletHTML(mode,standalone){
   '<div class="links"><a href="'+aUrl(x)+'" target="_blank" rel="noopener">解答表PDFを開く</a></div></section>'}).join("");
  return h;
 }
+var prevObserver=null;
+function loadPreviews(){
+ var frames=Array.prototype.slice.call(document.querySelectorAll("#booklet iframe[data-src]"));
+ if(prevObserver)prevObserver.disconnect();
+ if(!("IntersectionObserver" in window)){frames.forEach(function(f){f.src=f.dataset.src;f.removeAttribute("data-src")});return}
+ prevObserver=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){if(en.isIntersecting){var f=en.target;f.src=f.dataset.src;f.removeAttribute("data-src");prevObserver.unobserve(f)}})
+ },{rootMargin:"900px 0px"});
+ frames.forEach(function(f){prevObserver.observe(f)});
+}
 function renderPreview(){
+ $("prevToggle").checked=prevOn;
  $("booklet").innerHTML=picked.length?bookletHTML("both",false)
   :'<p class="empty" style="text-align:center;padding:40px 0">編成が空です。「編成」画面で大問を選んでください。</p>';
+ loadPreviews();
 }
-$("booklet").addEventListener("click",function(e){var b=e.target.closest("button[data-prev]");if(!b)return;
- var slot=b.closest(".qsec").querySelector(".prevslot");
- slot.innerHTML='<iframe src="https://drive.google.com/file/d/'+b.dataset.prev+'/preview" loading="lazy"></iframe>';
- b.remove()});
+$("prevToggle").addEventListener("change",function(){
+ prevOn=this.checked;
+ renderPreview()});
 function show(view){
  ["build","preview","output"].forEach(function(v){$("view-"+v).style.display=v===view?"":"none"});
  document.querySelectorAll("nav.views button").forEach(function(b){b.classList.toggle("active",b.dataset.view===view)});
