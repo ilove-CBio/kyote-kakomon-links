@@ -90,6 +90,10 @@ table.comp td.n,table.comp th.n{text-align:right;font-variant-numeric:tabular-nu
 .prevbar label{cursor:pointer}
 .outbox{max-width:860px;margin:0 auto;background:#fff;border:1px solid #dddeda;padding:22px 26px}
 .outbox h2{font-size:17px;margin:0 0 10px}
+th .sortbtn{background:none;border:none;font:inherit;font-weight:inherit;color:inherit;cursor:pointer;padding:0}
+th .sortbtn:hover{color:#1e5c3f;text-decoration:underline}
+th .arrow{color:#1e5c3f;font-size:11px;margin-left:2px}
+.filters select{font:inherit;font-size:13.5px;padding:2px 4px}
 footer{margin-top:34px;color:#777;font-size:12.5px;line-height:1.7}
 @media (max-width:900px){.layout{flex-direction:column}.right{width:100%;position:static;order:-1}.booklet{padding:22px 16px}td.lnk{display:none}th.lnk{display:none}}
 @media print{body{background:#fff}.wrap{padding:0}h1,.sub,nav.views,footer,.noprint{display:none!important}.booklet{border:none;padding:0;max-width:none}.qsec{page-break-inside:avoid}iframe{display:none}}
@@ -99,7 +103,7 @@ footer{margin-top:34px;color:#777;font-size:12.5px;line-height:1.7}
 <div class="wrap">
 <header>
 <h1>生物 テスト編成</h1>
-<p class="sub">共通テスト2021-2026・センター生物2015-2020・生物I/IA 2006-2015（全360大問・1046問・3988.0点）から大問を選んで、共通テスト形式のテストを編成します。行をクリックで選択／解除。検索は「/」キーでも開けます。</p>
+<p class="sub">共通テスト2021-2026・センター生物2015-2020・生物I/IA 2006-2015（全222大問・1046問・3988.0点。A・B等に分かれた大問は1つに統合）から大問を選んで、共通テスト形式のテストを編成します。行をクリックで選択／解除。検索は「/」キーでも開けます。</p>
 </header>
 <nav class="views">
 <button type="button" data-view="build" class="active">編成</button>
@@ -113,6 +117,7 @@ footer{margin-top:34px;color:#777;font-size:12.5px;line-height:1.7}
 <div class="toolbar">
 <div class="searchrow"><input id="search" type="search" placeholder="分野・年度・テーマで検索" autocomplete="off"><span id="hitCount"></span></div>
 <div class="filters" id="fieldFilters"><span class="lbl">分野</span></div>
+<div class="filters"><span class="lbl">並び順</span><select id="sortSel" aria-label="並び順"><option value="default">標準（分野順）</option><option value="qn-asc">問題数 昇順</option><option value="qn-desc">問題数 降順</option><option value="pts-asc">配点 昇順</option><option value="pts-desc">配点 降順</option><option value="year-desc">年度 新しい順</option><option value="year-asc">年度 古い順</option></select><span class="note">表の「問数」「配点」見出しを押しても切り替えられます。</span></div>
 <div class="filters" id="eraFilters"><span class="lbl">時代</span>
 <button type="button" data-era="all" class="active">全時代</button><button type="button" data-era="kyote">共通テスト 2021-</button><button type="button" data-era="center">センター生物 2015-2020</button><button type="button" data-era="old">生物I・IA 2006-2015</button>
 <label><input type="checkbox" id="honOnly"> 本試験のみ</label>
@@ -120,7 +125,7 @@ footer{margin-top:34px;color:#777;font-size:12.5px;line-height:1.7}
 <button type="button" id="clearFilters">絞り込み解除</button>
 </div>
 </div>
-<table class="pool"><thead><tr><th></th><th>大問</th><th>問数</th><th>配点</th><th class="lnk">問題／解答</th></tr></thead><tbody id="poolBody"></tbody></table>
+<table class="pool"><thead><tr><th></th><th>大問</th><th><button type="button" class="sortbtn" data-sort="qn" title="問題数で並び替え">問数<span class="arrow" id="arrow-qn"></span></button></th><th><button type="button" class="sortbtn" data-sort="pts" title="配点で並び替え">配点<span class="arrow" id="arrow-pts"></span></button></th><th class="lnk">問題／解答</th></tr></thead><tbody id="poolBody"></tbody></table>
 <p class="note" id="emptyState" style="display:none;padding:18px 0">該当する大問がありません。</p>
 </div>
 <aside class="right">
@@ -180,16 +185,50 @@ var DATA=[[0,"共通テスト2026 本試験 第2問","真核細胞の構造と�
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fmt(n){return (Math.round(n*10)/10).toFixed(1)}
-var items=DATA.map(function(d,i){return{i:i,f:d[0],exam:d[1],topic:d[2],qn:d[3],pts:d[4],meta:d[5],warn:d[6],qid:d[7],aid:d[8],pages:d[9],
- year:parseInt((d[1].match(/(\d{4})/)||[0,0])[1],10),
- era:d[1].indexOf("共通テスト")===0?"kyote":(parseInt((d[1].match(/(\d{4})/)||[0,0])[1],10)>=2015?"center":"old"),
- hon:d[1].indexOf("本試験")!==-1,
- hay:(d[1]+" "+FIELDS[d[0]]+" "+d[2]+" "+d[5]).toLowerCase()}});
-var picked=[]; try{picked=JSON.parse(localStorage.getItem("bioBuilderCurrent")||"[]").filter(function(i){return items[i]})}catch(e){picked=[]}
+var rawItems=DATA.map(function(d,i){return{i:i,f:d[0],exam:d[1],topic:d[2],qn:d[3],pts:d[4],meta:d[5],warn:d[6],qid:d[7],aid:d[8],pages:d[9]}});
+var items=[],byI={},oldToNew={};
+(function(){
+ var groups={},order=[];
+ rawItems.forEach(function(x){
+  var m=x.exam.match(/^(.*第\d+問)([A-C])$/);
+  var key=m?m[1]:x.exam;
+  if(!groups[key]){groups[key]=[];order.push(key)}
+  groups[key].push({label:m?m[2]:"",x:x});
+ });
+ order.forEach(function(key){
+  var parts=groups[key].slice().sort(function(a,b){return a.label<b.label?-1:(a.label>b.label?1:0)});
+  var first=parts[0].x;
+  var topics=[],fields=[],warns=[];
+  parts.forEach(function(p){
+   if(topics.indexOf(p.x.topic)<0)topics.push(p.x.topic);
+   if(fields.indexOf(p.x.f)<0)fields.push(p.x.f);
+   if(p.x.warn&&warns.indexOf(p.x.warn)<0)warns.push(p.x.warn);
+  });
+  var it={i:first.i,exam:key,parts:parts.map(function(p){return{label:p.label,f:p.x.f,topic:p.x.topic,qn:p.x.qn,pts:p.x.pts,meta:p.x.meta,warn:p.x.warn,qid:p.x.qid,pages:p.x.pages}}),
+   f:first.f,fields:fields,topic:topics.join("／"),
+   qn:parts.reduce(function(sum,p){return sum+p.x.qn},0),
+   pts:Math.round(parts.reduce(function(sum,p){return sum+p.x.pts},0)*10)/10,
+   meta:parts.map(function(p){return (p.label?p.label+"：":"")+p.x.meta}).filter(function(t){return t.replace(/^[A-C]：$/,"")}).join("｜"),
+   warn:warns.join("　"),aid:first.aid,
+   pages:parts.map(function(p){return (p.label?p.label+" ":"")+p.x.pages}).join("、"),
+   year:parseInt((key.match(/(\d{4})/)||[0,0])[1],10),
+   era:key.indexOf("共通テスト")===0?"kyote":(parseInt((key.match(/(\d{4})/)||[0,0])[1],10)>=2015?"center":"old"),
+   hon:key.indexOf("本試験")!==-1};
+  it.hay=(it.exam+" "+fields.map(function(fi){return FIELDS[fi]}).join(" ")+" "+it.topic+" "+it.meta).toLowerCase();
+  items.push(it);byI[it.i]=it;
+  parts.forEach(function(p){oldToNew[p.x.i]=it.i});
+ });
+})();
+function migrateIds(arr){
+ var out=[];
+ (arr||[]).forEach(function(i){var n=oldToNew[i];if(n!==undefined&&out.indexOf(n)<0)out.push(n)});
+ return out;
+}
+var picked=[]; try{picked=migrateIds(JSON.parse(localStorage.getItem("bioBuilderCurrent")||"[]"))}catch(e){picked=[]}
 var prevOn=true;
 var activeField=-1,activeEra="all";
 var ff=$("fieldFilters");
-var counts=FIELDS.map(function(_,fi){return items.filter(function(x){return x.f===fi}).length});
+var counts=FIELDS.map(function(_,fi){return items.filter(function(x){return x.fields.indexOf(fi)>=0}).length});
 ff.innerHTML='<span class="lbl">分野</span><button type="button" data-f="-1" class="active">全分野（'+items.length+'）</button>'+
  FIELDS.map(function(f,fi){return '<button type="button" data-f="'+fi+'">'+esc(f)+'（'+counts[fi]+'）</button>'}).join("");
 ff.addEventListener("click",function(e){var b=e.target.closest("button[data-f]");if(!b)return;
@@ -207,28 +246,54 @@ $("clearFilters").addEventListener("click",function(){$("search").value="";$("ho
  $("eraFilters").querySelectorAll("button[data-era]").forEach(function(x){x.classList.toggle("active",x.dataset.era==="all")});
  renderPool()});
 document.addEventListener("keydown",function(e){if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$("search").focus()}});
+var sortKey="default",sortDir=1;
+function setSort(key,dir){
+ sortKey=key;sortDir=dir;
+ $("sortSel").value=key==="default"?"default":key+"-"+(dir>0?"asc":"desc");
+ ["qn","pts"].forEach(function(k){$("arrow-"+k).textContent=sortKey===k?(sortDir>0?"▲":"▼"):""});
+ renderPool();
+}
+$("sortSel").addEventListener("change",function(){
+ var v=this.value;
+ if(v==="default")setSort("default",1);
+ else{var p=v.split("-");setSort(p[0],p[1]==="asc"?1:-1)}
+});
+document.querySelectorAll("button.sortbtn").forEach(function(b){
+ b.addEventListener("click",function(){
+  var k=b.dataset.sort;
+  if(sortKey===k)setSort(k,-sortDir);else setSort(k,1);
+ });
+});
 function filtered(){
  var q=$("search").value.trim().toLowerCase(),terms=q?q.split(/\s+/):[];
  return items.filter(function(x){
-  if(activeField>=0&&x.f!==activeField)return false;
+  if(activeField>=0&&x.fields.indexOf(activeField)<0)return false;
   if(activeEra!=="all"&&x.era!==activeEra)return false;
   if($("honOnly").checked&&!x.hon)return false;
   if($("selOnly").checked&&picked.indexOf(x.i)<0)return false;
   return terms.every(function(t){return x.hay.indexOf(t)!==-1})});
 }
+function sorted(list){
+ if(sortKey==="default")return list;
+ return list.slice().sort(function(a,b){
+  var d=(a[sortKey]-b[sortKey])*sortDir;
+  if(d)return d;
+  return b.year-a.year||a.exam.localeCompare(b.exam,"ja");
+ });
+}
 function qUrl(x){return "https://drive.google.com/file/d/"+x.qid+"/view?usp=drivesdk"}
 function aUrl(x){return "https://drive.google.com/file/d/"+x.aid+"/view?usp=drivesdk"}
 function renderPool(){
- var list=filtered();
+ var list=sorted(filtered());
  $("hitCount").textContent=list.length+"件 / 全"+items.length+"件";
  $("emptyState").style.display=list.length?"none":"block";
  $("poolBody").innerHTML=list.map(function(x){
   var sel=picked.indexOf(x.i)>=0;
   return '<tr class="row'+(sel?" sel":"")+'" data-i="'+x.i+'"><td class="chk"><input type="checkbox" '+(sel?"checked":"")+' aria-label="選択"></td>'+
   '<td><span class="exam">'+esc(x.exam)+'</span> <span class="meta">'+esc(x.pages)+'</span><div class="topic">'+esc(x.topic)+'</div>'+
-  '<div class="meta">'+esc(FIELDS[x.f])+(x.meta?"｜"+esc(x.meta):"")+'</div>'+(x.warn?'<div class="warn">'+esc(x.warn)+'</div>':"")+'</td>'+
+  '<div class="meta">'+esc(x.fields.map(function(fi){return FIELDS[fi]}).join("／"))+(x.meta?"｜"+esc(x.meta):"")+'</div>'+(x.warn?'<div class="warn">'+esc(x.warn)+'</div>':"")+'</td>'+
   '<td class="qn">'+x.qn+'</td><td class="pts">'+fmt(x.pts)+'</td>'+
-  '<td class="lnk"><a href="'+qUrl(x)+'" target="_blank" rel="noopener">問題</a>／<a class="ans" href="'+aUrl(x)+'" target="_blank" rel="noopener">解答（全問）</a></td></tr>'}).join("");
+  '<td class="lnk">'+x.parts.map(function(p){return '<a href="https://drive.google.com/file/d/'+p.qid+'/view?usp=drivesdk" target="_blank" rel="noopener">問題'+esc(p.label)+'</a>'}).join("／")+'／<a class="ans" href="'+aUrl(x)+'" target="_blank" rel="noopener">解答（全問）</a></td></tr>'}).join("");
 }
 $("poolBody").addEventListener("click",function(e){
  if(e.target.closest("a"))return;
@@ -237,16 +302,16 @@ $("poolBody").addEventListener("click",function(e){
 function toggle(i){var k=picked.indexOf(i);if(k>=0)picked.splice(k,1);else picked.push(i);sync()}
 function sync(){try{localStorage.setItem("bioBuilderCurrent",JSON.stringify(picked))}catch(e){}
  renderPool();renderPicked()}
-function totals(){var p=picked.map(function(i){return items[i]});
+function totals(){var p=picked.map(function(i){return byI[i]});
  return{n:p.length,qn:p.reduce(function(s,x){return s+x.qn},0),pts:p.reduce(function(s,x){return s+x.pts},0)}}
 function renderPicked(){
  var t=totals(),mins=Math.round(t.pts*0.6);
  $("totals").innerHTML="<b>"+t.n+"</b> 大問・<b>"+t.qn+"</b> 問・<b>"+fmt(t.pts)+"</b> 点／目安 "+mins+" 分";
  $("gaugeBar").style.width=Math.min(100,t.pts)+"%";
- var byF={};picked.forEach(function(i){var x=items[i];byF[x.f]=(byF[x.f]||0)+x.pts});
+ var byF={};picked.forEach(function(i){byI[i].parts.forEach(function(p){byF[p.f]=(byF[p.f]||0)+p.pts})});
  $("balance").innerHTML=Object.keys(byF).length?Object.keys(byF).map(function(fi){
    return esc(FIELDS[fi])+" "+fmt(byF[fi])+"点"}).join("<br>"):"";
- $("pickedList").innerHTML=picked.length?picked.map(function(i,k){var x=items[i];
+ $("pickedList").innerHTML=picked.length?picked.map(function(i,k){var x=byI[i];
   return '<li><span class="ops"><button type="button" data-op="up" data-k="'+k+'" title="上へ">↑</button>'+
   '<button type="button" data-op="down" data-k="'+k+'" title="下へ">↓</button>'+
   '<button type="button" data-op="del" data-k="'+k+'" title="外す">×</button></span>'+
@@ -269,8 +334,8 @@ function autoCompose(pool){
   while(cand.length<n&&guard++<300){
    var x=pool[Math.floor(Math.random()*pool.length)];
    if(used[x.i])continue;
-   if(fieldsUsed[x.f]&&Math.random()<0.75)continue;
-   used[x.i]=1;fieldsUsed[x.f]=1;cand.push(x)}
+   if(x.fields.every(function(fi){return fieldsUsed[fi]})&&Math.random()<0.75)continue;
+   used[x.i]=1;x.fields.forEach(function(fi){fieldsUsed[fi]=1});cand.push(x)}
   if(cand.length<n)continue;
   var pts=cand.reduce(function(s,x){return s+x.pts},0);
   var score=Math.abs(pts-100)+ (n-Object.keys(fieldsUsed).length)*2;
@@ -283,8 +348,8 @@ function saves(){try{return JSON.parse(localStorage.getItem("bioBuilderSaves")||
 function renderSaves(){
  var ss=saves();
  $("saveList").innerHTML=ss.map(function(s,k){
-  var pts=s.items.reduce(function(sum,i){return sum+(items[i]?items[i].pts:0)},0);
-  return '<li>'+esc(s.name)+' <span class="meta">'+s.items.length+'大問・'+fmt(pts)+'点</span>'+
+  var pts=migrateIds(s.items).reduce(function(sum,i){return sum+byI[i].pts},0);
+  return '<li>'+esc(s.name)+' <span class="meta">'+migrateIds(s.items).length+'大問・'+fmt(pts)+'点</span>'+
   '<button type="button" data-load="'+k+'">読込</button><button type="button" class="del" data-del="'+k+'">削除</button></li>'}).join("");
 }
 $("saveBtn").addEventListener("click",function(){
@@ -295,7 +360,7 @@ $("saveBtn").addEventListener("click",function(){
  $("saveName").value="";renderSaves()});
 $("saveList").addEventListener("click",function(e){
  var ss=saves();
- if(e.target.dataset.load!==undefined){picked=ss[parseInt(e.target.dataset.load,10)].items.filter(function(i){return items[i]});sync()}
+ if(e.target.dataset.load!==undefined){picked=migrateIds(ss[parseInt(e.target.dataset.load,10)].items);sync()}
  else if(e.target.dataset.del!==undefined){ss.splice(parseInt(e.target.dataset.del,10),1);
   try{localStorage.setItem("bioBuilderSaves",JSON.stringify(ss))}catch(err){}renderSaves()}});
 function bookletHTML(mode,standalone){
@@ -303,19 +368,20 @@ function bookletHTML(mode,standalone){
  var h='<div class="cover"><div class="kind">共通テスト形式　演習問題</div><h2>生　物</h2>'+
  '<div class="info">'+t.n+'大問・'+t.qn+'問・'+fmt(t.pts)+'点満点<br>制限時間の目安 '+mins+'分</div></div>';
  h+='<table class="comp"><thead><tr><th>大問</th><th>出典</th><th>分野</th><th>テーマ</th><th class="n">問数</th><th class="n">配点</th></tr></thead><tbody>'+
- picked.map(function(i,k){var x=items[i];
-  return '<tr><td>第'+(k+1)+'問</td><td>'+esc(x.exam)+'</td><td>'+esc(FIELDS[x.f])+'</td><td>'+esc(x.topic)+'</td><td class="n">'+x.qn+'</td><td class="n">'+fmt(x.pts)+'</td></tr>'}).join("")+
+ picked.map(function(i,k){var x=byI[i];
+  return '<tr><td>第'+(k+1)+'問</td><td>'+esc(x.exam)+'</td><td>'+esc(x.fields.map(function(fi){return FIELDS[fi]}).join("／"))+'</td><td>'+esc(x.topic)+'</td><td class="n">'+x.qn+'</td><td class="n">'+fmt(x.pts)+'</td></tr>'}).join("")+
  '</tbody></table>';
- if(mode!=="a")h+='<h3 style="font-size:18px;border-bottom:2px solid #1a1a1a;padding-bottom:5px">問題編</h3>'+picked.map(function(i,k){var x=items[i];
+ if(mode!=="a")h+='<h3 style="font-size:18px;border-bottom:2px solid #1a1a1a;padding-bottom:5px">問題編</h3>'+picked.map(function(i,k){var x=byI[i];
   return '<section class="qsec"><h3>第'+(k+1)+'問（配点 '+fmt(x.pts)+'）</h3>'+
-  '<div class="src">出典：'+esc(x.exam)+'　'+esc(x.pages)+'｜'+esc(FIELDS[x.f])+'｜'+esc(x.topic)+(x.warn?'　<span class="warn">'+esc(x.warn)+'</span>':"")+'</div>'+
-  '<div class="links"><a href="'+qUrl(x)+'" target="_blank" rel="noopener">問題PDFを開く</a>'+
-  '</div>'+
-  (standalone||prevOn?'<iframe '+(standalone?'src':'data-src')+'="https://drive.google.com/file/d/'+x.qid+'/preview" loading="lazy" title="第'+(k+1)+'問 本文プレビュー"></iframe>':'')+
+  '<div class="src">出典：'+esc(x.exam)+'　'+esc(x.pages)+'｜'+esc(x.fields.map(function(fi){return FIELDS[fi]}).join("／"))+'｜'+esc(x.topic)+(x.warn?'　<span class="warn">'+esc(x.warn)+'</span>':"")+'</div>'+
+  x.parts.map(function(p){
+   return '<div class="links"><a href="https://drive.google.com/file/d/'+p.qid+'/view?usp=drivesdk" target="_blank" rel="noopener">問題PDFを開く'+(p.label?'（'+esc(p.label)+'）':'')+'</a></div>'+
+   (standalone||prevOn?'<iframe '+(standalone?'src':'data-src')+'="https://drive.google.com/file/d/'+p.qid+'/preview" loading="lazy" title="第'+(k+1)+'問'+esc(p.label)+' 本文プレビュー"></iframe>':'');
+  }).join("")+
   '</section>'}).join("");
  if(mode!=="q")h+='<h3 style="font-size:18px;border-bottom:2px solid #1a1a1a;padding-bottom:5px;margin-top:36px">解答編</h3>'+
  '<p class="note">解答は各出典の試験全体の解答表です。該当大問の部分を参照してください。</p>'+
- picked.map(function(i,k){var x=items[i];
+ picked.map(function(i,k){var x=byI[i];
   return '<section class="qsec"><h3>第'+(k+1)+'問　解答</h3>'+
   '<div class="src">出典：'+esc(x.exam)+'｜'+esc(x.topic)+(x.warn?'　<span class="warn">'+esc(x.warn)+'</span>':"")+'</div>'+
   '<div class="links"><a href="'+aUrl(x)+'" target="_blank" rel="noopener">解答表PDFを開く</a></div></section>'}).join("");
