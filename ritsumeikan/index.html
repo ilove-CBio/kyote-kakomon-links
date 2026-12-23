@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>立命館大学 過去問演習</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.6;color:#1a1a1a;background:#fff;margin:0}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 56px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:.02em}
+.sub{color:#555;font-size:14px;margin:0 0 4px}
+.note{color:#555;font-size:13.5px;border-left:3px solid #1f4d3a;padding:6px 12px;margin:14px 0;background:#f7f7f5}
+.tabs{display:flex;gap:0;margin:20px 0 0;border-bottom:2px solid #1f4d3a}
+.tabs button{border:none;background:none;font:inherit;font-size:16px;padding:8px 18px;cursor:pointer;color:#555}
+.tabs button.active{color:#1f4d3a;font-weight:700;border-bottom:3px solid #1f4d3a;margin-bottom:-2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.chips button{border:1px solid #c9c9c4;background:#fff;color:#333;font-size:14px;padding:5px 14px;border-radius:999px;cursor:pointer;font-family:inherit}
+.chips button.active{background:#1f4d3a;border-color:#1f4d3a;color:#fff}
+h2{font-size:20px;margin:30px 0 4px;padding-bottom:6px;border-bottom:2px solid #1f4d3a}
+h2 .count{color:#777;font-size:13px;font-weight:400;margin-left:8px}
+h3{font-size:16px;margin:20px 0 2px;color:#1f4d3a}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:8px 6px;border-bottom:1px solid #e6e6e0;text-align:left;vertical-align:top}
+th{color:#777;font-size:12.5px;font-weight:600}
+td.q{white-space:nowrap;font-weight:600}
+td.links{white-space:nowrap}
+a{color:#1f4d3a}
+.none{color:#aaa;font-size:13px}
+footer{margin-top:44px;padding-top:12px;border-top:1px solid #e6e6e0;color:#777;font-size:13px}
+@media(max-width:560px){table{font-size:13.5px}td.links{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>立命館大学 過去問演習</h1>
+<p class="sub">生命科学部 生命情報学科 共通テスト併用方式「情報活用型（理系4教科）」向け。独自試験は英語・数学（理系、数学III含む）。</p>
+</header>
+<div class="note">
+収録は公式公開分のみ（2025・2026年度）。公式公開は著作権の許諾が得られた大問を日程混在で1セット分にまとめた形式で、特定日の通し1回分ではありません。英語は大問ごとに実施日が異なります。共通テスト併用方式当日（2月8日）の問題は公式公開されておらず、2026年度の解答例のみ収録しています。2025年度の解答例は公開期間終了のため未収録です。数学・化学・生物・情報は大問ごとに抽出したPDF、英語2026年度は大問I・II／III・IVが同冊子です。
+</div>
+<nav class="tabs">
+<button id="tab-year" class="active" onclick="show('year')">年度別</button>
+<button id="tab-field" onclick="show('field')">分野別</button>
+<button id="tab-ans" onclick="show('ans')">解答・講評</button>
+</nav>
+<div class="chips" id="chips"></div>
+<main id="main"></main>
+<footer>出典：立命館大学入試情報サイト公式公開分（2026年度分・2025年度分）。個人の演習用。更新：2026-12-24</footer>
+</div>
+<script>
+const DATA={"entries": [{"year": 2026, "subject": "数学（理系）", "exam": "2月2日", "q": "I", "field": "平面上の曲線", "topic": "双曲線と接線・共有点", "prob": "https://drive.google.com/file/d/1i_fVNU6vGyKVM48Wnqf0C0wBAv4CY1pc/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/1Dcj-Htboknb4PjI3lCtPGWY6tk1-MZ7U/view?usp=drivesdk"}, {"year": 2026, "subject": "数学（理系）", "exam": "2月2日", "q": "II", "field": "空間ベクトル", "topic": "平面上の正六角形・座標", "prob": "https://drive.google.com/file/d/16Q5stBNpm1Wn1lkU372IyBq2xqZlwtrx/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/1Dcj-Htboknb4PjI3lCtPGWY6tk1-MZ7U/view?usp=drivesdk"}, {"year": 2026, "subject": "数学（理系）", "exam": "2月2日", "q": "III", "field": "数列", "topic": "和と積で定まる数列", "prob": "https://drive.google.com/file/d/1LzmcG7BUTTzsZHZw8LwlLhivYeMgYR5Z/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/1Dcj-Htboknb4PjI3lCtPGWY6tk1-MZ7U/view?usp=drivesdk"}, {"year": 2026, "subject": "数学（理系）", "exam": "2月2日", "q": "IV", "field": "微分法III", "topic": "法線と軌跡", "prob": "https://drive.google.com/file/d/1paDfaHcAh9WrSDRDm6lzmud5SRwMs3L2/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/1Dcj-Htboknb4PjI3lCtPGWY6tk1-MZ7U/view?usp=drivesdk"}, {"year": 2026, "subject": "数学（理系型3教科）", "exam": "2月2日", "q": "I", "field": "小問集合", "topic": "指数・対数／三角関数／データの分析", "prob": "https://drive.google.com/file/d/1In4Ox78ZHE8rjo_YDVSNFOB1UHcBWNcA/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/12DSAJwuWCES7LbVm4YkpbT4bMTnPvUOU/view?usp=drivesdk"}, {"year": 2026, "subject": "数学（理系型3教科）", "exam": "2月2日", "q": "II", "field": "微分・積分II", "topic": "2曲線の共有点・接線・面積", "prob": "https://drive.google.com/file/d/1xbtbuUnWPtDvI0I8WuGaMOpQHw5tWy3F/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/12DSAJwuWCES7LbVm4YkpbT4bMTnPvUOU/view?usp=drivesdk"}, {"year": 2026, "subject": "数学（理系型3教科）", "exam": "2月2日", "q": "III", "field": "空間ベクトル", "topic": "正六角形3枚の立体・内積", "prob": "https://drive.google.com/file/d/123OVghoa29zkmNwNVUTFysLN8uq8rJ3S/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/12DSAJwuWCES7LbVm4YkpbT4bMTnPvUOU/view?usp=drivesdk"}, {"year": 2026, "subject": "数学（理系型3教科）", "exam": "2月2日", "q": "IV", "field": "確率", "topic": "連勝して優勝する確率", "prob": "https://drive.google.com/file/d/1V0kj4yQSAjNT6hGASntKdf9sn9LweSIY/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/12DSAJwuWCES7LbVm4YkpbT4bMTnPvUOU/view?usp=drivesdk"}, {"year": 2025, "subject": "数学（理系）", "exam": "2月3日", "q": "I", "field": "数列", "topic": "漸化式と0になる項", "prob": "https://drive.google.com/file/d/1kzuQXN-qxHWDLVr0cqDJ8Vgdx9z2eEhn/view?usp=drivesdk", "ans": ""}, {"year": 2025, "subject": "数学（理系）", "exam": "2月3日", "q": "II", "field": "積分法III", "topic": "定積分で表された関数", "prob": "https://drive.google.com/file/d/10gMvW-jG1XU-6P4usiPl1ry0UwPKcq2S/view?usp=drivesdk", "ans": ""}, {"year": 2025, "subject": "数学（理系）", "exam": "2月3日", "q": "III", "field": "平面ベクトル", "topic": "五角形の面積と交点", "prob": "https://drive.google.com/file/d/1ZhqJ9Zoa2uIJ0AVVZMAHK1Sf1mTkB7MW/view?usp=drivesdk", "ans": ""}, {"year": 2025, "subject": "数学（理系）", "exam": "2月3日", "q": "IV", "field": "平面上の曲線", "topic": "双曲線と直線・円", "prob": "https://drive.google.com/file/d/1Ec9V5i0udmeQ5C_J-gqZTavEUHdxmAb9/view?usp=drivesdk", "ans": ""}, {"year": 2025, "subject": "数学（理系型3教科）", "exam": "2月2日", "q": "I", "field": "小問集合", "topic": "指数・対数（格子点）／三角関数／データの分析", "prob": "https://drive.google.com/file/d/1K83a-hJnhGlO5c1m7nOI5b-GStDSS0hk/view?usp=drivesdk", "ans": ""}, {"year": 2025, "subject": "数学（理系型3教科）", "exam": "2月2日", "q": "II", "field": "微分法II", "topic": "3次関数の極値・最大最小", "prob": "https://drive.google.com/file/d/13SZyUdJY_G_UAI8iPxi0XUNwryDaMYua/view?usp=drivesdk", "ans": ""}, {"year": 2025, "subject": "数学（理系型3教科）", "exam": "2月2日", "q": "III", "field": "空間ベクトル", "topic": "正四面体の重心", "prob": "https://drive.google.com/file/d/1KJPbdvh9AdozzHAObXK5aWlC0vzefNsU/view?usp=drivesdk", "ans": ""}, {"year": 2025, "subject": "数学（理系型3教科）", "exam": "2月2日", "q": "IV", "field": "確率", "topic": "硬貨と場合の数の漸化式", "prob": "https://drive.google.com/file/d/1X6-jYQXa0tcVTxLooetVjdv8IPTL-Rwf/view?usp=drivesdk", "ans": ""}, {"year": 2026, "subject": "英語", "exam": "2月4日", "q": "I", "field": "長文読解", "topic": "高速道路と公園（環境・訴訟）", "prob": "https://drive.google.com/file/d/1m9C9cw7F-BcrmSC6WfKKm35iHlFilqUA/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/1e2K1SHaSa6x8zexVExxgj6xWG8BJ5Oe0/view?usp=drivesdk"}, {"year": 2026, "subject": "英語", "exam": "2月4日", "q": "II", "field": "長文読解", "topic": "（大問Iと同冊子）", "prob": "https://drive.google.com/file/d/1m9C9cw7F-BcrmSC6WfKKm35iHlFilqUA/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/1e2K1SHaSa6x8zexVExxgj6xWG8BJ5Oe0/view?usp=drivesdk"}, {"year": 2026, "subject": "英語", "exam": "2月7日", "q": "III", "field": "会話文", "topic": "遺失物取扱所", "prob": "https://drive.google.com/file/d/1W3Ir1xFMdFEjd5w7xyBNdOls9A4pGXxK/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/1_ny1TACpTXwUyjBAixpoOJkKpD79fMX9/view?usp=drivesdk"}, {"year": 2026, "subject": "英語", "exam": "2月7日", "q": "IV", "field": "文法・語法", "topic": "空所補充（大問IIIと同冊子）", "prob": "https://drive.google.com/file/d/1W3Ir1xFMdFEjd5w7xyBNdOls9A4pGXxK/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/1_ny1TACpTXwUyjBAixpoOJkKpD79fMX9/view?usp=drivesdk"}, {"year": 2026, "subject": "英語", "exam": "3月7日後期", "q": "V", "field": "語彙", "topic": "空所補充・類義語", "prob": "https://drive.google.com/file/d/1zUSKpmUSJF3VLzBmMOjpONWVQN9v-3TR/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/1x3yXYwhNurreXL34EhCScU0Ua7ZRI2tS/view?usp=drivesdk"}, {"year": 2025, "subject": "英語", "exam": "2月1日", "q": "I", "field": "長文読解", "topic": "John Cage「As Slow As Possible」", "prob": "https://drive.google.com/file/d/1Ul6_MPaDYoyqeyXZh9F0p8xt_IVjSyTD/view?usp=drivesdk", "ans": ""}, {"year": 2025, "subject": "英語", "exam": "2月7日", "q": "II", "field": "長文読解", "topic": "ニュージーランドの cabbage tree", "prob": "https://drive.google.com/file/d/1pw_-Hd4ocveoDfeqWQ4MeLVWe9_3FiQJ/view?usp=drivesdk", "ans": ""}, {"year": 2025, "subject": "英語", "exam": "2月2日", "q": "III", "field": "会話文", "topic": "趣味・写真", "prob": "https://drive.google.com/file/d/13uJy6n2r8ogCEmYX7NT_K6hQGxfel9u0/view?usp=drivesdk", "ans": ""}, {"year": 2025, "subject": "英語", "exam": "2月4日", "q": "IV", "field": "文法・語法", "topic": "空所補充", "prob": "https://drive.google.com/file/d/1pM1tT6_CDg43Oq5PsEihvokNVg2tBxlH/view?usp=drivesdk", "ans": ""}, {"year": 2025, "subject": "英語", "exam": "2月2日", "q": "V", "field": "語彙", "topic": "空所補充・類義語", "prob": "https://drive.google.com/file/d/1EannXajdS8k7wgXHg2LDBItH_i5-eE5n/view?usp=drivesdk", "ans": ""}, {"year": 2026, "subject": "化学", "exam": "2月3日", "q": "I", "field": "無機・理論", "topic": "ナトリウム・電気分解", "prob": "https://drive.google.com/file/d/1qOFW_s22R1xJbRhZmOQm7UK_Gxl_ZvCt/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/1yltO6jW8YFGQodlfJnA0EYvkTNKxDyWR/view?usp=drivesdk"}, {"year": 2026, "subject": "化学", "exam": "2月3日", "q": "II", "field": "無機", "topic": "リンとその化合物", "prob": "https://drive.google.com/file/d/1czyTrNf9PkMvSap7X9swfC1uBvCAL3Wb/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/1yltO6jW8YFGQodlfJnA0EYvkTNKxDyWR/view?usp=drivesdk"}, {"year": 2026, "subject": "化学", "exam": "2月3日", "q": "III", "field": "有機", "topic": "芳香族化合物", "prob": "https://drive.google.com/file/d/1O4Z4k6PWleSPufKLslU6g-UfRW5hi4Oy/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/1yltO6jW8YFGQodlfJnA0EYvkTNKxDyWR/view?usp=drivesdk"}, {"year": 2026, "subject": "化学", "exam": "2月3日", "q": "IV", "field": "高分子", "topic": "デンプン・多糖類", "prob": "https://drive.google.com/file/d/1vwBUdNTINy3nj9T-0dwGgkssg_1AGQ3f/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/1yltO6jW8YFGQodlfJnA0EYvkTNKxDyWR/view?usp=drivesdk"}, {"year": 2025, "subject": "化学", "exam": "2月3日", "q": "I", "field": "理論・無機", "topic": "酸化還元・過マンガン酸カリウム滴定", "prob": "https://drive.google.com/file/d/1Pr8N2l4qzjEHkJxe9QxJiNOrB_o1wQrF/view?usp=drivesdk", "ans": ""}, {"year": 2025, "subject": "化学", "exam": "2月3日", "q": "II", "field": "無機・理論", "topic": "アルミニウム・電気分解", "prob": "https://drive.google.com/file/d/1284vl2QClNgTj8dZLu6WslsLeqVraDDJ/view?usp=drivesdk", "ans": ""}, {"year": 2025, "subject": "化学", "exam": "2月3日", "q": "III", "field": "有機", "topic": "カルボン酸", "prob": "https://drive.google.com/file/d/14TyW7Fx6DO0NHJphFNgDEzT0aLABitsq/view?usp=drivesdk", "ans": ""}, {"year": 2025, "subject": "化学", "exam": "2月3日", "q": "IV", "field": "高分子", "topic": "合成繊維・樹脂・ゴム", "prob": "https://drive.google.com/file/d/1XpcizGOgwHfY7trVJrIq5GPQRBK5Gw4r/view?usp=drivesdk", "ans": ""}, {"year": 2026, "subject": "生物", "exam": "2月7日", "q": "I", "field": "細胞", "topic": "生体膜と物質輸送", "prob": "https://drive.google.com/file/d/1aZAKbIX2BkJI1weiJW0etJ9lXM0QMzNN/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/1FHOBSIL5ibs89lIjJs7nvawIdB9tEaKW/view?usp=drivesdk"}, {"year": 2026, "subject": "生物", "exam": "2月7日", "q": "II", "field": "体内環境", "topic": "体液と恒常性", "prob": "https://drive.google.com/file/d/19Xa4Kl1FGXyJdByeNA5Y8M95Qa2ksCcb/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/1FHOBSIL5ibs89lIjJs7nvawIdB9tEaKW/view?usp=drivesdk"}, {"year": 2026, "subject": "生物", "exam": "2月7日", "q": "III", "field": "遺伝", "topic": "突然変異・遺伝的多様性", "prob": "https://drive.google.com/file/d/1PhWvYRy42ZvZe6kjWlO2LoXPhlYJ1Hvi/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/1FHOBSIL5ibs89lIjJs7nvawIdB9tEaKW/view?usp=drivesdk"}, {"year": 2026, "subject": "生物", "exam": "2月7日", "q": "IV", "field": "生態", "topic": "生態系と環境", "prob": "https://drive.google.com/file/d/1-22Z5ro_0CoTOFAAOysKU9mK8KpiDChX/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/1FHOBSIL5ibs89lIjJs7nvawIdB9tEaKW/view?usp=drivesdk"}, {"year": 2025, "subject": "生物", "exam": "2月7日", "q": "I", "field": "遺伝子・発生", "topic": "遺伝子発現・ショウジョウバエの発生", "prob": "https://drive.google.com/file/d/1MgcH-UAiaEXBF2hGpPJ6pQ6Sz4_66UM9/view?usp=drivesdk", "ans": ""}, {"year": 2025, "subject": "生物", "exam": "2月7日", "q": "II", "field": "体内環境", "topic": "体液の区分", "prob": "https://drive.google.com/file/d/1htNci4XPXvsPp54MRvPTHqhAfQHZpIR8/view?usp=drivesdk", "ans": ""}, {"year": 2025, "subject": "生物", "exam": "2月7日", "q": "III", "field": "体内環境", "topic": "肝臓の構造と働き", "prob": "https://drive.google.com/file/d/1TlLf3Abe1o6C49IWyF5MYKA66CEGMVCS/view?usp=drivesdk", "ans": ""}, {"year": 2025, "subject": "生物", "exam": "2月7日", "q": "IV", "field": "生態", "topic": "個体群の分布", "prob": "https://drive.google.com/file/d/1UI5mz8G5ftd4ZUDOCFL7L4u7zoi70u0o/view?usp=drivesdk", "ans": ""}, {"year": 2026, "subject": "情報", "exam": "2月7日", "q": "I", "field": "基礎", "topic": "コンピュータ・ネットワーク・セキュリティ", "prob": "https://drive.google.com/file/d/13hdM50nxqZeID-4pMLPUACB3rYRGnq7M/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/13fbexo76KO1PAQMFJwmWsZXRyfPfyHXH/view?usp=drivesdk"}, {"year": 2026, "subject": "情報", "exam": "2月7日", "q": "II", "field": "最適化", "topic": "積載重量と収益の最大化", "prob": "https://drive.google.com/file/d/1v-MhYj2K7Be0OPoir7W7lkL7PvW6bcXb/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/13fbexo76KO1PAQMFJwmWsZXRyfPfyHXH/view?usp=drivesdk"}, {"year": 2026, "subject": "情報", "exam": "2月7日", "q": "III", "field": "アルゴリズム", "topic": "電卓の操作手順", "prob": "https://drive.google.com/file/d/17bB0Hl9taVTesQDDR6LC2R5QYIwStBtK/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/13fbexo76KO1PAQMFJwmWsZXRyfPfyHXH/view?usp=drivesdk"}, {"year": 2026, "subject": "情報", "exam": "2月7日", "q": "IV", "field": "プログラミング", "topic": "鉄道料金計算アプリ", "prob": "https://drive.google.com/file/d/1QJy5xoOGfDr5L5I7ECm3fVB5Ef1eGLo9/view?usp=drivesdk", "ans": "https://drive.google.com/file/d/13fbexo76KO1PAQMFJwmWsZXRyfPfyHXH/view?usp=drivesdk"}], "answers": {"(解答)立命館2026年度 化学 2月2日.pdf": "https://drive.google.com/file/d/1jP9oC-Bl_bUNDcSJNJZz8onXF3TC0CVH/view?usp=drivesdk", "(解答)立命館2026年度 化学 2月3日.pdf": "https://drive.google.com/file/d/1yltO6jW8YFGQodlfJnA0EYvkTNKxDyWR/view?usp=drivesdk", "(解答)立命館2026年度 化学 2月7日.pdf": "https://drive.google.com/file/d/1ZAUGR3X00kGrHw6NMzIqDGj9rvF8hLrB/view?usp=drivesdk", "(解答)立命館2026年度 化学 3月7日後期.pdf": "https://drive.google.com/file/d/1YjmL_hjP9vKZdAInqCCu_i8nYnr3xCvk/view?usp=drivesdk", "(解答)立命館2026年度 情報 2月7日.pdf": "https://drive.google.com/file/d/13fbexo76KO1PAQMFJwmWsZXRyfPfyHXH/view?usp=drivesdk", "(解答)立命館2026年度 数学(理系) 2月2日.pdf": "https://drive.google.com/file/d/1Dcj-Htboknb4PjI3lCtPGWY6tk1-MZ7U/view?usp=drivesdk", "(解答)立命館2026年度 数学(理系) 2月3日.pdf": "https://drive.google.com/file/d/1Q1lyu88FCqAxuyZXWOzyI1IXgJT8hhP4/view?usp=drivesdk", "(解答)立命館2026年度 数学(理系) 2月7日.pdf": "https://drive.google.com/file/d/1yyrAHwEAG7iEU57oI6oj2WdxSwMpzL13/view?usp=drivesdk", "(解答)立命館2026年度 数学(理系) 2月8日共テ併用.pdf": "https://drive.google.com/file/d/1a_Hh9nnBZgFZR9OR7_LA9yr1geLNG2ZF/view?usp=drivesdk", "(解答)立命館2026年度 数学(理系) 3月7日後期.pdf": "https://drive.google.com/file/d/1oSX6uGLnK-H8eRLCz12htRWZVbZFpEi2/view?usp=drivesdk", "(解答)立命館2026年度 数学(理系型3教科) 2月2日.pdf": "https://drive.google.com/file/d/12DSAJwuWCES7LbVm4YkpbT4bMTnPvUOU/view?usp=drivesdk", "(解答)立命館2026年度 生物 2月2日.pdf": "https://drive.google.com/file/d/1q-rfIV6dgJ147MTn-KMLagUClVbWPO_4/view?usp=drivesdk", "(解答)立命館2026年度 生物 2月3日.pdf": "https://drive.google.com/file/d/10C84yQLL4XlkSSdq9j7sEE2DbBuhakAw/view?usp=drivesdk", "(解答)立命館2026年度 生物 2月7日.pdf": "https://drive.google.com/file/d/1FHOBSIL5ibs89lIjJs7nvawIdB9tEaKW/view?usp=drivesdk", "(解答)立命館2026年度 英語 2月1日.pdf": "https://drive.google.com/file/d/10SmISDsmPe8VGAvvx2DYcVo9HNXgRGZE/view?usp=drivesdk", "(解答)立命館2026年度 英語 2月2日.pdf": "https://drive.google.com/file/d/1r_4dCFHSohPalqZMU_iQJbH0_AkrWtYq/view?usp=drivesdk", "(解答)立命館2026年度 英語 2月3日.pdf": "https://drive.google.com/file/d/16GDSZQ0wr7U-SYYhLlovwIY_GseA6HPk/view?usp=drivesdk", "(解答)立命館2026年度 英語 2月4日.pdf": "https://drive.google.com/file/d/1e2K1SHaSa6x8zexVExxgj6xWG8BJ5Oe0/view?usp=drivesdk", "(解答)立命館2026年度 英語 2月7日.pdf": "https://drive.google.com/file/d/1_ny1TACpTXwUyjBAixpoOJkKpD79fMX9/view?usp=drivesdk", "(解答)立命館2026年度 英語 2月8日共テ併用.pdf": "https://drive.google.com/file/d/13seKJJj1aO7wDdZK5vfzt7Ze8_3VxMsk/view?usp=drivesdk", "(解答)立命館2026年度 英語 2月9日共テ併用.pdf": "https://drive.google.com/file/d/1iQcgn0Fx7HSHpU8BWiBEYrd9lpkkzkUN/view?usp=drivesdk", "(解答)立命館2026年度 英語 3月7日後期.pdf": "https://drive.google.com/file/d/1x3yXYwhNurreXL34EhCScU0Ua7ZRI2tS/view?usp=drivesdk"}, "reviews": {"(講評)立命館 化学.pdf": "https://drive.google.com/file/d/139VaEykowC56cYPQaJpdVHtNLaEinKlh/view?usp=drivesdk", "(講評)立命館 情報.pdf": "https://drive.google.com/file/d/1gcQYMCUPx_EvqMRJCp9JHLCpTBhZieRh/view?usp=drivesdk", "(講評)立命館 数学(理系・共テ併用).pdf": "https://drive.google.com/file/d/1Aw9-KSaE-06rA9RlvYGWwxxrQomVKeen/view?usp=drivesdk", "(講評)立命館 生物.pdf": "https://drive.google.com/file/d/1IVrWADCr_QxfuC1kwYqWIpMN0EzdmjBw/view?usp=drivesdk", "(講評)立命館 英語.pdf": "https://drive.google.com/file/d/1GXGch3l7IpSlPud8v_v66-QWLFPBJOcG/view?usp=drivesdk"}};
+const SUBJECTS=['すべて','英語','数学','化学','生物','情報'];
+let view='year', subj='すべて';
+function match(e){return subj==='すべて'||e.subject.startsWith(subj)}
+function row(e,showYear){
+  const ans=e.ans?`<a href="${e.ans}" target="_blank" rel="noopener">解答</a>`:'<span class="none">解答なし</span>';
+  const yr=showYear?`<td>${e.year}年度<br><span class="none">${e.exam}</span></td>`:'';
+  return `<tr>${yr}<td>${e.subject}</td><td class="q">大問${e.q}</td><td>${e.field}：${e.topic}</td><td class="links"><a href="${e.prob}" target="_blank" rel="noopener">問題</a>　${ans}</td></tr>`;
+}
+function table(rows,showYear){
+  return `<table><tr>${showYear?'<th>年度</th>':''}<th>科目</th><th>大問</th><th>分野・内容</th><th></th></tr>${rows}</table>`;
+}
+function render(){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+view).classList.add('active');
+  const chips=document.getElementById('chips');
+  chips.innerHTML=view==='ans'?'':SUBJECTS.map(s=>`<button class="${s===subj?'active':''}" onclick="subj='${s}';render()">${s}</button>`).join('');
+  const es=DATA.entries.filter(match);
+  let h='';
+  if(view==='year'){
+    for(const y of [2026,2025]){
+      const rows=es.filter(e=>e.year===y);
+      if(!rows.length)continue;
+      h+=`<h2>${y}年度<span class="count">${rows.length}大問</span></h2>`;
+      const subs=[...new Set(rows.map(e=>e.subject))];
+      for(const s of subs){
+        const r=rows.filter(e=>e.subject===s);
+        h+=`<h3>${s}（${r[0].exam}ほか）</h3>`+table(r.map(e=>row(e,false)).join(''),false);
+      }
+    }
+  }else if(view==='field'){
+    const subs=[...new Set(es.map(e=>e.subject))];
+    for(const s of subs){
+      const rows=es.filter(e=>e.subject===s);
+      h+=`<h2>${s}<span class="count">${rows.length}大問</span></h2>`;
+      const fields=[...new Set(rows.map(e=>e.field))];
+      for(const f of fields){
+        const r=rows.filter(e=>e.field===f);
+        h+=`<h3>${f}</h3>`+table(r.map(e=>row(e,true)).join(''),true);
+      }
+    }
+  }else{
+    h+='<h2>解答例（2026年度・全日程）</h2><table>';
+    for(const [n,u] of Object.entries(DATA.answers)){
+      h+=`<tr><td>${n.replace('(解答)立命館2026年度 ','').replace('.pdf','')}</td><td class="links"><a href="${u}" target="_blank" rel="noopener">解答</a></td></tr>`;
+    }
+    h+='</table><h2>講評（出題方針と学習のポイント）</h2><table>';
+    for(const [n,u] of Object.entries(DATA.reviews)){
+      h+=`<tr><td>${n.replace('(講評)立命館 ','').replace('.pdf','')}</td><td class="links"><a href="${u}" target="_blank" rel="noopener">講評</a></td></tr>`;
+    }
+    h+='</table><p class="note">共通テスト併用方式（2月8日・9日）の解答例も含みます。問題そのものは公式未公開です。</p>';
+  }
+  document.getElementById('main').innerHTML=h||'<p>該当なし</p>';
+}
+function show(v){view=v;render()}
+render();
+</script>
+</body>
+</html>
