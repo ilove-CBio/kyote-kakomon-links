@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>過去問データログ</title>
+<style>
+  :root{--ink:#1a1a1a;--green:#14532d;--line:#c9c9c9;--muted:#666;--bg:#fff;--soft:#f4f6f4}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:14px;line-height:1.6}
+  header{border-bottom:2px solid var(--green);padding:14px 16px 0}
+  h1{font-size:20px;margin:0 0 4px}
+  .note{color:var(--muted);font-size:12px}
+  nav{display:flex;flex-wrap:wrap;gap:0;margin-top:10px}
+  nav button{background:none;border:none;border-bottom:3px solid transparent;padding:7px 14px;font-size:14px;cursor:pointer;color:var(--ink)}
+  nav button.active{border-bottom-color:var(--green);color:var(--green);font-weight:bold}
+  main{max-width:1080px;margin:0 auto;padding:16px}
+  h2{font-size:16px;border-bottom:1px solid var(--line);padding-bottom:4px;margin:22px 0 10px}
+  h2:first-child{margin-top:0}
+  h3{font-size:14px;margin:16px 0 6px;color:var(--green)}
+  button.btn,input,select,textarea{font:inherit}
+  .btn{background:#fff;border:1px solid var(--green);color:var(--green);padding:5px 14px;cursor:pointer;border-radius:2px}
+  .btn.primary{background:var(--green);color:#fff}
+  .btn.danger{border-color:#8b1a1a;color:#8b1a1a}
+  .btn.small{padding:2px 8px;font-size:12px}
+  input,select,textarea{border:1px solid var(--line);padding:5px 7px;border-radius:2px;background:#fff;color:var(--ink)}
+  input[type=number]{width:84px;text-align:right}
+  table{border-collapse:collapse;width:100%;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+  th{background:var(--soft);font-size:12px}
+  td.num,th.num{text-align:right}
+  .cell{cursor:pointer;text-align:center;min-width:64px}
+  .cell:hover{outline:2px solid var(--green);outline-offset:-2px}
+  .r90{background:#dcebe0}.r75{background:#eef4ee}.r60{background:#fdf6dd}.r45{background:#fbe9d9}.r0{background:#f7dddd}
+  .cards{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line)}
+  .card{flex:1 1 120px;padding:8px 12px;border-right:1px solid var(--line)}
+  .card:last-child{border-right:none}
+  .card .v{font-size:20px;color:var(--green)}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .bar{height:10px;border:1px solid var(--green);background:#fff}
+  .bar>div{height:100%;background:var(--green)}
+  dialog{border:1px solid var(--ink);border-radius:0;padding:0;max-width:860px;width:94vw;max-height:92vh}
+  dialog::backdrop{background:rgba(0,0,0,.4)}
+  .dlg-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--green);padding:10px 16px}
+  .dlg-body{padding:12px 16px;overflow-y:auto;max-height:calc(92vh - 120px)}
+  .dlg-foot{border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:8px;justify-content:flex-end}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+  label.f{display:block;font-size:12px;color:var(--muted)}
+  label.f input,label.f select,label.f textarea{width:100%;margin-top:2px;color:var(--ink);font-size:14px}
+  .dyn td input,.dyn td select{width:100%;min-width:64px}
+  .hidden{display:none}
+  .err{color:#8b1a1a}
+  .ok{color:var(--green)}
+  textarea.wide{width:100%;min-height:110px}
+  .cal td{height:64px;width:14.28%;font-size:12px;vertical-align:top}
+  .cal .d{color:var(--muted)}
+  .cal .ev{color:var(--green);display:block}
+  @media print{
+    body>*{display:none!important}
+    #print-area{display:block!important}
+  }
+  #print-area{display:none}
+  .sheet{page-break-after:always;padding:10mm}
+  .sheet h2{border:none}
+  .bubbles{font-family:monospace;font-size:13px;line-height:2;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header>
+  <h1>過去問データログ</h1>
+  <div class="note">記録はこのブラウザの localStorage に保存されます（サーバー保存・アカウント・共有順位・答案画像アップロードはありません）。別の端末とは共有されません。定期的に「マイページ」から書き出して保管してください。</div>
+  <nav id="nav"></nav>
+</header>
+<main id="main"></main>
+
+<dialog id="dlg"><div class="dlg-head"><strong id="dlg-title"></strong><button class="btn small" id="dlg-close">閉じる</button></div>
+<div class="dlg-body" id="dlg-body"></div>
+<div class="dlg-foot" id="dlg-foot"></div></dialog>
+
+<div id="print-area"></div>
+
+<script>
+"use strict";
+const LS_KEY = "kakomon-records-v1";
+const CATEGORIES = ["共通テスト・センター試験","二次試験","パック模試","類題演習"];
+const SUBJECTS = ["物理","化学","生物","地学","数学IA","数学IIBC","数学III","国語","英語R","英語L","地理","歴史","公民","情報","その他"];
+const PACKS = ["河合塾 共通テストパック","駿台 青パック","Z会 共通テスト実戦模試","その他"];
+const CAUSES = ["未分類","知識不足","計算ミス","読み取りミス","時間不足","解法選択","記述不足","マークミス","その他"];
+const VIEWS = [["scores","成績表"],["total","合算"],["review","復習"],["analysis","分析"],["calendar","カレンダー"],["mypage","マイページ"],["help","使い方"]];
+let view = "scores";
+let filter = {year:"",category:"",subject:""};
+let calCursor = new Date(); calCursor.setDate(1);
+
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function presetTarget(){
+  const c=(section,label,max)=>({section,label,rawScore:"",rawMax:"",convertedMax:max});
+  return {id:uid(),name:"岡山大学 理学部 生物学科（プリセット・要確認）",goal:"",
+    components:[c("共通テスト","国語",200),c("共通テスト","数学",200),c("共通テスト","理科",200),
+      c("共通テスト","英語",200),c("共通テスト","地理",100),c("共通テスト","情報",50),
+      c("二次試験","理科2科目",800),c("二次試験","数学",300),c("二次試験","英語",300)]};
+}
+let db = {records:[],targets:[],seeded:false};
+try{ const raw=localStorage.getItem(LS_KEY); if(raw) db=Object.assign(db,JSON.parse(raw)); }catch(e){}
+if(!db.seeded){ db.targets.push(presetTarget()); db.seeded=true; save(); }
+function save(){ localStorage.setItem(LS_KEY,JSON.stringify(db)); }
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+function num(v){const n=parseFloat(v);return isNaN(n)?null:n;}
+function rate(r){const s=num(r.score),m=num(r.max);return (s==null||!m)?null:s/m*100;}
+function fmt(v,d){return v==null||isNaN(v)?"—":Number(v).toFixed(d==null?1:d);}
+function rateClass(r){return r==null?"":r>=90?"r90":r>=75?"r75":r>=60?"r60":r>=45?"r45":"r0";}
+
+/* ---------- nav / render ---------- */
+const nav=document.getElementById("nav"), main=document.getElementById("main");
+VIEWS.forEach(([k,label])=>{
+  const b=document.createElement("button"); b.textContent=label; b.dataset.view=k;
+  b.onclick=()=>{view=k;render();}; nav.appendChild(b);
+});
+function render(){
+  [...nav.children].forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+  ({scores:viewScores,total:viewTotal,review:viewReview,analysis:viewAnalysis,
+    calendar:viewCalendar,mypage:viewMypage,help:viewHelp}[view])();
+}
+
+/* ---------- 成績表 ---------- */
+function filtered(){
+  return db.records.filter(r=>
+    (!filter.year||String(r.year)===filter.year)&&
+    (!filter.category||r.category===filter.category)&&
+    (!filter.subject||r.subject===filter.subject));
+}
+function viewScores(){
+  const years=[...new Set(db.records.map(r=>String(r.year)).filter(Boolean))].sort().reverse();
+  const recs=filtered();
+  let h=`<div class="row"><button class="btn primary" id="add">記録を追加</button>
+    <label>年度 <select id="f-year"><option value="">すべて</option>${years.map(y=>`<option ${filter.year===y?"selected":""}>${esc(y)}</option>`).join("")}</select></label>
+    <label>区分 <select id="f-cat"><option value="">すべて</option>${CATEGORIES.map(c=>`<option ${filter.category===c?"selected":""}>${c}</option>`).join("")}</select></label>
+    <label>科目 <select id="f-sub"><option value="">すべて</option>${SUBJECTS.map(s=>`<option ${filter.subject===s?"selected":""}>${s}</option>`).join("")}</select></label>
+    <span class="note">${recs.length}件</span></div>`;
+  // 科目平均カード
+  const bySub={};
+  recs.forEach(r=>{const v=rate(r); if(v!=null){(bySub[r.subject]=bySub[r.subject]||[]).push(v);}});
+  const subs=Object.keys(bySub);
+  if(subs.length){
+    h+=`<h2>科目平均（得点率）</h2><div class="cards">`+subs.map(s=>{
+      const a=bySub[s]; return `<div class="card"><div class="note">${esc(s)}（${a.length}件）</div><div class="v">${fmt(a.reduce((x,y)=>x+y,0)/a.length)}%</div></div>`;
+    }).join("")+`</div>`;
+  }
+  // 復習進捗カード＋マークシート
+  const qs=allQuestions();
+  const done=qs.filter(q=>q.q.reviewStatus==="完了").length;
+  h+=`<h2>ツール</h2><div class="row"><span>復習の進み具合：<strong>${qs.length-done}問</strong>未完了（全${qs.length}問）</span>
+      <button class="btn" id="goto-review">復習を開く</button></div>
+      <div class="bar" style="max-width:420px"><div style="width:${qs.length?done/qs.length*100:0}%"></div></div>
+      <h3>マークシート（印刷用）</h3>
+      <div class="row" id="sheet-subs">${["地理歴史・公民","国語","英語リスニング","英語リーディング","情報Ⅰ","数学①","数学②","理科（第1解答科目）","理科（第2解答科目）"]
+        .map(s=>`<label><input type="checkbox" value="${s}"> ${s}</label>`).join("")}</div>
+      <div class="row"><label>設問数 <input type="number" id="sheet-n" value="40" min="1" max="200"></label>
+      <button class="btn" id="sheet-print">選択した用紙を印刷</button>
+      <span class="note">元サイトのサーバー生成PDFの代替として、印刷用HTMLを表示します。</span></div>`;
+  // カテゴリ別マトリクス
+  for(const cat of CATEGORIES){
+    const rs=recs.filter(r=>r.category===cat);
+    h+=`<h2>${cat}（${rs.length}件）</h2>`;
+    if(!rs.length){h+=`<p class="note">記録なし</p>`;continue;}
+    const ys=[...new Set(rs.map(r=>String(r.year||"—")))].sort().reverse();
+    const ss=SUBJECTS.filter(s=>rs.some(r=>r.subject===s));
+    h+=`<table><tr><th>年度</th>${ss.map(s=>`<th>${s}</th>`).join("")}</tr>`;
+    for(const y of ys){
+      h+=`<tr><td>${esc(y)}</td>`;
+      for(const s of ss){
+        const cell=rs.filter(r=>String(r.year||"—")===y&&r.subject===s);
+        if(!cell.length){h+=`<td class="cell">—</td>`;continue;}
+        const avg=cell.reduce((a,r)=>a+(rate(r)||0),0)/cell.length;
+        h+=`<td class="cell ${rateClass(avg)}" data-cell="${esc(cat)}|${esc(y)}|${esc(s)}">${cell.map(r=>`${esc(r.score)}/${esc(r.max)}`).join("<br>")}<br><span class="note">${fmt(avg)}%</span></td>`;
+      }
+      h+=`</tr>`;
+    }
+    h+=`</table>`;
+  }
+  // 一覧（編集・削除の入口）
+  if(recs.length){
+    h+=`<h2>記録一覧</h2><table><tr><th>受験日</th><th>区分</th><th>年度</th><th>大学・学部学科</th><th>科目</th><th class="num">得点</th><th class="num">得点率</th><th></th></tr>`;
+    [...recs].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))).forEach(r=>{
+      h+=`<tr><td>${esc(r.date||"")}</td><td>${esc(r.category)}</td><td>${esc(r.year||"")}</td>
+        <td>${esc([r.university,r.faculty].filter(Boolean).join(" "))}</td><td>${esc(r.subject)}</td>
+        <td class="num">${esc(r.score)}/${esc(r.max)}</td><td class="num">${fmt(rate(r))}%</td>
+        <td><button class="btn small" data-edit="${r.id}">編集</button></td></tr>`;
+    });
+    h+=`</table>`;
+  }
+  main.innerHTML=h;
+  document.getElementById("add").onclick=()=>openRecord(null);
+  document.getElementById("goto-review").onclick=()=>{view="review";render();};
+  const bind=(id,key)=>{document.getElementById(id).onchange=e=>{filter[key]=e.target.value;render();};};
+  bind("f-year","year"); bind("f-cat","category"); bind("f-sub","subject");
+  main.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openRecord(b.dataset.edit));
+  main.querySelectorAll("[data-cell]").forEach(td=>td.onclick=()=>{
+    const [cat,y,s]=td.dataset.cell.split("|");
+    const cell=db.records.filter(r=>r.category===cat&&String(r.year||"—")===y&&r.subject===s);
+    if(cell.length===1) openRecord(cell[0].id);
+    else openList(cat+" "+y+" "+s,cell);
+  });
+  document.getElementById("sheet-print").onclick=printSheets;
+}
+function printSheets(){
+  const subs=[...document.querySelectorAll("#sheet-subs input:checked")].map(i=>i.value);
+  const n=Math.max(1,Math.min(200,parseInt(document.getElementById("sheet-n").value)||40));
+  if(!subs.length){alert("用紙を選んでください");return;}
+  const pa=document.getElementById("print-area");
+  pa.innerHTML=subs.map(s=>{
+    let lines="";
+    for(let i=1;i<=n;i++) lines+=String(i).padStart(3," ")+"  ① ② ③ ④ ⑤ ⑥ ⑦ ⑧ ⑨ ⓪\n";
+    return `<div class="sheet"><h2>2026年度 共通テスト本試験 マークシート（練習用）</h2>
+      <p>科目：${esc(s)}　氏名：＿＿＿＿＿＿＿＿　受験番号：＿＿＿＿＿＿＿＿</p>
+      <div class="bubbles">${lines}</div></div>`;
+  }).join("");
+  window.print();
+}
+
+/* ---------- 登録・編集モーダル ---------- */
+const dlg=document.getElementById("dlg");
+document.getElementById("dlg-close").onclick=()=>dlg.close();
+function openList(title,cell){
+  document.getElementById("dlg-title").textContent=title;
+  document.getElementById("dlg-body").innerHTML=cell.map(r=>
+    `<div class="row"><span>${esc(r.date||"")} ${esc(r.university||"")} ${esc(r.score)}/${esc(r.max)}</span>
+     <button class="btn small" data-e="${r.id}">編集</button></div>`).join("");
+  document.getElementById("dlg-foot").innerHTML="";
+  dlg.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>openRecord(b.dataset.e));
+  if(!dlg.open) dlg.showModal();
+}
+function dynRow(kind,v){
+  v=v||{};
+  if(kind==="sec") return `<tr><td><input data-k="name" value="${esc(v.name||"")}" placeholder="大問1"></td>
+    <td><input data-k="score" type="number" step="any" value="${esc(v.score??"")}"></td>
+    <td><input data-k="max" type="number" step="any" value="${esc(v.max??"")}"></td>
+    <td><button class="btn small danger" data-del>削除</button></td></tr>`;
+  return `<tr><td><input data-k="no" value="${esc(v.no||"")}" placeholder="1-1"></td>
+    <td><input data-k="field" value="${esc(v.field||"")}" placeholder="分野"></td>
+    <td><input data-k="max" type="number" step="any" value="${esc(v.max??"")}"></td>
+    <td><input data-k="score" type="number" step="any" value="${esc(v.score??"")}"></td>
+    <td><select data-k="cause">${CAUSES.map(c=>`<option ${v.cause===c?"selected":""}>${c}</option>`).join("")}</select></td>
+    <td><input data-k="memo" value="${esc(v.memo||"")}"></td>
+    <td><button class="btn small danger" data-del>削除</button></td></tr>`;
+}
+function openRecord(id){
+  const r=id?db.records.find(x=>x.id===id):{category:CATEGORIES[0],subject:"生物",sections:[],questions:[]};
+  if(!r) return;
+  document.getElementById("dlg-title").textContent=id?"記録の編集":"記録の追加";
+  const f=(label,inner)=>`<label class="f">${label}${inner}</label>`;
+  const inp=(k,type,val)=>`<input id="r-${k}" type="${type}" ${type==="number"?'step="any"':""} value="${esc(val??"")}">`;
+  document.getElementById("dlg-body").innerHTML=`
+  <div class="grid">
+    ${f("区分",`<select id="r-category">${CATEGORIES.map(c=>`<option ${r.category===c?"selected":""}>${c}</option>`).join("")}</select>`)}
+    ${f("年度",inp("year","number",r.year))}
+    ${f("大学名",inp("university","text",r.university))}
+    ${f("学部・学科",inp("faculty","text",r.faculty))}
+    ${f("試験区分",inp("examType","text",r.examType))}
+    ${f("科目",`<select id="r-subject">${SUBJECTS.map(s=>`<option ${r.subject===s?"selected":""}>${s}</option>`).join("")}</select>`)}
+    ${f("得点",inp("score","number",r.score))}
+    ${f("満点",inp("max","number",r.max))}
+    ${f("受験日",inp("date","date",r.date))}
+    ${f("所要時間（分）",inp("durationMin","number",r.durationMin))}
+    <label class="f" id="pack-wrap">教材（パック模試）
+      <select id="r-packMaterial"><option value=""></option>${PACKS.map(p=>`<option ${r.packMaterial===p?"selected":""}>${p}</option>`).join("")}</select></label>
+    ${f("偏差値分布：平均",inp("devMean","number",r.devMean))}
+    ${f("偏差値分布：標準偏差",inp("devSd","number",r.devSd))}
+  </div>
+  <label class="f" style="margin-top:10px">メモ<textarea id="r-memo">${esc(r.memo||"")}</textarea></label>
+  <h3>大問別内訳 <span class="note" id="sec-total"></span></h3>
+  <table class="dyn"><thead><tr><th>大問名</th><th>得点</th><th>配点</th><th></th></tr></thead>
+  <tbody id="sec-body">${(r.sections||[]).map(s=>dynRow("sec",s)).join("")}</tbody></table>
+  <button class="btn small" id="sec-add">大問を追加</button>
+  <h3>設問別採点（失点した設問は復習対象になります）</h3>
+  <table class="dyn"><thead><tr><th>設問番号</th><th>分野</th><th>配点</th><th>得点</th><th>誤答原因</th><th>復習メモ</th><th></th></tr></thead>
+  <tbody id="q-body">${(r.questions||[]).map(q=>dynRow("q",q)).join("")}</tbody></table>
+  <button class="btn small" id="q-add">設問を追加</button>`;
+  document.getElementById("dlg-foot").innerHTML=
+    (id?`<button class="btn danger" id="r-del">この記録を削除</button>`:"")+
+    `<button class="btn" id="r-cancel">キャンセル</button><button class="btn primary" id="r-save">保存</button>`;
+  const catSel=document.getElementById("r-category");
+  const syncPack=()=>{document.getElementById("pack-wrap").style.display=catSel.value==="パック模試"?"":"none";};
+  catSel.onchange=syncPack; syncPack();
+  const wireDyn=(tbodyId,addId,kind)=>{
+    const tb=document.getElementById(tbodyId);
+    const wire=()=>tb.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{b.closest("tr").remove();secTotal();});
+    document.getElementById(addId).onclick=()=>{tb.insertAdjacentHTML("beforeend",dynRow(kind));wire();};
+    tb.addEventListener("input",secTotal); wire();
+  };
+  function secTotal(){
+    let s=0,m=0;
+    document.querySelectorAll("#sec-body tr").forEach(tr=>{
+      s+=num(tr.querySelector('[data-k="score"]').value)||0;
+      m+=num(tr.querySelector('[data-k="max"]').value)||0;});
+    document.getElementById("sec-total").textContent=m?`合計 ${s} / ${m}`:"";
+  }
+  wireDyn("sec-body","sec-add","sec"); wireDyn("q-body","q-add","q"); secTotal();
+  document.getElementById("r-cancel").onclick=()=>dlg.close();
+  if(id) document.getElementById("r-del").onclick=()=>{
+    if(confirm("この記録を削除しますか")){db.records=db.records.filter(x=>x.id!==id);save();dlg.close();render();}
+  };
+  document.getElementById("r-save").onclick=()=>{
+    const g=k=>document.getElementById("r-"+k).value.trim();
+    const collect=(tbodyId)=>[...document.querySelectorAll("#"+tbodyId+" tr")].map(tr=>{
+      const o={}; tr.querySelectorAll("[data-k]").forEach(el=>o[el.dataset.k]=el.value.trim()); return o;
+    }).filter(o=>Object.values(o).some(v=>v!==""&&v!=="未分類"));
+    const oldQ={}; (r.questions||[]).forEach(q=>oldQ[(q.no||"")+"|"+(q.field||"")]=q.reviewStatus);
+    const rec={id:id||uid(),category:g("category"),year:g("year"),university:g("university"),
+      faculty:g("faculty"),examType:g("examType"),subject:g("subject"),score:g("score"),max:g("max"),
+      date:g("date"),durationMin:g("durationMin"),packMaterial:g("packMaterial"),
+      devMean:g("devMean"),devSd:g("devSd"),memo:g("memo"),
+      sections:collect("sec-body"),
+      questions:collect("q-body").map(q=>({...q,reviewStatus:oldQ[(q.no||"")+"|"+(q.field||"")]||"未着手"}))};
+    if(id) db.records=db.records.map(x=>x.id===id?rec:x); else db.records.push(rec);
+    save(); dlg.close(); render();
+  };
+  if(!dlg.open) dlg.showModal();
+}
+
+/* ---------- 合算 ---------- */
+function compConverted(c){
+  const rs=num(c.rawScore),rm=num(c.rawMax),cm=num(c.convertedMax);
+  if(rs==null||!rm||cm==null) return null;
+  return rs/rm*cm;
+}
+function viewTotal(){
+  let h=`<div class="row"><button class="btn primary" id="t-add">志望校を追加</button>
+    <button class="btn" id="t-preset">岡山大学プリセットを追加</button>
+    <span class="note">配点・換算は手入力です。プリセットの数値は編集可能で、公式情報での確認が必要です。</span></div>`;
+  db.targets.forEach(t=>{
+    let total=0,maxTotal=0,filled=true;
+    const rows=t.components.map((c,i)=>{
+      const conv=compConverted(c);
+      if(conv==null) filled=false; else total+=conv;
+      maxTotal+=num(c.convertedMax)||0;
+      return `<tr><td>${esc(c.section)}</td><td><input data-t="${t.id}" data-i="${i}" data-k="label" value="${esc(c.label)}"></td>
+        <td class="num"><input data-t="${t.id}" data-i="${i}" data-k="rawScore" type="number" step="any" value="${esc(c.rawScore)}"></td>
+        <td class="num"><input data-t="${t.id}" data-i="${i}" data-k="rawMax" type="number" step="any" value="${esc(c.rawMax)}"></td>
+        <td class="num"><input data-t="${t.id}" data-i="${i}" data-k="convertedMax" type="number" step="any" value="${esc(c.convertedMax)}"></td>
+        <td class="num">${conv==null?"—":fmt(conv)}</td>
+        <td><button class="btn small danger" data-tdel="${t.id}|${i}">削除</button></td></tr>`;
+    }).join("");
+    const goal=num(t.goal);
+    h+=`<h2>${esc(t.name)}</h2>
+      <div class="row"><label>志望校名 <input data-tname="${t.id}" value="${esc(t.name)}" size="36"></label>
+      <label>目標合計 <input data-tgoal="${t.id}" type="number" step="any" value="${esc(t.goal)}"></label>
+      <button class="btn small" data-tadd="${t.id}">項目を追加</button>
+      <button class="btn small danger" data-tremove="${t.id}">志望校を削除</button></div>
+      <table><tr><th>区分</th><th>項目</th><th class="num">素点</th><th class="num">素点満点</th><th class="num">換算満点</th><th class="num">換算得点</th><th></th></tr>${rows}</table>
+      <p>合算：<strong>${fmt(total)}</strong> / ${fmt(maxTotal,0)}${filled?"":"（未入力の項目あり）"}
+      ${goal!=null?`　目標 ${fmt(goal,0)} との差：<strong>${total-goal>=0?"+":""}${fmt(total-goal)}</strong>`:""}</p>`;
+  });
+  main.innerHTML=h||`<p class="note">志望校なし</p>`;
+  document.getElementById("t-add").onclick=()=>{db.targets.push({id:uid(),name:"新しい志望校",goal:"",components:[]});save();render();};
+  document.getElementById("t-preset").onclick=()=>{db.targets.push(presetTarget());save();render();};
+  main.querySelectorAll("[data-t]").forEach(el=>el.onchange=()=>{
+    const t=db.targets.find(x=>x.id===el.dataset.t); t.components[+el.dataset.i][el.dataset.k]=el.value; save(); render();});
+  main.querySelectorAll("[data-tname]").forEach(el=>el.onchange=()=>{
+    db.targets.find(x=>x.id===el.dataset.tname).name=el.value; save(); render();});
+  main.querySelectorAll("[data-tgoal]").forEach(el=>el.onchange=()=>{
+    db.targets.find(x=>x.id===el.dataset.tgoal).goal=el.value; save(); render();});
+  main.querySelectorAll("[data-tadd]").forEach(b=>b.onclick=()=>{
+    db.targets.find(x=>x.id===b.dataset.tadd).components.push({section:"共通テスト",label:"",rawScore:"",rawMax:"",convertedMax:""});save();render();});
+  main.querySelectorAll("[data-tdel]").forEach(b=>b.onclick=()=>{
+    const [tid,i]=b.dataset.tdel.split("|");
+    db.targets.find(x=>x.id===tid).components.splice(+i,1);save();render();});
+  main.querySelectorAll("[data-tremove]").forEach(b=>b.onclick=()=>{
+    if(confirm("この志望校を削除しますか")){db.targets=db.targets.filter(x=>x.id!==b.dataset.tremove);save();render();}});
+}
+
+/* ---------- 復習 ---------- */
+function allQuestions(){
+  const out=[];
+  db.records.forEach(r=>(r.questions||[]).forEach((q,qi)=>{
+    const lost=(num(q.max)||0)-(num(q.score)||0);
+    if(lost>0||(q.cause&&q.cause!=="未分類")||q.memo)
+      out.push({r,q,qi,lost});
+  }));
+  return out;
+}
+function viewReview(){
+  const qs=allQuestions();
+  const done=qs.filter(x=>x.q.reviewStatus==="完了").length;
+  let h=`<h2>復習（${qs.length-done}問未完了 / 全${qs.length}問）</h2>
+    <div class="bar" style="max-width:420px"><div style="width:${qs.length?done/qs.length*100:0}%"></div></div>`;
+  if(!qs.length) h+=`<p class="note">復習対象なし。記録の「設問別採点」に失点した設問を入れると、ここに自動で並びます。</p>`;
+  const byField={};
+  qs.forEach(x=>{(byField[x.q.field||"分野未設定"]=byField[x.q.field||"分野未設定"]||[]).push(x);});
+  for(const field of Object.keys(byField).sort()){
+    h+=`<h3>${esc(field)}（${byField[field].length}問）</h3>
+      <table><tr><th>記録</th><th>設問</th><th class="num">失点</th><th>誤答原因</th><th>復習メモ</th><th>状態</th></tr>`;
+    byField[field].forEach(x=>{
+      const st=x.q.reviewStatus||"未着手";
+      h+=`<tr><td>${esc(x.r.year||"")} ${esc(x.r.subject)} ${esc(x.r.university||"")}</td>
+        <td>${esc(x.q.no||"")}</td><td class="num">${fmt(x.lost)}</td><td>${esc(x.q.cause||"")}</td>
+        <td>${esc(x.q.memo||"")}</td>
+        <td>${["未着手","復習中","完了"].map(s=>
+          `<button class="btn small ${s===st?"primary":""}" data-rev="${x.r.id}|${x.qi}|${s}">${s}</button>`).join(" ")}</td></tr>`;
+    });
+    h+=`</table>`;
+  }
+  main.innerHTML=h;
+  main.querySelectorAll("[data-rev]").forEach(b=>b.onclick=()=>{
+    const [rid,qi,st]=b.dataset.rev.split("|");
+    const r=db.records.find(x=>x.id===rid); if(r&&r.questions[+qi]) r.questions[+qi].reviewStatus=st;
+    save(); render();});
+}
+
+/* ---------- 分析 ---------- */
+function viewAnalysis(){
+  const qs=[];
+  db.records.forEach(r=>(r.questions||[]).forEach(q=>qs.push({r,q})));
+  let h=`<h2>分析</h2>`;
+  if(!qs.length){main.innerHTML=h+`<p class="note">設問別採点の記録がまだありません。</p>`;return;}
+  const byField={};
+  qs.forEach(({q})=>{const f=q.field||"分野未設定";
+    byField[f]=byField[f]||{s:0,m:0}; byField[f].s+=num(q.score)||0; byField[f].m+=num(q.max)||0;});
+  const fields=Object.entries(byField).filter(([,v])=>v.m>0)
+    .map(([f,v])=>({f,rate:v.s/v.m*100,s:v.s,m:v.m})).sort((a,b)=>a.rate-b.rate);
+  h+=`<h3>分野別得点率（低い順）</h3><table><tr><th>分野</th><th class="num">得点/配点</th><th class="num">得点率</th></tr>`+
+    fields.map(x=>`<tr><td>${esc(x.f)}</td><td class="num">${fmt(x.s)}/${fmt(x.m)}</td>
+      <td class="num ${rateClass(x.rate)}">${fmt(x.rate)}%</td></tr>`).join("")+`</table>`;
+  const byCause={};
+  qs.forEach(({q})=>{const lost=(num(q.max)||0)-(num(q.score)||0);
+    if(lost>0){const c=q.cause||"未分類"; byCause[c]=(byCause[c]||0)+lost;}});
+  const causes=Object.entries(byCause).sort((a,b)=>b[1]-a[1]);
+  h+=`<h3>誤答原因ランキング（失点順）</h3>`+(causes.length?
+    `<table><tr><th>誤答原因</th><th class="num">失点合計</th></tr>`+
+    causes.map(([c,v])=>`<tr><td>${esc(c)}</td><td class="num">${fmt(v)}</td></tr>`).join("")+`</table>`
+    :`<p class="note">失点の記録なし</p>`);
+  const rec=fields.filter(x=>x.m>=5).slice(0,3);
+  h+=`<h3>次の演習におすすめの単元</h3>`+(rec.length?
+    `<p>得点率の低い順：${rec.map(x=>`<strong>${esc(x.f)}</strong>（${fmt(x.rate)}%）`).join("、")}</p>
+     <p class="note">配点合計5点以上の分野から選んでいます。</p>`
+    :`<p class="note">配点合計5点以上の分野がまだありません。</p>`);
+  main.innerHTML=h;
+}
+
+/* ---------- カレンダー ---------- */
+function viewCalendar(){
+  const y=calCursor.getFullYear(),m=calCursor.getMonth();
+  const first=new Date(y,m,1),startDay=first.getDay(),days=new Date(y,m+1,0).getDate();
+  const ev={};
+  db.records.forEach(r=>{if(r.date)(ev[r.date]=ev[r.date]||[]).push(r);});
+  let h=`<h2>カレンダー（受験日）</h2><div class="row">
+    <button class="btn small" id="cal-prev">前月</button><strong>${y}年${m+1}月</strong>
+    <button class="btn small" id="cal-next">翌月</button></div>
+    <table class="cal"><tr>${"日月火水木金土".split("").map(d=>`<th>${d}</th>`).join("")}</tr>`;
+  let d=1-startDay;
+  while(d<=days){
+    h+="<tr>";
+    for(let i=0;i<7;i++,d++){
+      if(d<1||d>days){h+="<td></td>";continue;}
+      const key=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+      h+=`<td><span class="d">${d}</span>${(ev[key]||[]).map(r=>
+        `<span class="ev">${esc(r.subject)} ${esc(r.score)}/${esc(r.max)}</span>`).join("")}</td>`;
+    }
+    h+="</tr>";
+  }
+  h+=`</table><p class="note">受験日を入れた記録だけが表示されます。</p>`;
+  main.innerHTML=h;
+  document.getElementById("cal-prev").onclick=()=>{calCursor.setMonth(m-1);render();};
+  document.getElementById("cal-next").onclick=()=>{calCursor.setMonth(m+1);render();};
+}
+
+/* ---------- マイページ（書き出し・取り込み） ---------- */
+function download(name,text,type){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+const CSV_COLS=["category","year","university","faculty","examType","subject","score","max","date","durationMin","packMaterial","devMean","devSd","memo"];
+function toCSV(){
+  const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  return [CSV_COLS.join(",")].concat(db.records.map(r=>CSV_COLS.map(c=>q(r[c])).join(","))).join("\r\n");
+}
+function parseCSV(text){
+  const rows=[];let row=[],cur="",inQ=false;
+  for(let i=0;i<text.length;i++){const ch=text[i];
+    if(inQ){if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++;}else inQ=false;}else cur+=ch;}
+    else if(ch==='"')inQ=true;
+    else if(ch===","){row.push(cur);cur="";}
+    else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&text[i+1]==="\n")i++;row.push(cur);cur="";if(row.some(c=>c!==""))rows.push(row);row=[];}
+    else cur+=ch;}
+  row.push(cur); if(row.some(c=>c!==""))rows.push(row);
+  return rows;
+}
+function normalizeRecord(o){
+  if(!o||typeof o!=="object") return null;
+  const pick=(...keys)=>{for(const k of keys) if(o[k]!=null&&o[k]!=="") return o[k]; return "";};
+  const rec={id:uid(),
+    category:pick("category","区分","カテゴリ")||CATEGORIES[0],
+    year:pick("year","年度"),university:pick("university","大学名","大学"),
+    faculty:pick("faculty","学部・学科","学部","学科"),examType:pick("examType","試験区分"),
+    subject:pick("subject","科目")||"その他",score:pick("score","得点"),max:pick("max","満点","配点"),
+    date:pick("date","受験日"),durationMin:pick("durationMin","所要時間"),
+    packMaterial:pick("packMaterial","教材"),devMean:pick("devMean","平均"),devSd:pick("devSd","標準偏差"),
+    memo:pick("memo","メモ"),sections:Array.isArray(o.sections)?o.sections:[],
+    questions:Array.isArray(o.questions)?o.questions.map(q=>({
+      no:q.no??q["設問番号"]??"",field:q.field??q["分野"]??"",max:q.max??q["配点"]??"",
+      score:q.score??q["得点"]??"",cause:q.cause??q["誤答原因"]??"未分類",
+      memo:q.memo??q["復習メモ"]??"",reviewStatus:q.reviewStatus||"未着手"})):[]};
+  if(rec.score===""&&rec.max===""&&!rec.subject) return null;
+  return rec;
+}
+function importJSONText(text){
+  const data=JSON.parse(text);
+  let list=null;
+  if(Array.isArray(data)) list=data;
+  else if(Array.isArray(data.records)) list=data.records;
+  else if(data&&typeof data==="object") list=[data];
+  if(!list) throw new Error("記録の配列が見つかりません");
+  const recs=list.map(normalizeRecord).filter(Boolean);
+  if(!recs.length) throw new Error("取り込める記録がありませんでした");
+  db.records.push(...recs);
+  if(Array.isArray(data.targets)) db.targets.push(...data.targets);
+  save(); return recs.length;
+}
+function viewMypage(){
+  main.innerHTML=`<h2>マイページ</h2>
+  <p class="note">記録 ${db.records.length}件／志望校 ${db.targets.length}件。保存先はこのブラウザの localStorage（キー：${LS_KEY}）です。</p>
+  <h3>書き出し</h3>
+  <div class="row"><button class="btn" id="ex-json">JSONを書き出す</button>
+  <button class="btn" id="ex-csv">CSVを書き出す</button></div>
+  <h3>取り込み（JSONファイル）</h3>
+  <div class="row"><input type="file" id="im-file" accept=".json,application/json"></div>
+  <h3>取り込み（CSVファイル）</h3>
+  <div class="row"><input type="file" id="im-csv" accept=".csv,text/csv">
+  <span class="note">CSV書き出しと同じ列名のファイルを取り込みます（大問別・設問別は含まれません）。</span></div>
+  <h3>ChatGPT採点JSONの貼り付け取り込み</h3>
+  <p class="note">配列、または {"records":[...]} 形式を受け付けます。category/year/subject/score/max/date/questions 等のフィールド（日本語キーも可）を対応付けます。</p>
+  <textarea class="wide" id="im-paste" placeholder='[{"year":2026,"subject":"生物","score":88,"max":100,"questions":[{"no":"1","field":"遺伝","max":5,"score":0,"cause":"知識不足"}]}]'></textarea>
+  <div class="row"><button class="btn primary" id="im-paste-btn">貼り付けたJSONを取り込む</button>
+  <span id="im-msg"></span></div>
+  <h3>全削除</h3>
+  <div class="row"><button class="btn danger" id="wipe">記録と志望校をすべて削除</button></div>`;
+  const msg=(t,ok)=>{const el=document.getElementById("im-msg");
+    el.textContent=t; el.className=ok?"ok":"err";};
+  document.getElementById("ex-json").onclick=()=>
+    download("kakomon-records.json",JSON.stringify({records:db.records,targets:db.targets},null,2),"application/json");
+  document.getElementById("ex-csv").onclick=()=>
+    download("kakomon-records.csv","﻿"+toCSV(),"text/csv");
+  document.getElementById("im-file").onchange=async e=>{
+    const f=e.target.files[0]; if(!f)return;
+    try{msg(importJSONText(await f.text())+"件を取り込みました",true);render();}
+    catch(err){msg("取り込み失敗："+err.message,false);}
+  };
+  document.getElementById("im-csv").onchange=async e=>{
+    const f=e.target.files[0]; if(!f)return;
+    try{
+      const rows=parseCSV(await f.text());
+      if(rows.length<2) throw new Error("データ行がありません");
+      const head=rows[0].map(s=>s.trim());
+      const recs=rows.slice(1).map(r=>{
+        const o={}; head.forEach((k,i)=>o[k]=r[i]??""); return normalizeRecord(o);
+      }).filter(Boolean);
+      if(!recs.length) throw new Error("取り込める記録がありませんでした");
+      db.records.push(...recs); save(); msg(recs.length+"件を取り込みました",true); render();
+    }catch(err){msg("取り込み失敗："+err.message,false);}
+  };
+  document.getElementById("im-paste-btn").onclick=()=>{
+    try{const n=importJSONText(document.getElementById("im-paste").value);
+      msg(n+"件を取り込みました",true); setTimeout(render,600);}
+    catch(err){msg("取り込み失敗："+err.message,false);}
+  };
+  document.getElementById("wipe").onclick=()=>{
+    if(confirm("記録と志望校をすべて削除しますか（元に戻せません）")){
+      db={records:[],targets:[],seeded:true}; save(); render();}
+  };
+}
+
+/* ---------- 使い方 ---------- */
+function viewHelp(){
+  main.innerHTML=`<h2>使い方</h2>
+  <ol>
+    <li>「成績表」で記録を追加する。区分は共通テスト・センター試験／二次試験／パック模試／類題演習の4種。パック模試では教材を選べる。</li>
+    <li>表のセルをクリックすると、その記録を編集・削除できる。</li>
+    <li>設問別採点に失点した設問を入れると「復習」に自動で並ぶ。状態を未着手→復習中→完了と進める。</li>
+    <li>「分析」で分野別得点率と誤答原因の失点順を見る。</li>
+    <li>「合算」で志望校ごとの共通テスト＋二次試験の換算合計と目標との差を見る。配点は手入力・編集可能。</li>
+    <li>「マイページ」でJSON/CSVの書き出しと取り込み。ChatGPTの採点JSONは貼り付けで取り込める。</li>
+  </ol>
+  <h3>移植していない機能</h3>
+  <p>元サイトのサーバー保存・アカウント、共有順位、答案画像アップロードは静的サイトでは扱えないため省略しています。記録はこのブラウザ内にのみ保存されます。マークシートはサーバー生成PDFの代わりに印刷用HTMLです。</p>`;
+}
+render();
+</script>
+</body>
+</html>
